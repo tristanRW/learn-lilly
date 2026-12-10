@@ -12,13 +12,15 @@
 export const PAGES = {
   home: { slug: '' },
   lessons: { slug: 'lernen' },
+  privacy: { slug: 'datenschutz' },
+  imprint: { slug: 'impressum' },
   cookies: { slug: 'cookies' },
 } as const satisfies Record<string, { slug: string }>;
 
 export type PageKey = keyof typeof PAGES;
 
 /** Pages that are plain Markdown texts without a layout of their own (cookies: plus the declaration). */
-export const TEXT_PAGES = ['cookies'] as const satisfies readonly PageKey[];
+export const TEXT_PAGES = ['privacy', 'imprint', 'cookies'] as const satisfies readonly PageKey[];
 export type TextPage = (typeof TEXT_PAGES)[number];
 export const isTextPage = (page: PageKey): page is TextPage =>
   (TEXT_PAGES as readonly PageKey[]).includes(page);

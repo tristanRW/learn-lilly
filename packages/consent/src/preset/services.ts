@@ -13,7 +13,7 @@ export const SHARED_SERVICES = {
     name: { en: 'Theme (this visit)', de: 'Design (dieser Besuch)' },
     description: {
       en: 'Keeps the theme you picked with the switch in the header while you move between pages.',
-      de: 'Behält das mit dem Schalter in der Kopfzeile gewählte Design bei, während Sie zwischen den Seiten wechseln.',
+      de: 'Behält das mit dem Schalter in der Kopfzeile gewählte Design bei, während du zwischen den Seiten wechselst.',
     },
     necessaryReason:
       'Stores only an explicit choice, written when the visitor presses the theme switch, and only for the browser session (sessionStorage, gone when the tab closes): a user-interface customisation the visitor asked for (§ 165 Abs. 3 TKG 2021; Art. 29 WP Opinion 04/2012, 3.6, exempts such session storage).',
@@ -24,7 +24,7 @@ export const SHARED_SERVICES = {
         retention: 'session',
         description: {
           en: 'The theme you picked: “light” (Paper) or “dark” (Blueprint). Written only when you use the switch; deleted when you close the tab.',
-          de: 'Das gewählte Design: „light“ (Paper) oder „dark“ (Blueprint). Nur gespeichert, wenn Sie den Schalter betätigen; gelöscht, wenn Sie den Tab schließen.',
+          de: 'Das gewählte Design: „light“ (Paper) oder „dark“ (Blueprint). Nur gespeichert, wenn du den Schalter betätigst; gelöscht, wenn du den Tab schließt.',
         },
       },
     ],
@@ -50,7 +50,7 @@ export const SHARED_SERVICES = {
         retention: 'until you delete it or withdraw consent',
         description: {
           en: 'The theme you picked: “light” (Paper) or “dark” (Blueprint). Written only when you use the switch.',
-          de: 'Das gewählte Design: „light“ (Paper) oder „dark“ (Blueprint). Nur gespeichert, wenn Sie den Schalter betätigen.',
+          de: 'Das gewählte Design: „light“ (Paper) oder „dark“ (Blueprint). Nur gespeichert, wenn du den Schalter betätigst.',
         },
       },
     ],
@@ -99,7 +99,7 @@ export const LANGUAGE_SERVICE = {
       retention: 'until you delete it or withdraw consent',
       description: {
         en: 'The language you picked: “de” or “en”. Written only when you pick one in the header.',
-        de: 'Die gewählte Sprache: „de“ oder „en“. Nur gespeichert, wenn Sie in der Kopfzeile eine wählen.',
+        de: 'Die gewählte Sprache: „de“ oder „en“. Nur gespeichert, wenn du in der Kopfzeile eine wählst.',
       },
     },
   ],

@@ -36,7 +36,7 @@ export const CONSENT_SERVICE: Service = {
   name: { en: 'Consent', de: 'Einwilligung' },
   description: {
     en: 'Remembers your choices in the Cookie settings.',
-    de: 'Merkt sich Ihre Auswahl in den Cookie-Einstellungen.',
+    de: 'Merkt sich deine Auswahl in den Cookie-Einstellungen.',
   },
   items: [
     {
@@ -45,7 +45,7 @@ export const CONSENT_SERVICE: Service = {
       retention: '6 months',
       description: {
         en: 'Stores your consent choices and their reference code (consent ID).',
-        de: 'Speichert Ihre Einwilligungsauswahl und deren Referenzcode (Consent-ID).',
+        de: 'Speichert deine Einwilligungsauswahl und deren Referenzcode (Consent-ID).',
       },
     },
   ],

@@ -157,7 +157,7 @@
       },
       "description": {
         "en": "Remembers your choices in the Cookie settings.",
-        "de": "Merkt sich Ihre Auswahl in den Cookie-Einstellungen."
+        "de": "Merkt sich deine Auswahl in den Cookie-Einstellungen."
       },
       "categories": [
         "strictly-necessary"
@@ -165,14 +165,14 @@
       "requires": "all",
       "provider": {
         "key": "self",
-        "company": "tristanrw.info",
+        "company": "learn.lilly",
         "legalNoticeUrl": {
-          "en": "https://tristanrw.info/en/legal-notice/",
-          "de": "https://tristanrw.info/de/impressum/"
+          "en": "/impressum/",
+          "de": "/impressum/"
         },
         "privacyPolicyUrl": {
-          "en": "https://tristanrw.info/en/privacy/",
-          "de": "https://tristanrw.info/de/datenschutz/"
+          "en": "/datenschutz/",
+          "de": "/datenschutz/"
         }
       },
       "items": [
@@ -184,7 +184,7 @@
           "retention": "6 months",
           "description": {
             "en": "Stores your consent choices and their reference code (consent ID).",
-            "de": "Speichert Ihre Einwilligungsauswahl und deren Referenzcode (Consent-ID)."
+            "de": "Speichert deine Einwilligungsauswahl und deren Referenzcode (Consent-ID)."
           },
           "retentionDays": 180
         }
@@ -203,7 +203,7 @@
       },
       "description": {
         "en": "Keeps the theme you picked with the switch in the header while you move between pages.",
-        "de": "Behält das mit dem Schalter in der Kopfzeile gewählte Design bei, während Sie zwischen den Seiten wechseln."
+        "de": "Behält das mit dem Schalter in der Kopfzeile gewählte Design bei, während du zwischen den Seiten wechselst."
       },
       "categories": [
         "strictly-necessary"
@@ -211,14 +211,14 @@
       "requires": "all",
       "provider": {
         "key": "self",
-        "company": "tristanrw.info",
+        "company": "learn.lilly",
         "legalNoticeUrl": {
-          "en": "https://tristanrw.info/en/legal-notice/",
-          "de": "https://tristanrw.info/de/impressum/"
+          "en": "/impressum/",
+          "de": "/impressum/"
         },
         "privacyPolicyUrl": {
-          "en": "https://tristanrw.info/en/privacy/",
-          "de": "https://tristanrw.info/de/datenschutz/"
+          "en": "/datenschutz/",
+          "de": "/datenschutz/"
         }
       },
       "items": [
@@ -230,7 +230,7 @@
           "retention": "session",
           "description": {
             "en": "The theme you picked: “light” (Paper) or “dark” (Blueprint). Written only when you use the switch; deleted when you close the tab.",
-            "de": "Das gewählte Design: „light“ (Paper) oder „dark“ (Blueprint). Nur gespeichert, wenn Sie den Schalter betätigen; gelöscht, wenn Sie den Tab schließen."
+            "de": "Das gewählte Design: „light“ (Paper) oder „dark“ (Blueprint). Nur gespeichert, wenn du den Schalter betätigst; gelöscht, wenn du den Tab schließt."
           },
           "retentionDays": null
         }
@@ -258,14 +258,14 @@
       "requires": "all",
       "provider": {
         "key": "self",
-        "company": "tristanrw.info",
+        "company": "learn.lilly",
         "legalNoticeUrl": {
-          "en": "https://tristanrw.info/en/legal-notice/",
-          "de": "https://tristanrw.info/de/impressum/"
+          "en": "/impressum/",
+          "de": "/impressum/"
         },
         "privacyPolicyUrl": {
-          "en": "https://tristanrw.info/en/privacy/",
-          "de": "https://tristanrw.info/de/datenschutz/"
+          "en": "/datenschutz/",
+          "de": "/datenschutz/"
         }
       },
       "items": [
@@ -277,7 +277,7 @@
           "retention": "until you delete it or withdraw consent",
           "description": {
             "en": "The theme you picked: “light” (Paper) or “dark” (Blueprint). Written only when you use the switch.",
-            "de": "Das gewählte Design: „light“ (Paper) oder „dark“ (Blueprint). Nur gespeichert, wenn Sie den Schalter betätigen."
+            "de": "Das gewählte Design: „light“ (Paper) oder „dark“ (Blueprint). Nur gespeichert, wenn du den Schalter betätigst."
           },
           "retentionDays": null
         }
