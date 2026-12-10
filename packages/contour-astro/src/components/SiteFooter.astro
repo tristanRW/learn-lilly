@@ -1,0 +1,75 @@
+---
+// The site footer (Contour's SiteFooter): the title block (wordmark and tagline, the revision
+// date, and a links cell: the About link, or the site's own links in the `links` slot), then the fine print with the copyright and the
+// legal links (slot `legal`).
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  home: { href: string; label: string };
+  /** The site's own name before the wordmark's name; left out on the main site. */
+  site?: string;
+  /** The wordmark's name and suffix (Wordmark). */
+  name?: string;
+  suffix?: string;
+  tagline: string;
+  /** "Revised" and the date (ISO); the cell is left out without one. */
+  revised?: { label: string; date: string };
+  /** The links cell's heading ("Elsewhere"); the cell is left out without `about` or the `links` slot. */
+  elsewhereLabel?: string;
+  /** A link to an About page, labelled with that page's name. */
+  about?: { href: string; label: string } | undefined;
+  /** The copyright line's year and rights holder. */
+  year: string;
+  owner: string;
+}
+
+const { home, site, name, suffix, tagline, revised, elsewhereLabel, about, year, owner } =
+  Astro.props;
+---
+
+<div class="ct-footer-wrap">
+  <footer class="ct-footer">
+    <div class="ct-titleblock ct-framed">
+      <div class="ct-tb">
+        <Wordmark href={home.href} label={home.label} site={site} name={name} suffix={suffix} />
+        <p class="ct-tb__tagline">{tagline}</p>
+      </div>
+      {revised && (
+        <div class="ct-tb">
+          <span class="ct-tb__k">{revised.label}</span>
+          <span class="ct-tb__v">{revised.date}</span>
+        </div>
+      )}
+      {!about && Astro.slots.has('links') && (
+        <div class="ct-tb">
+          <span class="ct-tb__k">{elsewhereLabel}</span>
+          <span class="ct-tb__links">
+            <slot name="links" />
+          </span>
+        </div>
+      )}
+      {about && (
+        <div class="ct-tb">
+          <span class="ct-tb__k">{elsewhereLabel}</span>
+          <span class="ct-tb__links">
+            <a href={about.href}>
+              <svg class="ct-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20c0-4 3-6 7-6s7 2 7 6"></path>
+              </svg>
+              {about.label}
+            </a>
+          </span>
+        </div>
+      )}
+    </div>
+    <p class="ct-footer__fine">
+      <span>
+        © {year} {owner}
+      </span>
+      <span class="ct-footer__legal">
+        <slot name="legal" />
+      </span>
+    </p>
+  </footer>
+</div>

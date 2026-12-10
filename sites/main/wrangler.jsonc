@@ -1,0 +1,22 @@
+// learn.lilly, deployed as a static-assets-only Cloudflare Worker: no Worker script, no adapter.
+// The Worker's root directory is sites/main/: `npm run build` writes dist/, `npx wrangler deploy`
+// (production) or `npx wrangler preview` (other branches) uploads it. Dashboard settings:
+// docs/sites.md.
+// Without this file, `wrangler deploy` auto-configures Astro projects (runs
+// `astro add cloudflare` and rebuilds with the adapter), which breaks the build.
+// Docs: https://developers.cloudflare.com/workers/static-assets/
+{
+  "name": "learn-lilly",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get dist/404.html with a 404 status.
+    "not_found_handling": "404-page",
+    // /path/ serves /path/index.html (Astro's trailingSlash: 'always').
+    "html_handling": "auto-trailing-slash",
+  },
+  // Required by `wrangler preview` (non-production branch builds). The block may be empty.
+  // Docs: https://developers.cloudflare.com/workers/previews/configuration/
+  "previews": {},
+  // Security and caching headers: public/_headers (copied into dist/).
+}

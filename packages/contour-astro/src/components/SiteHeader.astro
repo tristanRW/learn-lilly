@@ -1,0 +1,52 @@
+---
+// The site header (Contour's SiteHeader): wordmark, main navigation, theme switch, any further
+// controls (the slot: the main site's language Dropdown), and the Menu for phones. Every word and
+// link comes in as props, so each site renders the same header. bundle.js: bindThemeToggles(),
+// bindMenus().
+import NavList, { type NavItem } from './NavList.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  home: { href: string; label: string };
+  nav: NavItem[];
+  /** The navigation's accessible name ("Main"). */
+  navLabel: string;
+  /** The Menu button's accessible name. */
+  menuLabel: string;
+  /** The theme switch's label ("Switch to the Blueprint theme"). */
+  themeLabel: string;
+  /** The wordmark's name and suffix (Wordmark). */
+  name?: string;
+  suffix?: string;
+}
+
+const { home, nav, navLabel, menuLabel, themeLabel, name, suffix } = Astro.props;
+---
+
+<div class="ct-header-wrap">
+  <header class="ct-header">
+    <Wordmark href={home.href} label={home.label} name={name} suffix={suffix} />
+    <nav class="ct-nav" aria-label={navLabel}>
+      <NavList items={nav} />
+    </nav>
+    <ThemeSwitch label={themeLabel} />
+    <slot />
+    <details class="ct-menu">
+      <summary class="ct-btn ct-framed ct-focusable ct-menu__btn" aria-label={menuLabel}>
+        <svg class="ct-icon ct-icon--menu" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 17h10"></path>
+        </svg>
+        <svg class="ct-icon ct-icon--close" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12"></path>
+          <path d="M18 6 6 18"></path>
+        </svg>
+      </summary>
+      <nav class="ct-menu__panel ct-framed" aria-label={navLabel}>
+        <NavList items={nav} />
+      </nav>
+    </details>
+  </header>
+</div>

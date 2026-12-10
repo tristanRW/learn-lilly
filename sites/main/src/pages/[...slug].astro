@@ -1,0 +1,37 @@
+---
+import type { GetStaticPaths } from 'astro';
+import HomeView from '../views/HomeView.astro';
+import LessonsView from '../views/LessonsView.astro';
+import LessonView from '../views/LessonView.astro';
+import TextView from '../views/TextView.astro';
+import { assertPagesInMap, getLessons } from '../lib/content';
+import { isTextPage, PAGES, type PageKey, type TextPage } from '../lib/routes';
+
+// Every page of the site, from the page map (src/lib/routes.ts). This file holds no content: it
+// picks the view; the text comes from src/content/.
+type Route =
+  | { kind: 'page'; page: Exclude<PageKey, TextPage> }
+  | { kind: 'text'; page: TextPage }
+  | { kind: 'lesson'; name: string };
+
+export const getStaticPaths = (async () => {
+  await assertPagesInMap();
+  const paths: { params: { slug: string | undefined }; props: Route }[] = [];
+  const at = (slug: string, props: Route) =>
+    paths.push({ params: { slug: slug || undefined }, props });
+  for (const page of Object.keys(PAGES) as PageKey[]) {
+    at(PAGES[page].slug, isTextPage(page) ? { kind: 'text', page } : { kind: 'page', page });
+  }
+  for (const lesson of await getLessons()) {
+    at(`${PAGES.lessons.slug}/${lesson.id}`, { kind: 'lesson', name: lesson.id });
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+const route = Astro.props as Route;
+---
+
+{route.kind === 'page' && route.page === 'home' && <HomeView />}
+{route.kind === 'page' && route.page === 'lessons' && <LessonsView />}
+{route.kind === 'text' && <TextView page={route.page} />}
+{route.kind === 'lesson' && <LessonView name={route.name} />}

@@ -1,0 +1,23 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import DimLine from '@tristanrw/contour-astro/components/DimLine.astro';
+
+export interface Props {
+  title: string;
+  /** The one line under the title; also the meta description. */
+  lede: string;
+}
+
+const { title, lede } = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={lede}
+  mainClass="ct-page ct-section ct-section--top ct-section--flush-bottom"
+>
+  <h1 class="ct-page-title">{title}</h1>
+  <p class="ct-page-lede">{lede}</p>
+  <DimLine />
+  <slot />
+</BaseLayout>

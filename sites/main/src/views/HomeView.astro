@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '@tristanrw/contour-astro/components/Button.astro';
+import Hero from '@tristanrw/contour-astro/components/Hero.astro';
+import Section from '@tristanrw/contour-astro/components/Section.astro';
+import LessonCards from '../components/LessonCards.astro';
+import { facets, getLessons, getPage, getRevisedDate } from '../lib/content';
+import { isoDate } from '@tristanrw/contour-astro/lib/format';
+import { filteredLessonsPath, pagePath } from '../lib/routes';
+import { SITE } from '../lib/site';
+import { T } from '../lib/words';
+
+// The hero text lives in src/content/pages/index.md: the title is the headline, the description
+// the intro.
+const home = await getPage('home');
+const lessons = await getLessons();
+const { subject } = facets(lessons);
+const revised = isoDate(await getRevisedDate()).slice(0, 7); // the month of the newest content
+---
+
+<BaseLayout description={home.data.description} mainClass="">
+  <div class="ct-page ct-page--hero">
+    <Hero
+      title={home.data.title}
+      lede={home.data.description}
+      note={SITE.name}
+      revised={`${T.siteRevised} ${revised}`}
+    >
+      <Button href={pagePath('lessons')} variant="primary">
+        {T.seeLessons}
+      </Button>
+    </Hero>
+  </div>
+
+  {subject.length > 0 && (
+    <Section id="faecher" title={T.bySubject} class="ct-page ct-section">
+      <dl class="ct-facts ct-framed">
+        {subject.map(({ value, label, count }) => (
+          <div>
+            <dt>{T.lessonCount(count)}</dt>
+            <dd>
+              <a href={filteredLessonsPath('fach', value)}>{label}</a>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+  )}
+
+  {lessons.length > 0 && (
+    <Section
+      id="neu"
+      title={T.newLessons}
+      href={pagePath('lessons')}
+      linkLabel={T.allLessons}
+      class="ct-page ct-section ct-section--flush-top"
+    >
+      <LessonCards lessons={lessons.slice(0, 3)} />
+    </Section>
+  )}
+</BaseLayout>

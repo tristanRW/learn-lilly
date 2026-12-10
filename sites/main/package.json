@@ -1,0 +1,31 @@
+{
+  "name": "main",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host",
+    "preview:headers": "contour-serve",
+    "check": "astro check",
+    "astro": "astro",
+    "check:contour": "contour-check",
+    "check:dist": "contour-check --dist",
+    "check:consent": "consent check"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.7",
+    "@tristanrw/consent": "*",
+    "@tristanrw/contour": "*",
+    "@tristanrw/contour-astro": "*",
+    "astro": "^7.4.14",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "typescript": "^6.0.3"
+  }
+}

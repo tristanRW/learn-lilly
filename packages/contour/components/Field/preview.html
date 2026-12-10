@@ -1,0 +1,16 @@
+<!-- @dsCard group="Forms" height=500 width=760 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Field — preview</title></head>
+<body>
+<div class="ct-stage"><form class="ct-stack" style="max-width:520px;gap:28px" novalidate onsubmit="return false">
+  <div class="ct-field" style="width:100%"><label class="ct-field__label" for="f-name">Your name</label><span class="ct-control ct-framed is-focus"><input class="ct-input" id="f-name" autocomplete="name" value="Ada Lovelace"></span></div>
+  <div class="ct-field" style="width:100%"><label class="ct-field__label" for="f-mail">Email</label>
+    <span class="ct-control ct-framed"><input class="ct-input" id="f-mail" type="email" value="ada@" aria-invalid="true" aria-describedby="f-mail-err"></span>
+    <p class="ct-field__error" id="f-mail-err">Enter an email address like name@example.com</p></div>
+  <div class="ct-field" style="width:100%"><label class="ct-field__label" for="f-msg">Message</label><p class="ct-field__help" id="f-msg-help">A few lines is plenty.</p>
+    <span class="ct-control ct-framed"><textarea class="ct-input" id="f-msg" aria-describedby="f-msg-help"></textarea></span></div>
+</form></div>
+
+</body>
+</html>

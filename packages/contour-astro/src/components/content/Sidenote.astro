@@ -1,0 +1,19 @@
+---
+// A sidenote in Prose (packages/contour/components/Prose/README.md): a number in the text and the
+// note beside it (in the margin from 880px, inline below that). Keep it under about 40 words;
+// longer asides are an Inset. In MDX, on the same line as the sentence it belongs to:
+//
+//   …it glares.<Sidenote n={1}>WCAG AA asks for 4.5:1 for body text.</Sidenote> Next sentence…
+interface Props {
+  /** The note's number, counted from 1 in each entry. */
+  n: number;
+}
+
+const { n } = Astro.props;
+---
+
+<span class="ct-sn-ref">{n}</span>
+<span class="ct-sidenote" role="note">
+  <span class="ct-sidenote__num">{n}</span>
+  <slot />
+</span>

@@ -1,0 +1,39 @@
+---
+// A grid of learning pages (Contour's ct-cards). With `filterable`, each cell carries what the
+// list's search, filters and sort read (bindLists in bundle.js): data-date, data-minutes,
+// data-grade-min and one data attribute per facet (FACETS in src/views/LessonsView.astro).
+import { getReadingMinutes, type Lesson } from '../lib/content';
+import { isoDate } from '@tristanrw/contour-astro/lib/format';
+import { topicKey } from '../lib/taxonomy';
+import LessonCard from './LessonCard.astro';
+
+interface Props {
+  lessons: Lesson[];
+  /** Marks the grid for search, filters and sort (`bindLists`). */
+  filterable?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { lessons, filterable = false, headingLevel } = Astro.props;
+---
+
+<div class="ct-cards ct-cards--stretch" data-list={filterable ? '' : undefined}>
+  {lessons.map((lesson) => {
+    const { subject, grades, topic, level, date, tags } = lesson.data;
+    return (
+      <div
+        class="ct-cards__cell"
+        data-date={isoDate(date)}
+        data-minutes={getReadingMinutes(lesson)}
+        data-grade-min={Math.min(...grades)}
+        data-fach={subject}
+        data-stufe={grades.join(' ')}
+        data-thema={topicKey(topic)}
+        data-niveau={level}
+        data-words={tags.join(' ')}
+      >
+        <LessonCard lesson={lesson} headingLevel={headingLevel} />
+      </div>
+    );
+  })}
+</div>

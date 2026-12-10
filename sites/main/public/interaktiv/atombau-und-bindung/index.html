@@ -1,0 +1,406 @@
+<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav class="lilly-back" aria-label="learn.lilly"><a href="/lernen/atombau-und-chemische-bindung/">← Zurück zur Lernseite</a></nav><style>.lilly-back{font:600 15px/1.2 system-ui,sans-serif;padding:10px 16px;background:#155e75}.lilly-back a{color:#fff;text-decoration:none}.lilly-back a:hover{text-decoration:underline}.lilly-back a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+<title>Rutherford-Streuversuch</title>
+<style>
+/* Layout: helles Labor – großes Versuchsbild links, Steuerung + Messwerte rechts, darunter die Atomansicht. Bewusst nur ein helles Thema. */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --line:#d6dbe3; --fg:#1b1f27; --muted:#5b6372;
+  --gold:#a87a12; --alpha:#d9481c; --scint:#13895c; --nucleus:#b07d0a;
+  --f-display:"Spectral",Georgia,"Times New Roman",serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:6px;max-width:68ch}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.5vw,46px);line-height:1.08;margin:0;text-wrap:balance}
+h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+h2{font-family:var(--f-display);font-weight:500;font-size:22px;margin:0;text-wrap:balance}
+p{margin:0;color:var(--muted)}
+p strong{color:var(--fg);font-weight:600}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media (max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#ffffff}
+canvas{display:block;width:100%}
+#apparatus{aspect-ratio:16/11}
+@media (max-width:600px){#apparatus{aspect-ratio:1/1}}
+#atoms{aspect-ratio:16/6;cursor:crosshair}
+@media (max-width:600px){#atoms{aspect-ratio:4/3}}
+aside{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.card h3{margin:0;font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:var(--f-body);font-size:14px;font-weight:500;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:4px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--gold);border-color:var(--gold);color:#ffffff}
+button.primary:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--scint);outline-offset:2px}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.ctl output{font-family:var(--f-mono);color:var(--fg);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 0;border-bottom:1px solid var(--line)}
+td:not(:first-child){text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+td:first-child{color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.note{font-size:12.5px;line-height:1.5}
+.formula{font-family:var(--f-display);font-style:italic;font-size:19px;color:var(--fg);text-align:center;padding:4px 0}
+#hist{aspect-ratio:16/10}
+.section{display:flex;flex-direction:column;gap:12px}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:end}
+.section-head p{max-width:70ch}
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.findings div{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:12px}
+.findings b{font-family:var(--f-display);font-weight:500;font-size:18px;color:var(--fg)}
+.findings span{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{border:none;border-bottom:2px solid transparent;border-radius:0;padding:10px 14px;color:var(--muted);white-space:nowrap}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--gold)}
+.tab span{font-family:var(--f-mono);font-size:12px;color:var(--gold);margin-right:6px}
+.slide{display:flex;flex-direction:column;gap:28px}
+#shell{aspect-ratio:1/1;max-height:640px}
+select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;width:100%}
+.quick button{padding:6px 10px;font-family:var(--f-mono);font-size:13px}
+.quick button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.tile{align-self:center;width:156px;aspect-ratio:1/1;border:2px solid var(--gold);border-radius:4px;background:var(--bg);padding:10px 12px;display:grid;grid-template-rows:auto 1fr auto auto;font-variant-numeric:tabular-nums}
+.tile .row{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:15px;color:var(--fg)}
+.tile .row small{font-size:11px;color:var(--muted);text-align:right;line-height:1.3}
+.tile b{font-family:var(--f-display);font-size:56px;font-weight:700;line-height:1;color:var(--gold);align-self:center;justify-self:center}
+.tile .nm{text-align:center;font-size:14px;color:var(--fg)}
+.tile .ms{text-align:center;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+#bond,#metal,#cov{aspect-ratio:16/9}
+@media (max-width:600px){#bond,#metal,#cov{aspect-ratio:4/3}}
+.iso-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.iso-grid{grid-template-columns:minmax(0,1fr)}}
+.iso{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.iso canvas{aspect-ratio:1/1;max-width:260px;align-self:center;border-radius:4px}
+.iso-head{display:flex;align-items:center;gap:14px}
+.iso-grid:has(.iso-one){grid-template-columns:minmax(0,1fr)}
+.iso-one{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center;max-width:820px}
+@media (max-width:640px){.iso-one{grid-template-columns:minmax(0,1fr)}}
+.iso-one canvas{max-width:300px;width:100%}
+.iso-info{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ticks{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.ticks span.on{color:var(--fg);font-weight:500}
+.nota{display:inline-grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:center;font-family:var(--f-display);color:var(--fg);line-height:1}
+.nota .a{grid-column:1;grid-row:1;font-size:17px;text-align:right;padding-right:2px}
+.nota .z{grid-column:1;grid-row:2;font-size:17px;text-align:right;padding-right:2px;color:var(--alpha)}
+.nota .s{grid-column:2;grid-row:1/3;font-size:46px;font-weight:700}
+.iso-name strong{display:block;font-size:16px}
+.iso-name span{font-size:13px;color:var(--muted)}
+.badge{font-family:var(--f-mono);font-size:11.5px;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.rad{border-color:var(--alpha);color:var(--alpha)}
+.iso-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+.iso-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#ionCv{aspect-ratio:16/9}
+@media (max-width:600px){#ionCv{aspect-ratio:4/3}}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.vs{grid-template-columns:minmax(0,1fr)}}
+.vs .card{border-top:3px solid var(--k)}
+.vs .card h2{color:var(--k)}
+.vs ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.vs ul strong{color:var(--fg);font-weight:600}
+.pick{display:flex;flex-direction:column;gap:6px}
+.pick small{font-size:12px;color:var(--muted)}
+.pick button{padding:6px 10px;font-family:var(--f-mono);font-size:13px}
+.pick button[aria-pressed="true"]{border-color:var(--fg);background:var(--bg)}
+.props{display:flex;flex-wrap:wrap;gap:6px}
+.props span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--fg)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.steps li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:8px 8px;border-radius:4px;cursor:pointer;color:var(--muted);font-size:13.5px;line-height:1.45}
+.steps li b{font-family:var(--f-mono);font-weight:500;font-size:12px;color:var(--muted);padding-top:1px}
+.steps li strong{display:block;color:var(--fg);font-weight:600;font-size:14px}
+.steps li.on{background:var(--bg)}
+.steps li.on b{color:var(--gold)}
+.eq{font-family:var(--f-display);font-size:20px;text-align:center;color:var(--fg)}
+.eq sup{font-size:.6em}
+input#scrub{margin:0}
+</style>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Folien">
+    <button class="tab" role="tab" id="tab1" aria-controls="folie1" aria-selected="true"><span>01</span>Streuversuch</button>
+    <button class="tab" role="tab" id="tab2" aria-controls="folie2" aria-selected="false"><span>02</span>Schalenmodell</button>
+    <button class="tab" role="tab" id="tabIso" aria-controls="isotope" aria-selected="false"><span>03</span>Isotope</button>
+    <button class="tab" role="tab" id="tabIon" aria-controls="ionen" aria-selected="false"><span>04</span>Kationen &amp; Anionen</button>
+    <button class="tab" role="tab" id="tab3" aria-controls="folie3" aria-selected="false"><span>05</span>Ionenbindung</button>
+    <button class="tab" role="tab" id="tab4" aria-controls="folie4" aria-selected="false"><span>06</span>Metallbindung</button>
+    <button class="tab" role="tab" id="tab5" aria-controls="folie5" aria-selected="false"><span>07</span>Elektronenpaarbindung</button>
+  </nav>
+  <div class="slide" id="folie1" role="tabpanel" aria-labelledby="tab1">
+  <header>
+    <h1>Rutherford-<em>Streuversuch</em></h1>
+    <p>Eine Radiumquelle schießt <strong>Alphateilchen</strong> (Heliumkerne, He²⁺) auf eine hauchdünne <strong>Goldfolie</strong>. Ein Zinksulfid-Schirm rund um die Folie leuchtet auf, wo ein Teilchen einschlägt. Fast alle fliegen gerade durch, aber ein winziger Teil prallt zurück, als hätte es eine Mauer getroffen.</p>
+  </header>
+
+  <div class="main">
+    <div class="stage"><canvas id="apparatus" aria-label="Animation des Versuchsaufbaus: Alphateilchen fliegen von der Quelle auf die Goldfolie und werden zum Schirm gestreut"></canvas></div>
+    <aside>
+      <div class="card">
+        <h3>Steuerung</h3>
+        <div class="btns">
+          <button id="play" class="primary">Pause</button>
+          <button id="reset">Zähler zurücksetzen</button>
+        </div>
+        <div class="ctl">
+          <label for="rate">Teilchen pro Sekunde <output id="rateOut">40</output></label>
+          <input id="rate" type="range" min="5" max="400" step="5" value="40">
+        </div>
+        <div class="ctl">
+          <label for="energy">Energie der α-Teilchen <output id="energyOut">5,0 MeV</output></label>
+          <input id="energy" type="range" min="2" max="10" step="0.5" value="5">
+        </div>
+        <label class="chk"><input id="slow" type="checkbox"> Zeitlupe</label>
+      </div>
+      <div class="card">
+        <h3>Zählung am Schirm</h3>
+        <table>
+          <tbody>
+            <tr><td>Gesamt</td><td id="nTot">0</td><td></td></tr>
+            <tr><td><span class="dot" style="background:var(--fg)"></span>0° – 10°</td><td id="n1">0</td><td id="p1">–</td></tr>
+            <tr><td><span class="dot" style="background:var(--scint)"></span>10° – 45°</td><td id="n2">0</td><td id="p2">–</td></tr>
+            <tr><td><span class="dot" style="background:var(--gold)"></span>45° – 90°</td><td id="n4">0</td><td id="p4">–</td></tr>
+            <tr><td><span class="dot" style="background:var(--alpha)"></span>&gt; 90° (zurück)</td><td id="n3">0</td><td id="p3">–</td></tr>
+          </tbody>
+        </table>
+        <p class="note" id="ratio">Zähler enthalten einen Vorlauf von simulierten Treffern.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Atomansicht: was in der Folie passiert</h2>
+      <p class="note">Stark vergrößert und nicht maßstäblich: In Wirklichkeit ist der Kern rund 100&nbsp;000-mal kleiner als das Atom. Klicke in das Bild, um ein Teilchen auf genau dieser Höhe abzufeuern.</p>
+    </div>
+    <div class="stage"><canvas id="atoms" aria-label="Vergrößerte Ansicht: Alphateilchen fliegen auf Hyperbelbahnen an Goldkernen vorbei"></canvas></div>
+  </section>
+
+  <section class="findings">
+    <div><b>Atome sind fast leer</b><span>Die meisten Teilchen fliegen ungestört durch. Die Elektronenhülle ist für ein schweres α-Teilchen praktisch kein Hindernis.</span></div>
+    <div><b>Die Ladung sitzt im Kern</b><span>Starke Ablenkungen gibt es nur sehr nah an einem winzigen, positiv geladenen und schweren Zentrum, dem Atomkern (Gold: Z = 79).</span></div>  </section>
+  </div>
+
+  <div class="slide" id="folie2" role="tabpanel" aria-labelledby="tab2" hidden>
+    <header>
+      <h1>Schalen<em>modell</em></h1>
+      <p>Rutherford zeigte: Die positive Ladung sitzt in einem winzigen <strong>Kern</strong> aus Protonen und Neutronen. Bohr ergänzte, dass sich die <strong>Elektronen</strong> nur auf bestimmten Bahnen bewegen, den Schalen K, L, M, N … Auf die n-te Schale passen höchstens 2n² Elektronen.</p>
+    </header>
+    <div class="main">
+      <div class="stage"><canvas id="shell" aria-label="Schalenmodell des gewählten Atoms mit Kern und Elektronen auf ihren Schalen"></canvas></div>
+      <aside>
+        <div class="card">
+          <h3>Element</h3>
+          <div class="tile" aria-label="Element wie im Periodensystem">
+            <div class="row"><span id="tZ">79</span><small id="tSh">2<br>8<br>18</small></div>
+            <b id="elSym">Au</b>
+            <div class="nm" id="elName">Gold</div>
+            <div class="ms" id="tM">196,97</div>
+          </div>
+          <select id="el" aria-label="Element wählen"></select>
+          <div class="btns quick" id="quick"></div>
+        </div>
+        <div class="card">
+          <h3>Aufbau</h3>
+          <table>
+            <tbody>
+              <tr><td><span class="dot" style="background:var(--alpha)"></span>Protonen</td><td id="aP">79</td></tr>
+              <tr><td><span class="dot" style="background:#8a94a8"></span>Neutronen</td><td id="aN">118</td></tr>
+              <tr><td><span class="dot" style="background:#2f5fd0"></span>Elektronen</td><td id="aE">79</td></tr>
+              <tr><td>Massenzahl</td><td id="aA">197</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Schalenbelegung</h3>
+          <table><tbody id="shellRows"></tbody></table>        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="slide" id="isotope" role="tabpanel" aria-labelledby="tabIso" hidden>
+    <header>
+      <h1>Iso<em>tope</em></h1>
+      <p>Isotope sind Atome desselben Elements mit <strong>gleich vielen Protonen</strong>, aber <strong>unterschiedlich vielen Neutronen</strong>. Die Elektronenhülle ist gleich, deshalb verhalten sie sich chemisch fast gleich. Sie unterscheiden sich in der Masse, und manche sind radioaktiv. Die Massenzahl oben links ist Protonen plus Neutronen, die Ordnungszahl unten links die Zahl der Protonen.</p>
+    </header>
+    <div class="iso-legend">
+      <span><i style="background:#d9481c"></i>Proton</span>
+      <span><i style="background:#8a94a8"></i>Neutron</span>
+      <span><i style="background:#2f5fd0"></i>Elektron</span>
+    </div>
+    <section class="section">
+      <h2>Wasserstoff</h2>
+      <div class="iso-grid" id="isoH"></div>
+    </section>
+    <section class="section">
+      <h2>Kohlenstoff</h2>
+      <div class="iso-grid" id="isoC"></div>
+    </section>
+  </div>
+
+  <div class="slide" id="ionen" role="tabpanel" aria-labelledby="tabIon" hidden>
+    <header>
+      <h1>Kationen &amp; <em>Anionen</em></h1>
+      <p>Ein Atom ist elektrisch neutral: Es hat gleich viele Protonen (+) wie Elektronen (−). Gibt es Elektronen ab oder nimmt es welche auf, entsteht ein geladenes Teilchen, ein <strong>Ion</strong>. Ziel ist meist eine volle Außenschale wie bei einem Edelgas.</p>
+    </header>
+    <div class="main">
+      <div class="stage"><canvas id="ionCv" aria-label="Animation: Ein Atom gibt Elektronen ab oder nimmt Elektronen auf und wird zum Ion"></canvas></div>
+      <aside>
+        <div class="card">
+          <h3>Atom wählen</h3>
+          <div class="pick">
+            <small style="color:#c27a07">Metalle bilden Kationen</small>
+            <div class="btns" id="pickK"></div>
+          </div>
+          <div class="pick">
+            <small style="color:#3f8a22">Nichtmetalle bilden Anionen</small>
+            <div class="btns" id="pickA"></div>
+          </div>
+          <div class="btns"><button id="ionReplay">Nochmal abspielen</button></div>
+        </div>
+        <div class="card">
+          <h3>Ergebnis</h3>
+          <table><tbody>
+            <tr><td>Ion</td><td id="iName">Na⁺</td></tr>
+            <tr><td>Art</td><td id="iKind">Kation</td></tr>
+            <tr><td>Elektronen</td><td id="iE">11 → 10</td></tr>
+            <tr><td>Schalen</td><td id="iSh">2·8·1 → 2·8</td></tr>
+            <tr><td>Wie das Edelgas</td><td id="iNoble">Neon</td></tr>
+          </tbody></table>
+        </div>
+      </aside>
+    </div>
+    <div class="vs">
+      <div class="card" style="--k:#c27a07">
+        <h2>Kation (positiv)</h2>
+        <ul>
+          <li><strong>Gibt Elektronen ab.</strong> Danach gibt es mehr Protonen als Elektronen.</li>
+          <li>Typisch für <strong>Metalle</strong> mit wenigen Außenelektronen, z. B. Na⁺, Mg²⁺, Al³⁺.</li>
+          <li>Die Ladung entspricht der Zahl der abgegebenen Elektronen.</li>
+          <li>Wird <strong>kleiner</strong> als das Atom, weil die äußere Schale wegfällt.</li>        </ul>
+      </div>
+      <div class="card" style="--k:#3f8a22">
+        <h2>Anion (negativ)</h2>
+        <ul>
+          <li><strong>Nimmt Elektronen auf.</strong> Danach gibt es mehr Elektronen als Protonen.</li>
+          <li>Typisch für <strong>Nichtmetalle</strong> mit vielen Außenelektronen, z. B. Cl⁻, O²⁻, S²⁻.</li>
+          <li>Die Ladung entspricht der Zahl der aufgenommenen Elektronen.</li>
+          <li>Wird etwas <strong>größer</strong> als das Atom.</li>        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="folie3" role="tabpanel" aria-labelledby="tab3" hidden>
+    <header>
+      <h1>Ionen<em>bindung</em></h1>
+      <p>Natrium hat ein einzelnes Elektron auf der äußersten Schale, Chlor hat sieben. Natrium gibt sein Außenelektron an Chlor ab. Beide erreichen so eine volle Außenschale (Edelgaskonfiguration). Die entstandenen Ionen <strong>Na⁺</strong> und <strong>Cl⁻</strong> ziehen sich elektrisch an und bilden <strong>Natriumchlorid</strong>, also Kochsalz.</p>
+    </header>
+    <div class="main">
+      <div class="stage"><canvas id="bond" aria-label="Animation: Natrium gibt ein Elektron an Chlor ab, die Ionen ziehen sich an und bilden ein Ionengitter"></canvas></div>
+      <aside>
+        <div class="card">
+          <h3>Ablauf</h3>
+          <div class="btns">
+            <button id="bPlay" class="primary">Pause</button>
+            <button id="bRestart">Von vorn</button>
+          </div>
+          <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+          <ol class="steps" id="steps">
+            <li data-t="0"><b>1</b><span><strong>Zwei Atome</strong>Na: 2 · 8 · 1 Elektronen. Cl: 2 · 8 · 7 Elektronen. Beide sind elektrisch neutral.</span></li>
+            <li data-t="3.5"><b>2</b><span><strong>Elektronenübergang</strong>Das Außenelektron des Natriums wandert in die Lücke der äußeren Chlor-Schale.</span></li>
+            <li data-t="6"><b>3</b><span><strong>Ionen entstehen</strong>Na⁺ (2 · 8) hat jetzt einen Überschuss an Protonen, Cl⁻ (2 · 8 · 8) ein Elektron zu viel.</span></li>
+            <li data-t="7.5"><b>4</b><span><strong>Anziehung</strong>Positive und negative Ladung ziehen sich an (Coulomb-Kraft): die Ionenbindung.</span></li>
+            <li data-t="9.5"><b>5</b><span><strong>Ionengitter</strong>Viele Na⁺ und Cl⁻ ordnen sich abwechselnd zu einem Kristall: Kochsalz.</span></li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Reaktion</h3>
+          <div class="eq">Na + Cl → Na<sup>+</sup> + Cl<sup>−</sup> → NaCl</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="slide" id="folie4" role="tabpanel" aria-labelledby="tab4" hidden>
+    <header>
+      <h1>Metall<em>bindung</em></h1>
+      <p>In einem Metall wie <strong>Natrium</strong> sitzen die Atome dicht gepackt in einem Gitter. Ihre Außenelektronen sind nur schwach gebunden und lösen sich. Zurück bleiben positive <strong>Atomrümpfe</strong>, zwischen denen sich die Elektronen frei bewegen, das <strong>Elektronengas</strong>. Diese freien Elektronen halten das Gitter zusammen.</p>
+    </header>
+    <div class="main">
+      <div class="stage"><canvas id="metal" aria-label="Animation: Natriumatome geben ihre Außenelektronen ab, die freien Elektronen bewegen sich als Elektronengas zwischen den positiven Atomrümpfen und fließen bei angelegter Spannung zum Pluspol"></canvas></div>
+      <aside>
+        <div class="card">
+          <h3>Ablauf</h3>
+          <div class="btns">
+            <button id="mPlay" class="primary">Pause</button>
+            <button id="mRestart">Von vorn</button>
+          </div>
+          <input id="mScrub" type="range" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+          <ol class="steps" id="mSteps">
+            <li data-t="0"><b>1</b><span><strong>Metallatome im Gitter</strong>Jedes Natriumatom (2 · 8 · 1) hat ein Außenelektron.</span></li>
+            <li data-t="2.5"><b>2</b><span><strong>Elektronen lösen sich</strong>Die Außenelektronen sind nur schwach an ihr Atom gebunden und lösen sich.</span></li>
+            <li data-t="5"><b>3</b><span><strong>Atomrümpfe und Elektronengas</strong>Zurück bleiben Na⁺-Rümpfe. Die Elektronen gehören keinem Atom mehr und bewegen sich frei.</span></li>
+            <li data-t="7.5"><b>4</b><span><strong>Zusammenhalt</strong>Das negative Elektronengas hält die positiven Rümpfe zusammen: die Metallbindung.</span></li>
+            <li data-t="12"><b>5</b><span><strong>Strom fließt</strong>Liegt eine Spannung an, wandern die freien Elektronen zum Pluspol. Darum leiten Metalle Strom.</span></li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Typische Eigenschaften</h3>
+          <div class="props"><span>leitet Strom</span><span>leitet Wärme</span><span>verformbar</span><span>metallischer Glanz</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="slide" id="folie5" role="tabpanel" aria-labelledby="tab5" hidden>
+    <header>
+      <h1>Elektronenpaar<em>bindung</em></h1>
+      <p>Zwischen Nichtmetallatomen wie zwei <strong>Chloratomen</strong> gibt keines ein Elektron ab. Stattdessen steuert jedes Atom ein Elektron bei. Das so entstandene <strong>gemeinsame Elektronenpaar</strong> gehört beiden Atomen. So erreichen beide ein Oktett, also acht Außenelektronen. Diese Bindung heißt auch kovalente Bindung oder Atombindung.</p>
+    </header>
+    <div class="main">
+      <div class="stage"><canvas id="cov" aria-label="Animation: Zwei Chloratome nähern sich, teilen ein Elektronenpaar und bilden ein Cl2-Molekül, dargestellt am Ende als Lewis-Formel"></canvas></div>
+      <aside>
+        <div class="card">
+          <h3>Ablauf</h3>
+          <div class="btns">
+            <button id="cPlay" class="primary">Pause</button>
+            <button id="cRestart">Von vorn</button>
+          </div>
+          <input id="cScrub" type="range" min="0" max="1000" value="0" aria-label="Zeitpunkt der Animation">
+          <ol class="steps" id="cSteps">
+            <li data-t="0"><b>1</b><span><strong>Zwei Chloratome</strong>Je 7 Außenelektronen (2 · 8 · 7). Zum Oktett fehlt jeweils eines.</span></li>
+            <li data-t="2"><b>2</b><span><strong>Annäherung</strong>Die Atome nähern sich, bis ihre äußeren Schalen überlappen.</span></li>
+            <li data-t="4.5"><b>3</b><span><strong>Gemeinsames Elektronenpaar</strong>Jedes Atom gibt sein ungepaartes Elektron in den Überlappungsbereich. Das Paar gehört beiden.</span></li>
+            <li data-t="6.5"><b>4</b><span><strong>Oktett erreicht</strong>Zählt man das gemeinsame Paar bei beiden mit, hat jedes Chloratom 8 Außenelektronen.</span></li>
+            <li data-t="8.5"><b>5</b><span><strong>Lewis-Formel</strong>Der Strich zwischen den Atomen ist das bindende Elektronenpaar, die übrigen Striche sind freie Elektronenpaare.</span></li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Reaktion</h3>
+          <div class="eq">Cl + Cl → Cl<sub style="font-size:.6em">2</sub></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script src="app-1.js"></script>
+
+<script src="app-2.js"></script>
+
+<script src="app-3.js"></script>
+
+<script src="app-4.js"></script>
+
+<script src="app-5.js"></script>
+
+<script src="app-6.js"></script>
+
+</body></html>

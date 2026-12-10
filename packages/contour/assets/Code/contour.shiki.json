@@ -1,0 +1,283 @@
+{
+  "name": "contour",
+  "displayName": "Contour (Paper and Blueprint)",
+  "type": "light",
+  "semanticHighlighting": false,
+  "colors": {
+    "editor.foreground": "var(--code-fg)",
+    "editor.background": "var(--code-bg)"
+  },
+  "tokenColors": [
+    {
+      "settings": {
+        "foreground": "var(--code-fg)",
+        "background": "var(--code-bg)"
+      }
+    },
+    {
+      "name": "Comments — muted, italic",
+      "scope": [
+        "comment",
+        "punctuation.definition.comment",
+        "string.comment",
+        "comment.block.documentation"
+      ],
+      "settings": {
+        "foreground": "var(--code-comment)",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Doc-comment tags stay in the comment",
+      "scope": [
+        "comment keyword",
+        "comment storage.type",
+        "comment entity.name.type",
+        "comment variable",
+        "comment punctuation"
+      ],
+      "settings": {
+        "foreground": "var(--code-comment)",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Keywords — the one ink",
+      "scope": [
+        "keyword",
+        "keyword.control",
+        "keyword.operator.new",
+        "keyword.operator.expression",
+        "keyword.operator.logical.python",
+        "keyword.other",
+        "storage",
+        "storage.type",
+        "storage.modifier",
+        "keyword.control.import",
+        "keyword.control.export",
+        "keyword.control.from",
+        "keyword.control.at-rule",
+        "punctuation.definition.keyword",
+        "variable.language.this",
+        "variable.language.super",
+        "support.type.primitive",
+        "support.type.builtin",
+        "entity.name.tag",
+        "entity.name.tag.css",
+        "support.type.property-name.toml.table",
+        "entity.name.section.toml"
+      ],
+      "settings": {
+        "foreground": "var(--code-keyword)"
+      }
+    },
+    {
+      "name": "Strings and values — ink, bold",
+      "scope": [
+        "string",
+        "string.quoted",
+        "string.template",
+        "string.regexp",
+        "string.unquoted",
+        "constant.numeric",
+        "constant.language",
+        "constant.character",
+        "constant.other",
+        "constant.other.color",
+        "support.constant",
+        "support.constant.property-value.css",
+        "keyword.other.unit",
+        "markup.inline.raw",
+        "markup.fenced_code.block",
+        "entity.other.attribute-name.class.css",
+        "entity.other.attribute-name.id.css"
+      ],
+      "settings": {
+        "foreground": "var(--code-value)",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Quotes and delimiters of strings keep the weight",
+      "scope": [
+        "punctuation.definition.string",
+        "punctuation.support.type.property-name"
+      ],
+      "settings": {
+        "foreground": "var(--code-value)",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Template expressions go back to plain code",
+      "scope": [
+        "meta.template.expression",
+        "punctuation.definition.template-expression",
+        "punctuation.section.embedded"
+      ],
+      "settings": {
+        "foreground": "var(--code-fg)",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Plain code: names, functions, properties",
+      "scope": [
+        "variable",
+        "variable.other",
+        "variable.parameter",
+        "entity.name.function",
+        "support.function",
+        "entity.name.type",
+        "entity.name.class",
+        "support.class",
+        "support.type.property-name",
+        "meta.object-literal.key",
+        "entity.other.attribute-name",
+        "meta.property-name",
+        "support.variable",
+        "entity.name.command"
+      ],
+      "settings": {
+        "foreground": "var(--code-fg)",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Punctuation and operators — muted",
+      "scope": [
+        "punctuation",
+        "meta.brace",
+        "keyword.operator",
+        "keyword.operator.assignment",
+        "keyword.operator.arithmetic",
+        "keyword.operator.comparison",
+        "keyword.operator.type",
+        "keyword.operator.optional",
+        "punctuation.definition.tag",
+        "punctuation.separator",
+        "punctuation.terminator",
+        "punctuation.accessor"
+      ],
+      "settings": {
+        "foreground": "var(--code-punct)",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Markdown headings",
+      "scope": [
+        "markup.heading",
+        "entity.name.section.markdown",
+        "punctuation.definition.heading.markdown"
+      ],
+      "settings": {
+        "foreground": "var(--code-fg)",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown emphasis",
+      "scope": [
+        "markup.italic"
+      ],
+      "settings": {
+        "foreground": "var(--code-fg)",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Markdown strong",
+      "scope": [
+        "markup.bold"
+      ],
+      "settings": {
+        "foreground": "var(--code-fg)",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown links",
+      "scope": [
+        "markup.underline.link",
+        "string.other.link",
+        "markup.link"
+      ],
+      "settings": {
+        "foreground": "var(--code-keyword)",
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "name": "Markdown quotes and lists",
+      "scope": [
+        "markup.quote",
+        "punctuation.definition.list.begin.markdown",
+        "beginning.punctuation.definition.list.markdown"
+      ],
+      "settings": {
+        "foreground": "var(--code-punct)",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Diff: added",
+      "scope": [
+        "markup.inserted",
+        "meta.diff.header.to-file",
+        "punctuation.definition.inserted"
+      ],
+      "settings": {
+        "foreground": "var(--code-inserted)",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Diff: removed",
+      "scope": [
+        "markup.deleted",
+        "meta.diff.header.from-file",
+        "punctuation.definition.deleted"
+      ],
+      "settings": {
+        "foreground": "var(--code-deleted)",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Diff: ranges",
+      "scope": [
+        "meta.diff.range",
+        "meta.diff.header"
+      ],
+      "settings": {
+        "foreground": "var(--code-comment)",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Shell: prompt and output",
+      "scope": [
+        "punctuation.definition.prompt",
+        "meta.output",
+        "markup.output"
+      ],
+      "settings": {
+        "foreground": "var(--code-comment)",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Errors",
+      "scope": [
+        "invalid",
+        "invalid.illegal",
+        "invalid.deprecated"
+      ],
+      "settings": {
+        "foreground": "var(--code-deleted)",
+        "fontStyle": "underline"
+      }
+    }
+  ]
+}

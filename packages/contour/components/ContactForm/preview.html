@@ -1,0 +1,20 @@
+<!-- @dsCard group="About" height=598 width=1100 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ContactForm — preview</title></head>
+<body>
+<div class="ct-stage"><div class="ct-contact">
+    <form class="ct-contact__form" action="/api/contact" method="post" novalidate onsubmit="return false">
+      <h3>Write to me</h3>
+      <div class="ct-field"><label class="ct-field__label" for="c-name">Your name</label><span class="ct-control ct-framed"><input class="ct-input" id="c-name" name="name" autocomplete="name" required></span></div>
+      <div class="ct-field"><label class="ct-field__label" for="c-mail">Email</label><span class="ct-control ct-framed"><input class="ct-input" id="c-mail" name="email" type="email" autocomplete="email" required></span></div>
+      <div class="ct-field"><label class="ct-field__label" for="c-msg">Message</label><p class="ct-field__help" id="c-msg-help">What you’re working on and how I could help. A few lines is plenty.</p><span class="ct-control ct-framed"><textarea class="ct-input" id="c-msg" name="message" aria-describedby="c-msg-help" required></textarea></span></div>
+      <div class="ct-contact__trap" aria-hidden="true"><label for="c-web">Leave this empty</label><input id="c-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="ct-contact__foot"><button class="ct-btn ct-btn--primary ct-framed ct-focusable" type="submit"><span class="ct-btn__sheet">Send message</span></button><p class="ct-contact__note">I use your address only to reply.</p></div>
+      
+    </form>
+    <div><h3>Elsewhere</h3><ul class="ct-elsewhere" aria-label="Elsewhere"><li><a href="#" rel="me"><span class="ct-elsewhere__name">GitHub</span><span class="ct-elsewhere__handle">@[handle]</span><svg class="ct-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a></li><li><a href="#" rel="me"><span class="ct-elsewhere__name">X</span><span class="ct-elsewhere__handle">@[handle]</span><svg class="ct-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a></li><li><a href="#" rel="me"><span class="ct-elsewhere__name">[Other]</span><span class="ct-elsewhere__handle">[handle]</span><svg class="ct-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a></li></ul></div>
+  </div></div>
+<script>if(window.Contour&&window.Contour.bindPeel)window.Contour.bindPeel();</script>
+</body>
+</html>

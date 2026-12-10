@@ -1,0 +1,49 @@
+---
+// The cookie declaration as page content (inside Contour's Prose). It is shared: every site renders
+// the same declaration, the services of all sites (src/declaration.ts), each with the sites it is
+// used on, so that it covers every site like the privacy policy does. A link opens this site's
+// Cookie settings, where the visitor sees and controls what is allowed here (the browser keeps a
+// decision per site). The site's page supplies the title and the frame.
+import { declaration } from 'virtual:tristanrw-consent';
+import { fmt, list, texts } from '../texts.ts';
+import type { Locale } from '../types.ts';
+import ServiceDetails from './ServiceDetails.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = texts(lang);
+const listed = (category: string) =>
+  Object.values(declaration.services).filter(
+    (s) => s.categories.includes(category as never) && s.requires !== 'any',
+  );
+const host = Astro.site?.host ?? '';
+const [beforeSettings, afterSettings] = fmt(t.declarationSettings, { host }).split('{settings}');
+---
+
+<p>{fmt(t.declarationIntro, { sites: list(declaration.sites, lang) })}</p>
+<p>
+  {beforeSettings}
+  <a href="#cookie-settings" data-cookie-settings="">
+    {t.cookieSettings}
+  </a>
+  {afterSettings}
+</p>
+{declaration.categories.map((category) => (
+  <>
+    <h2>{t.category[category].name}</h2>
+    <p>{t.category[category].description}</p>
+    {listed(category).map((service) => (
+      <ServiceDetails
+        service={service}
+        lang={lang}
+        category={category}
+        variant="page"
+        sites={service.sites}
+      />
+    ))}
+  </>
+))}
+<p>{fmt(t.ocdAttribution, { ocd: t.ocdName, date: declaration.ocd.date })}</p>

@@ -1,0 +1,34 @@
+---
+import { isoDate } from '@tristanrw/contour-astro/lib/format';
+import { T } from '../lib/words';
+import BaseLayout from './BaseLayout.astro';
+import DimLine from '@tristanrw/contour-astro/components/DimLine.astro';
+import Prose from '@tristanrw/contour-astro/components/Prose.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  updated?: Date | undefined;
+}
+
+const { title, description, updated } = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  mainClass="ct-page ct-section ct-section--top ct-section--flush-bottom"
+>
+  <article class="ct-textpage">
+    <h1>{title}</h1>
+    {updated && (
+      <p class="ct-meta ct-textpage__meta">
+        {T.lastUpdated} {isoDate(updated)}
+      </p>
+    )}
+    <DimLine />
+    <Prose>
+      <slot />
+    </Prose>
+  </article>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+// The links of a site's main navigation, the current one marked. SiteHeader shows them twice: in
+// its nav bar from 600px, in the Menu panel below.
+export interface NavItem {
+  href: string;
+  label: string;
+  current?: boolean;
+}
+
+interface Props {
+  items: NavItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul>
+  {items.map(({ href, label, current }) => (
+    <li>
+      <a href={href} aria-current={current ? 'page' : undefined}>
+        {label}
+      </a>
+    </li>
+  ))}
+</ul>

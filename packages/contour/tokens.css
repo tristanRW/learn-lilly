@@ -1,0 +1,67 @@
+/* tokens.css — generated from tokens.json by assets/Tokens/make-tokens.mjs. Do not edit by hand. */
+:root, [data-theme="light"] {
+  --paper: #f6f8fa;
+  --paper-raised: #ffffff;
+  --paper-sunken: #eaeef3;
+  --ink: #1e2833;
+  --ink-muted: #4d5a68;
+  --line: #77838f;
+  --line-faint: #d5dce4;
+  --contour: #d3e0e6;
+  --contour-index: #a9c2cc;
+  --accent: #155e75;
+  --accent-strong: #0c4357;
+  --on-accent: #ffffff;
+  --accent-wash: #dbeef3;
+  --error: #a3302e;
+  --shadow-float: 0 18px 36px -18px #252b2e40;
+}
+[data-theme="dark"] {
+  --paper: #173656;
+  --paper-raised: #1d4166;
+  --paper-sunken: #122c47;
+  --ink: #e8eef4;
+  --ink-muted: #a7bdd3;
+  --line: #7f9fc1;
+  --line-faint: #28496e;
+  --contour: #27486c;
+  --contour-index: #3c6690;
+  --accent: #93d2ee;
+  --accent-strong: #bfe6f7;
+  --on-accent: #173656;
+  --accent-wash: #24506f;
+  --error: #ffa094;
+  --shadow-float: 0 18px 36px -18px #061424cc;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-none: 0;
+  --radius-round: 9999px;
+  --stroke-fine: 1px;
+  --stroke-bold: 1.5px;
+  --page-max: 1200px;
+  --measure: 66ch;
+  --margin-note: 200px;
+  --gutter-phone: 20px;
+  --gutter-tablet: 32px;
+  --gutter-desktop: 48px;
+  --bp-tablet: 600px;
+  --bp-landscape: 900px;
+  --bp-desktop: 1200px;
+  --overshoot: 5px;
+  --font-serif: "Literata", "Iowan Old Style", Charter, Georgia, serif;
+  --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-code: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+@font-face { font-family: "Literata"; src: url("./fonts/Literata-Variable-latin.woff2") format("woff2"); font-weight: 300 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("./fonts/Literata-Italic-Variable-latin.woff2") format("woff2"); font-weight: 300 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("./fonts/AtkinsonHyperlegibleNext-Variable-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("./fonts/AtkinsonHyperlegibleNext-Italic-Variable-latin.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }

@@ -1,0 +1,38 @@
+---
+import { isoDate } from '@tristanrw/contour-astro/lib/format';
+import { T } from '../lib/words';
+import DimLine from '@tristanrw/contour-astro/components/DimLine.astro';
+import ReadingTime from './ReadingTime.astro';
+
+interface Props {
+  title: string;
+  dek: string;
+  /** A short line above the facts, e.g. "Mathematik · 7.–8. Schulstufe". */
+  kicker?: string;
+  date: Date;
+  updated?: Date | undefined;
+  minutes: number;
+}
+
+const { title, dek, kicker, date, updated, minutes } = Astro.props;
+---
+
+<header class="ct-article-head">
+  <h1>{title}</h1>
+  <p class="ct-article-head__dek">{dek}</p>
+  <div class="ct-article-head__meta">
+    {kicker && <span class="ct-meta">{kicker}</span>}
+    <time class="ct-meta" datetime={isoDate(date)}>
+      {isoDate(date)}
+    </time>
+    {updated && (
+      <span class="ct-meta">
+        {T.revised} {isoDate(updated)}
+      </span>
+    )}
+    <ReadingTime minutes={minutes} />
+  </div>
+  {/* Facts under the meta line, e.g. a learning page's FactSheet. */}
+  <slot />
+  <DimLine />
+</header>

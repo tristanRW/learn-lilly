@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      astro:
+        patterns: ['astro', '@astrojs/*']
+      tooling:
+        patterns: ['eslint*', '@eslint/*', 'typescript*', 'prettier*', 'globals']
+    open-pull-requests-limit: 5
+    ignore:
+      # TypeScript majors need support from @astrojs/check (npm run check) and
+      # typescript-eslint (npm run lint). As of TypeScript 7.0 neither supports
+      # it (see tristanRW/tristanrwinfo#7). Remove this rule once both do.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

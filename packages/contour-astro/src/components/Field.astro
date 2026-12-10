@@ -1,0 +1,61 @@
+---
+// The design system's Field (packages/contour/components/Field/README.md): a visible label above a
+// framed input, with optional help text and an error that says how to fix it. With a control of
+// its own in the slot (a Dropdown), the label is a <span> with `labelId` for its aria-labelledby.
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'input'>, 'class' | 'id'> & {
+  label: string;
+  /** The input's id; the label points at it. */
+  id?: string;
+  /** With a control in the slot: the label's id. */
+  labelId?: string;
+  /** Classes of the field (`ct-listbar__search` …), next to `ct-field`. */
+  class?: HTMLAttributes<'div'>['class'];
+  /** Help text between the label and the input. */
+  help?: string;
+  /** What is wrong and how to fix it; marks the input invalid. */
+  error?: string;
+};
+
+const { label, id, labelId, class: className, help, error, ...attrs } = Astro.props;
+const custom = Astro.slots.has('default');
+const helpId = help && id ? `${id}-help` : undefined;
+const errorId = error && id ? `${id}-err` : undefined;
+const describedBy = [helpId, errorId].filter(Boolean).join(' ') || undefined;
+---
+
+<div class:list={['ct-field', className]}>
+  {custom ? (
+    <span class="ct-field__label" id={labelId}>
+      {label}
+    </span>
+  ) : (
+    <label class="ct-field__label" for={id}>
+      {label}
+    </label>
+  )}
+  {help && (
+    <p class="ct-field__help" id={helpId}>
+      {help}
+    </p>
+  )}
+  {custom ? (
+    <slot />
+  ) : (
+    <span class="ct-control ct-framed">
+      <input
+        class="ct-input"
+        id={id}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={describedBy}
+        {...attrs}
+      />
+    </span>
+  )}
+  {error && (
+    <p class="ct-field__error" id={errorId}>
+      {error}
+    </p>
+  )}
+</div>

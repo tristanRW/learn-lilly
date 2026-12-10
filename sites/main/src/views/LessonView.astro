@@ -1,0 +1,62 @@
+---
+import { getEntry } from 'astro:content';
+import PostLayout from '../layouts/PostLayout.astro';
+import ArticleHeader from '../components/ArticleHeader.astro';
+import Button from '@tristanrw/contour-astro/components/Button.astro';
+import DimLine from '@tristanrw/contour-astro/components/DimLine.astro';
+import Section from '@tristanrw/contour-astro/components/Section.astro';
+import EntryContent from '../components/EntryContent.astro';
+import LessonCards from '../components/LessonCards.astro';
+import LessonFacts from '../components/LessonFacts.astro';
+import { getReadingMinutes, getRelated, lessonFacts } from '../lib/content';
+import { interactivePath } from '../lib/routes';
+import { T } from '../lib/words';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const lesson = await getEntry('lessons', name);
+if (!lesson) throw new Error(`Missing learning page ${name}`);
+const { title, description, date, updated, interactive } = lesson.data;
+const facts = lessonFacts(lesson);
+const related = await getRelated(lesson);
+---
+
+<PostLayout title={title} description={description}>
+  <Fragment slot="header">
+    <ArticleHeader
+      title={title}
+      dek={description}
+      kicker={`${facts.subject} · ${facts.grades}`}
+      date={date}
+      updated={updated}
+      minutes={getReadingMinutes(lesson)}
+    >
+      <LessonFacts lesson={lesson} />
+    </ArticleHeader>
+    {interactive && (
+      <aside class="ct-inset ct-framed" role="note">
+        <p class="ct-inset__label">{T.interactive}</p>
+        <p>{T.interactiveHint}</p>
+        <p>
+          <Button href={interactivePath(interactive)} variant="primary">
+            {T.openInteractive}
+          </Button>
+        </p>
+      </aside>
+    )}
+  </Fragment>
+  <EntryContent entry={lesson} />
+  <Fragment slot="after">
+    {related.length > 0 && (
+      <>
+        <DimLine />
+        <Section id="passt-dazu" title={T.related} class="ct-section ct-section--flush-bottom">
+          <LessonCards lessons={related} />
+        </Section>
+      </>
+    )}
+  </Fragment>
+</PostLayout>

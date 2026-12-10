@@ -1,0 +1,19 @@
+---
+// The body of a page or learning page, rendered from src/content/. Entries are Markdown (.md) by
+// default; an entry renamed to .mdx can use the components below without importing them, and its
+// `---` draws a dimension line. Markdown ignores them (and keeps a plain rule for `---`).
+import { render, type CollectionEntry } from 'astro:content';
+import DimLine from '@tristanrw/contour-astro/components/DimLine.astro';
+import Inset from './content/Inset.astro';
+import Quote from '@tristanrw/contour-astro/components/content/Quote.astro';
+import Sidenote from '@tristanrw/contour-astro/components/content/Sidenote.astro';
+
+interface Props {
+  entry: CollectionEntry<'pages' | 'lessons'>;
+}
+
+const { Content } = await render(Astro.props.entry);
+const components = { hr: DimLine, Inset, Quote, Sidenote };
+---
+
+<Content components={components} />

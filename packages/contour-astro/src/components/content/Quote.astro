@@ -1,0 +1,21 @@
+---
+// A quotation in Prose, with an optional source under it (styled by `.ct-prose blockquote`).
+// A plain Markdown `>` quote needs no component; use this one for the source line:
+//
+//   <Quote source="Working rule for this site">Contrast is a floor, not a target.</Quote>
+import { asBlock } from '../../lib/html';
+
+interface Props {
+  /** Who or what is quoted. */
+  source?: string;
+}
+
+const { source } = Astro.props;
+// One paragraph, however the MDX is formatted (src/lib/html.ts).
+const html = asBlock(await Astro.slots.render('default'));
+---
+
+<blockquote>
+  <Fragment set:html={html} />
+  {source && <footer>{source}</footer>}
+</blockquote>

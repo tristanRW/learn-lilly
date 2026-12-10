@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '@tristanrw/contour-astro/components/Button.astro';
+import Hero from '@tristanrw/contour-astro/components/Hero.astro';
+import { getPage } from '../lib/content';
+import { pagePath } from '../lib/routes';
+import { T } from '../lib/words';
+
+// The 404 page; its words are in src/content/pages/404.md.
+const page = await getPage('404');
+---
+
+<BaseLayout
+  title={page.data.title}
+  description={page.data.description}
+  noindex
+  image="/og/home.png"
+  mainClass="ct-page ct-page--hero ct-page--solo"
+>
+  <Hero title={page.data.title} lede={page.data.description} note={T.notFoundNote} notFound>
+    <Button href={pagePath('home')} variant="primary">
+      {T.toStart}
+    </Button>
+  </Hero>
+</BaseLayout>

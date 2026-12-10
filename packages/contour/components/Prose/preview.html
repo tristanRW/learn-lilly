@@ -1,0 +1,32 @@
+<!-- @dsCard group="Blog" height=1115 width=1200 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prose — preview</title></head>
+<body>
+<div class="ct-stage ct-article"><div class="ct-prose">
+    <p>Pure black on pure white is 21:1. That is far more than anyone needs, and on a bright screen at night it glares.<span class="ct-sn-ref">1</span><span class="ct-sidenote" role="note"><span class="ct-sidenote__num">1</span>WCAG AA asks for 4.5:1 for body text, and 3:1 for large text and control borders.</span> This site keeps body text between 9:1 and 13:1: soft on the eyes, well clear of the line.</p>
+    <h2>One ink</h2>
+    <p>Everything that can be clicked is drawn in the same ink — drafting-pen blue on paper, pale cyan on the blueprint. Links are also underlined, so <mark>colour is never the only clue</mark>.</p>
+    <ul>
+      <li>Links: accent colour and an underline.</li>
+      <li>Buttons and fields: a ruled frame.</li>
+      <li>Errors: redline, and words that say what to fix.</li>
+    </ul>
+    <blockquote><p>Contrast is a floor, not a target.</p><footer>Working rule for this site</footer></blockquote>
+    <h3>In code</h3>
+    <p>Both themes read the same custom properties, so the Blueprint theme only swaps values. Use <code>ink-muted</code> for metadata, never a lighter grey of your own.</p>
+    <figure class="ct-code"><figcaption class="ct-code__bar"><span class="ct-code__file">tokens.css</span><span class="ct-code__lang">CSS</span><button type="button" class="ct-code__copy" hidden data-code-copy>Copy</button></figcaption><div class="ct-framed"><pre class="astro-code contour" tabindex="0" data-language="css"><code><span class="line"><span class="ct-tok-comment ct-tok--italic">/* one ink, two themes */</span></span>
+<span class="line"><span class="ct-tok-punct">[</span><span class="ct-tok-keyword">data-theme</span><span class="ct-tok-punct">=</span><span class="ct-tok-value ct-tok--bold">&quot;light&quot;</span><span class="ct-tok-punct">]</span><span class="ct-tok-fg"> </span><span class="ct-tok-punct">{</span></span>
+<span class="line"><span class="ct-tok-fg">  </span><span class="ct-tok-fg">--paper</span><span class="ct-tok-punct">:</span><span class="ct-tok-fg">  </span><span class="ct-tok-value ct-tok--bold">#f2eee5</span><span class="ct-tok-punct">;</span></span>
+<span class="line"><span class="ct-tok-fg">  </span><span class="ct-tok-fg">--accent</span><span class="ct-tok-punct">:</span><span class="ct-tok-fg"> </span><span class="ct-tok-value ct-tok--bold">#27538f</span><span class="ct-tok-punct">;</span><span class="ct-tok-fg">  </span><span class="ct-tok-comment ct-tok--italic">/* drafting-pen blue */</span></span>
+<span class="line"><span class="ct-tok-punct">}</span></span>
+<span class="line"><span class="ct-tok-punct">[</span><span class="ct-tok-keyword">data-theme</span><span class="ct-tok-punct">=</span><span class="ct-tok-value ct-tok--bold">&quot;dark&quot;</span><span class="ct-tok-punct">]</span><span class="ct-tok-fg"> </span><span class="ct-tok-punct">{</span></span>
+<span class="line"><span class="ct-tok-fg">  </span><span class="ct-tok-fg">--paper</span><span class="ct-tok-punct">:</span><span class="ct-tok-fg">  </span><span class="ct-tok-value ct-tok--bold">#173656</span><span class="ct-tok-punct">;</span></span>
+<span class="line"><span class="ct-tok-fg">  </span><span class="ct-tok-fg">--accent</span><span class="ct-tok-punct">:</span><span class="ct-tok-fg"> </span><span class="ct-tok-value ct-tok--bold">#93d2ee</span><span class="ct-tok-punct">;</span><span class="ct-tok-fg">  </span><span class="ct-tok-comment ct-tok--italic">/* non-photo cyan */</span></span>
+<span class="line"><span class="ct-tok-punct">}</span></span></code></pre></div></figure>
+    <hr class="ct-dimline">
+    <p>Further reading: <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum">Understanding contrast (minimum)</a>.</p>
+  </div></div>
+<script>if(window.Contour&&window.Contour.bindCodeCopy)window.Contour.bindCodeCopy();</script>
+</body>
+</html>

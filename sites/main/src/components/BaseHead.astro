@@ -1,0 +1,73 @@
+---
+import { SITE } from '../lib/site';
+import { T } from '../lib/words';
+import { absoluteUrl, ogImagePath, pageTitle } from '../lib/seo';
+import { PRELOAD_FONTS, THEME_COLOR } from '@tristanrw/contour-astro/lib/tokens';
+// Emitted by the build as hashed files (the theme script with ?url&no-inline: Vite would otherwise
+// turn a file this small into a data: URL, which the CSP blocks).
+import themeInit from '@tristanrw/contour/components/theme-init.js?url&no-inline';
+import ConsentHead from '@tristanrw/consent/components/ConsentHead.astro';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  /** Path or absolute URL of the social preview image (1200×630). Default: the page's own, /og/<path>.png. */
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const path = Astro.url.pathname;
+const {
+  title,
+  description = T.siteDescription,
+  image = ogImagePath(path),
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = pageTitle(title);
+const canonical = absoluteUrl(path, Astro.site);
+const imageUrl = absoluteUrl(image, Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+<!-- Blocking, same-origin: sets data-theme before the first paint. In <head>, not in <body>: a
+     script in the body can be overtaken by a first paint (a flash of the light theme). -->
+<script is:inline src={themeInit}></script>
+{/* The consent manager and its configuration, before any element that waits for consent. */}
+<ConsentHead />
+<!-- Until the stylesheet is applied the canvas follows the system theme, not plain white. -->
+<meta name="color-scheme" content="light dark" />
+{/* The faces every page needs first: `preload` in the design system's tokens.json. */}
+{PRELOAD_FONTS.map((href) => (
+  <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+))}
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content={THEME_COLOR.light} media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content={THEME_COLOR.dark} media="(prefers-color-scheme: dark)" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={fullTitle} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={fullTitle} />

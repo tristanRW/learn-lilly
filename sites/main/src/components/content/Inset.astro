@@ -1,0 +1,30 @@
+---
+// The design system's Inset (packages/contour/components/Inset/README.md): a framed aside inside an
+// article, "Merke" or "Achtung". In MDX (no import needed, see EntryContent.astro):
+//
+//   <Inset>Die Hypotenuse liegt immer dem rechten Winkel gegenüber.</Inset>
+//
+// Bare text is wrapped in a paragraph here, so the result does not depend on how the MDX is
+// formatted.
+import { asBlock } from '@tristanrw/contour-astro/lib/html';
+import { T } from '../../lib/words';
+
+interface Props {
+  /** `warning` draws the frame in redline. */
+  tone?: 'note' | 'warning';
+  /** The label word; default "Merke" / "Achtung". */
+  label?: string;
+}
+
+const { tone = 'note', label } = Astro.props;
+const html = asBlock(await Astro.slots.render('default'));
+---
+
+<aside
+  class="ct-inset ct-framed"
+  data-tone={tone === 'warning' ? 'warning' : undefined}
+  role="note"
+>
+  <p class="ct-inset__label">{label ?? (tone === 'warning' ? T.insetWarning : T.insetNote)}</p>
+  <Fragment set:html={html} />
+</aside>

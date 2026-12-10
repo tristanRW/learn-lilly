@@ -1,0 +1,4 @@
+/* The design system, as it is: tokens and components (packages/contour/).
+   The site has no CSS of its own. */
+@import '@tristanrw/contour/tokens.css';
+@import '@tristanrw/contour/components/bundle.css';

@@ -1,0 +1,35 @@
+---
+// The language menu of a bilingual site, in SiteHeader's controls slot: the kit's Dropdown with one
+// item per language, each a link to the same page in that language, the current one marked. The
+// button shows the current code ("DE"). Each item carries data-language-choice, which
+// @tristanrw/consent/language-choice remembers (with Preferences consent) for "/"; the site loads
+// that script and registers LANGUAGE_SERVICE.
+import Dropdown from './Dropdown.astro';
+
+interface Props {
+  /** The page's language. */
+  current: string;
+  /** Every language: its code, its name in itself ("Deutsch"), the same page in it. */
+  langs: { code: string; name: string; href: string }[];
+  /** The button's name and the panel's ("Change language"). */
+  label: string;
+}
+
+const { current, langs, label } = Astro.props;
+const currentName = langs.find((l) => l.code === current)?.name ?? current;
+---
+
+<Dropdown
+  label={`${label}: ${currentName}`}
+  panelLabel={label}
+  items={langs.map(({ code, name, href }) => ({
+    code: code.toUpperCase(),
+    label: name,
+    current: code === current,
+    href,
+    lang: code,
+    data: { 'data-language-choice': code },
+  }))}
+>
+  <span aria-hidden="true">{current.toUpperCase()}</span>
+</Dropdown>

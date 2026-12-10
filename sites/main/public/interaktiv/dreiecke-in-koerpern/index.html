@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rechtwinklige Dreiecke in Körpern</title>
+<style>
+/* VOICE: ruhig, klar, Schulheft – für Schülerinnen und Schüler und den Beamer.
+   IDEA: ein Modellkörper aus Plexiglas, in den farbige Dreiecke eingespannt sind.
+   PICTURE: der drehbare 3D-Körper, groß, mit eingezeichnetem Dreieck und Beschriftung.
+   COLOUR and TYPE: Karopapier-Grund; Katheten orange/türkis, Hypotenuse violett wie auf dem Pythagoras-Merkblatt; Atkinson Hyperlegible + STIX Two für Formeln.
+   LAYOUT: Körper-Reiter oben, Bühne links groß, Dreiecke und Rechnung rechts; schmal: Bühne, dann Auswahl. */
+:root{--page:#EDF1F5;--grid:#DCE3EA;--paper:#FFFFFF;--paper2:#F5F7FA;--ink:#152029;--ink2:#4A5865;--line:#D2DAE2;--a:#E06A12;--at:#A84B06;--b:#0F9483;--bt:#0A6B5F;--c:#5250D4;--ct:#3E3BB3;--body:#7F95AA;--edge:#5B6B7A;--focus:#5250D4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0E141A;--grid:#18212A;--paper:#151D25;--paper2:#1A242E;--ink:#E6ECF2;--ink2:#A2AFBB;--line:#2A3642;--a:#F28A3A;--at:#F7A566;--b:#2CC2AE;--bt:#56D5C4;--c:#8F8CF5;--ct:#ABA9F8;--body:#7C8FA3;--edge:#9AA9B7;--focus:#ABA9F8}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0E141A;--grid:#18212A;--paper:#151D25;--paper2:#1A242E;--ink:#E6ECF2;--ink2:#A2AFBB;--line:#2A3642;--a:#F28A3A;--at:#F7A566;--b:#2CC2AE;--bt:#56D5C4;--c:#8F8CF5;--ct:#ABA9F8;--body:#7C8FA3;--edge:#9AA9B7;--focus:#ABA9F8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--page);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 56px}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+var,.m{font-family:"STIX Two Text",Cambria,"Times New Roman",serif}var{font-style:italic;font-weight:600}
+.ka{color:var(--at)}.kb{color:var(--bt)}.hc{color:var(--ct)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="lilly-back" aria-label="learn.lilly"><a href="/lernen/rechtwinklige-dreiecke-in-koerpern/">← Zurück zur Lernseite</a></nav><style>.lilly-back{font:600 15px/1.2 system-ui,sans-serif;padding:10px 16px;background:#155e75}.lilly-back a{color:#fff;text-decoration:none}.lilly-back a:hover{text-decoration:underline}.lilly-back a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+<style>
+.topnav{display:flex;gap:4px;overflow-x:auto;justify-content:safe center;padding:6px max(4vw,16px);background:var(--ink);position:sticky;top:0;z-index:20}
+.topnav a{flex:none;color:var(--paper);text-decoration:none;font:700 15px/1.2 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;padding:0 14px;min-height:44px;border-radius:7px;display:inline-flex;align-items:center;white-space:nowrap}
+.topnav a:hover{background:color-mix(in srgb,var(--paper) 14%,transparent)}
+.topnav a[aria-current=page]{background:var(--paper);color:var(--ink)}
+.topnav a:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+</style>
+<nav class="topnav" aria-label="Seiten"><a href="/interaktiv/satz-des-pythagoras/">Satz des Pythagoras</a><a href="/interaktiv/dreiecke-in-vierecken/">Dreiecke in Vierecken</a><a href="/interaktiv/dreiecke-in-koerpern/" aria-current="page">Dreiecke in Körpern</a></nav>
+<div class="wrap">
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;margin-bottom:18px}
+.head h1{font-size:clamp(30px,4.4vw,46px);font-weight:700;letter-spacing:-.01em}
+.head p{margin:8px 0 0;max-width:62ch;color:var(--ink2);font-size:17px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+.tabs button{flex:1 1 120px;min-height:48px;border:0;background:transparent;border-radius:7px;cursor:pointer;font-weight:700;font-size:16px;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:8px}
+.tabs button svg{width:22px;height:22px;flex:none}
+.tabs button:hover{background:var(--paper2)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+</style>
+<header class="head">
+  <div>
+    <h1>Rechtwinklige Dreiecke in Körpern</h1>
+    <p>In vielen Körpern stecken rechtwinklige Dreiecke. Wähle einen Körper und ein Dreieck, dreh das Modell und sieh, wo Katheten und Hypotenuse liegen.</p>
+  </div>
+</header>
+<div class="tabs" role="tablist" aria-label="Körper auswählen">
+  <button role="tab" id="t-quader" data-k="quader" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l5-4h13v10l-5 4H3z M3 9h13v10 M16 9l5-4"/></svg>Quader</button>
+  <button role="tab" id="t-wuerfel" data-k="wuerfel" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8l4-4h12v12l-4 4H4z M4 8h12v12 M16 8l4-4"/></svg>Würfel</button>
+  <button role="tab" id="t-pyramide" data-k="pyramide" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3L3 17l6 4 12-3z M12 3l-3 18 M12 3l9 15"/></svg>Pyramide</button>
+  <button role="tab" id="t-kegel" data-k="kegel" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3L4 18 M12 3l8 15"/><ellipse cx="12" cy="18" rx="8" ry="3"/></svg>Kegel</button>
+</div>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;align-items:start}
+@media (max-width:880px){.main{grid-template-columns:minmax(0,1fr)}}
+.stagebox{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage{position:relative;height:clamp(380px,62vh,640px);touch-action:none;cursor:grab;outline:none}
+.stage.drag{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lbl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);padding:1px 7px;border-radius:5px;background:var(--paper);border:1.5px solid currentColor;font:600 15px/1.35 "STIX Two Text",Cambria,serif;white-space:nowrap;pointer-events:none;transition:opacity .2s}
+.lbl i{font-style:italic}
+.lbl.ang{color:var(--ink);font-size:14px;padding:0 5px}
+.lbl.k1{color:var(--at)}.lbl.k2{color:var(--bt)}.lbl.h{color:var(--ct)}
+.stagemsg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--ink2)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:10px 14px;border-top:1px solid var(--line);background:var(--paper2)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink2)}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:18px;height:4px;border-radius:2px;display:inline-block}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{border-color:var(--ink2)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hint{font-size:14px;color:var(--ink2);padding:0 14px 12px;background:var(--paper2)}
+</style>
+<div class="main">
+  <section class="stagebox" aria-label="3D-Modell">
+    <div class="stage" id="stage" tabindex="0" aria-label="Drehbares 3D-Modell. Mit den Pfeiltasten drehen, mit Plus und Minus zoomen.">
+      <p class="stagemsg" id="msg">Das 3D-Modell wird geladen …</p>
+    </div>
+    <div class="bar">
+      <div class="legend" aria-label="Farblegende">
+        <span><i style="background:var(--a)"></i>Kathete</span>
+        <span><i style="background:var(--b)"></i>Kathete</span>
+        <span><i style="background:var(--c)"></i>Hypotenuse</span>
+        <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 1v13h13"/><path d="M2 6.5a7.5 7.5 0 0 1 7.5 7.5"/><circle cx="5" cy="11" r="1.3" fill="currentColor" stroke="none"/></svg>rechter Winkel</span>
+      </div>
+      <div class="ctrl">
+        <button class="btn" id="spin" aria-pressed="true">Automatisch drehen</button>
+        <button class="btn" id="reset">Ansicht zurücksetzen</button>
+      </div>
+    </div>
+    <p class="hint">Ziehen dreht den Körper, das Mausrad zoomt. Auf dem Handy mit einem Finger ziehen.</p>
+  </section>
+
+<style>
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:16px}
+.dims{font-size:15px;color:var(--ink2)}.dims b{color:var(--ink)}
+.panel h2{font-size:20px}
+.list{display:grid;gap:6px}
+.tri{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:10px;text-align:left;min-height:52px;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);cursor:pointer}
+.tri:hover{border-color:var(--ink2)}
+.tri[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--paper))}
+.tri .n{width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-weight:700;font-size:14px}
+.tri b{display:block;font-size:15px}.tri small{display:block;font-size:13.5px;color:var(--ink2)}
+.calc{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.calc h3{font-size:17px}
+.note{font-size:15px;color:var(--ink2);margin:0}
+.eqs{display:grid;gap:2px;font-family:"STIX Two Text",Cambria,serif;font-size:19px;padding:10px 12px;background:var(--paper2);border-radius:8px}
+.eqs .res{font-weight:600;border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+.rad{white-space:nowrap}.rad span{border-top:1.5px solid currentColor;padding:0 2px}
+.roles{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
+.roles li{display:flex;gap:8px;align-items:baseline}
+.roles .sw{width:14px;height:4px;border-radius:2px;flex:none;transform:translateY(-3px)}
+.sweep{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.sweep p{margin:0;font-size:15px;color:var(--ink2)}
+</style>
+  <aside class="panel" aria-label="Dreiecke und Rechnung">
+    <p class="dims" id="dims"></p>
+    <div>
+      <h2 id="ptitle">Dreieck auswählen</h2>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="calc" aria-live="polite">
+      <h3 id="ctitle"></h3>
+      <p class="note" id="note"></p>
+      <ul class="roles" id="roles"></ul>
+      <div class="eqs" id="eqs"></div>
+    </div>
+    <div class="sweep" id="sweepBox" hidden>
+      <p>Ein Kegel entsteht, wenn sich dieses rechtwinklige Dreieck einmal um die Kathete <var class="kb">h</var> dreht.</p>
+      <button class="btn" id="sweep">Kegel aus dem Dreieck entstehen lassen</button>
+    </div>
+  </aside>
+</div>
+</div>
+
+<script src="/interaktiv/vendor/three-r128.min.js"></script>
+<script src="app-1.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+---
+// One fact in a LegalList: the label and its value. The value is props, not children, so that
+// formatting the MDX (Prettier) cannot split it into paragraphs or turn an address into a link:
+//
+//   <LegalItem label="Address" value={['4020 Linz', 'Austria']} />
+//   <LegalItem label="Website" value="dsb.gv.at" href="https://www.dsb.gv.at" />
+interface Props {
+  label: string;
+  /** One line, or several (an address). */
+  value: string | string[];
+  /** Makes a one-line value a link. */
+  href?: string;
+}
+
+const { label, value, href } = Astro.props;
+const lines = Array.isArray(value) ? value : [value];
+---
+
+<dt>{label}</dt>
+<dd>
+  {href ? (
+    <a href={href}>{lines.join(' ')}</a>
+  ) : (
+    lines.map((line, i) => (
+      <>
+        {i > 0 && <br />}
+        {line}
+      </>
+    ))
+  )}
+</dd>

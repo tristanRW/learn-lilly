@@ -1,0 +1,26 @@
+---
+import TextPageLayout from '../layouts/TextPageLayout.astro';
+import EntryContent from '../components/EntryContent.astro';
+import CookieDeclaration from '@tristanrw/consent/components/CookieDeclaration.astro';
+import { getPage } from '../lib/content';
+import { SITE } from '../lib/site';
+import type { TextPage } from '../lib/routes';
+
+// A plain text page: src/content/pages/<slug>.md(x); the cookie declaration adds the services
+// from the consent registry (@tristanrw/consent).
+interface Props {
+  page: TextPage;
+}
+
+const { page: key } = Astro.props;
+const page = await getPage(key);
+---
+
+<TextPageLayout
+  title={page.data.title}
+  description={page.data.description}
+  updated={page.data.updated}
+>
+  <EntryContent entry={page} />
+  {key === 'cookies' && <CookieDeclaration lang={SITE.lang} />}
+</TextPageLayout>

@@ -1,0 +1,36 @@
+{
+  "name": "learn-lilly",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.11.0 <25"
+  },
+  "workspaces": [
+    "packages/*",
+    "sites/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w sites/main",
+    "build": "npm run build --workspaces --if-present",
+    "check": "npm run check --workspaces --if-present",
+    "check:contour": "npm run check:contour --workspaces --if-present",
+    "check:consent": "npm run check:consent --workspaces --if-present",
+    "check:dist": "npm run check:dist --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "tokens": "npm run tokens -w packages/contour",
+    "tokens:check": "npm run tokens:check -w packages/contour"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

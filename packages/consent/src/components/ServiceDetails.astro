@@ -1,0 +1,171 @@
+---
+// One service as the dialog and the declaration page show it: provider, links, third-country
+// transfers and every cookie or storage key. In the dialog
+// it is a <details> (closed); on the page, a heading and the same facts. All from the expansion.
+import type { Category, ExpandedService, Locale } from '../types.ts';
+import { declaration, expanded } from 'virtual:tristanrw-consent';
+import { fmt, formatRetention, list, localized, pick, texts } from '../texts.ts';
+
+interface Props {
+  service: ExpandedService;
+  lang: Locale;
+  /** The category it is listed under (for the "only if all" note). */
+  category: Category;
+  variant: 'dialog' | 'page';
+  /** Heading level on the page. */
+  level?: 3 | 4;
+  /** On the shared declaration page: the sites the service is used on. */
+  sites?: readonly string[];
+}
+
+const { service, lang, category, variant, level = 3, sites } = Astro.props;
+const t = texts(lang);
+const name = pick(service.name, lang);
+const description = service.description && pick(service.description, lang);
+const provider = service.provider;
+const href = (url: string | { en: string } | undefined) =>
+  url === undefined ? undefined : typeof url === 'string' ? url : pick(url, lang).text;
+const others = service.categories.filter((c) => c !== category);
+const onlyIfAll =
+  service.requires === 'all' && others.length
+    ? fmt(t.onlyIfAll, {
+        list: list(
+          service.categories.map((c) => t.category[c].name),
+          lang,
+        ),
+      })
+    : undefined;
+const library = service.uses ? (sites ? declaration : expanded).services[service.uses] : undefined;
+const items = service.items.map((item) => {
+  const purpose = pick(item.description, lang);
+  return {
+    key: `${item.name}${item.match === 'prefix' ? '*' : ''}`,
+    kind: `${t.type[item.type]}, ${t.party[item.party]}${item.match === 'prefix' ? `, ${t.prefixNote}` : ''}`,
+    purpose,
+    retention: formatRetention(item.retention, lang),
+  };
+});
+const thirdParty = service.items.some((item) => item.party === 'third');
+const Heading = `h${level}` as 'h3' | 'h4';
+// The site's own services name the site's address, linked to its legal notice (which names the
+// operator); others name the company. The shared declaration covers every site, so there the
+// operator is named as in the legal notice (`company`), and the sites the service is used on follow.
+const self = provider?.key === 'self';
+const facts = [
+  sites && { k: t.usedOn, v: list(sites, lang) },
+  provider && {
+    k: t.provider,
+    v: self && Astro.site && !sites ? Astro.site.host : localized(provider.company, lang),
+    ...(provider.legalNoticeUrl && { href: href(provider.legalNoticeUrl) }),
+  },
+  provider && { k: t.privacy, href: href(provider.privacyPolicyUrl) },
+  provider?.rightsPortalUrl && { k: t.rightsPortal, href: provider.rightsPortalUrl },
+  provider?.optOutUrl && { k: t.optOut, href: provider.optOutUrl },
+  provider?.thirdCountryTransfer && {
+    k: t.thirdCountry,
+    v: `${provider.thirdCountryTransfer.countries.join(', ')} (${provider.thirdCountryTransfer.safeguard})`,
+  },
+].filter((fact): fact is { k: string; v?: string; href?: string } => Boolean(fact));
+// A long address or link may only wrap after a "." or a "/" (not between the two of "//"), never
+// inside a word: each piece is followed by a <wbr>.
+const pieces = (text: string) => text.split(/(?<=[./])(?!\/)/);
+---
+
+{variant === 'dialog' ? (
+  <details class="ct-dialog__service">
+    <summary>
+      <span lang={name.lang}>{name.text}</span>
+    </summary>
+    <div class="ct-dialog__service-body">
+      {description && (
+        <p class="ct-dialog__note" lang={description.lang}>
+          {description.text}
+        </p>
+      )}
+      {onlyIfAll && <p class="ct-dialog__note">{onlyIfAll}</p>}
+      {library && (
+        <p class="ct-dialog__note">{fmt(t.loadedVia, { name: pick(library.name, lang).text })}</p>
+      )}
+      <dl class="ct-legal">
+        {facts.map((fact) => (
+          <>
+            <dt>{fact.k}</dt>
+            <dd>
+              {fact.href ? (
+                <a href={fact.href}>
+                  {pieces(fact.v ?? fact.href).map((piece, i) => (
+                    <>
+                      {i > 0 && <wbr />}
+                      {piece}
+                    </>
+                  ))}
+                </a>
+              ) : (
+                fact.v
+              )}
+            </dd>
+          </>
+        ))}
+      </dl>
+      {items.length ? (
+        <>
+          <p class="ct-dialog__note">{t.storage}:</p>
+          <ul class="ct-dialog__list">
+            {items.map((item) => (
+              <li>
+                <b class="ct-dialog__key">{item.key}</b> ({item.kind}) —{' '}
+                <span lang={item.purpose.lang}>{item.purpose.text}</span> {t.itemRetention}:{' '}
+                <span lang={item.retention.lang}>{item.retention.text}</span>.
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p class="ct-dialog__note">{t.storageNone}</p>
+      )}
+      {thirdParty && <p class="ct-dialog__note">{t.thirdPartyNote}</p>}
+    </div>
+  </details>
+) : (
+  <>
+    <Heading lang={name.lang}>{name.text}</Heading>
+    {description && <p lang={description.lang}>{description.text}</p>}
+    {onlyIfAll && <p>{onlyIfAll}</p>}
+    {library && <p>{fmt(t.loadedVia, { name: pick(library.name, lang).text })}</p>}
+    <dl class="ct-legal">
+      {facts.map((fact) => (
+        <>
+          <dt>{fact.k}</dt>
+          <dd>
+            {fact.href ? (
+              <a href={fact.href}>
+                {pieces(fact.v ?? fact.href).map((piece, i) => (
+                  <>
+                    {i > 0 && <wbr />}
+                    {piece}
+                  </>
+                ))}
+              </a>
+            ) : (
+              fact.v
+            )}
+          </dd>
+        </>
+      ))}
+    </dl>
+    {items.length ? (
+      <ul>
+        {items.map((item) => (
+          <li>
+            <code>{item.key}</code> ({item.kind}) —{' '}
+            <span lang={item.purpose.lang}>{item.purpose.text}</span> {t.itemRetention}:{' '}
+            <span lang={item.retention.lang}>{item.retention.text}</span>.
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>{t.storageNone}</p>
+    )}
+    {thirdParty && <p>{t.thirdPartyNote}</p>}
+  </>
+)}

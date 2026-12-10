@@ -1,0 +1,27 @@
+{
+  "name": "@tristanrw/consent",
+  "description": "Cookie consent for every tristanrw.info site: the registry types, the expansion from the Open Cookie Database, the build checks, the consent manager, the consent ID and the Astro components. Shipped as source; each site's build compiles it.",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./integration": "./src/integration.ts",
+    "./storage": "./src/runtime/storage.ts",
+    "./language-choice": "./src/runtime/language-choice.ts",
+    "./virtual": {
+      "types": "./src/virtual.d.ts"
+    },
+    "./components/*": "./src/components/*"
+  },
+  "bin": {
+    "consent": "./bin/consent.ts"
+  },
+  "scripts": {
+    "check": "tsc -p .",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "peerDependencies": {
+    "astro": "^7.4.14"
+  }
+}

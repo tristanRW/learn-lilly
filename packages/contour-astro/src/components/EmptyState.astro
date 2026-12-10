@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'div'>, 'title'> & {
+  /** What's missing, in one line; or the `title` slot when it needs markup. */
+  title?: string;
+  /** A sentence more; or the `text` slot when it needs markup. */
+  text?: string;
+};
+
+const { title, text, class: className, ...attrs } = Astro.props;
+const hasText = text !== undefined || Astro.slots.has('text');
+---
+
+<div class:list={['ct-empty', className, 'ct-framed', 'ct-framed--dashed']} {...attrs}>
+  <p class="ct-empty__title">
+    <slot name="title">{title}</slot>
+  </p>
+  {hasText && (
+    <p class="ct-empty__text">
+      <slot name="text">{text}</slot>
+    </p>
+  )}
+  <slot />
+</div>

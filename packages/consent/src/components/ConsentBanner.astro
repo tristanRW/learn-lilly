@@ -1,0 +1,74 @@
+---
+// The banner (first layer): a few sentences and Accept all / Reject all / Settings of equal
+// weight. It names no category, service or cookie (the dialog behind Settings and the
+// declaration page do): that consent is asked for optional services, that it is voluntary and
+// revocable, any transfer outside the EU, and links to the privacy policy and the declaration.
+// Not a wall: the page stays usable, there is no close icon. Rendered only while a category needs
+// consent; hidden in the markup and shown by the consent manager while a decision is missing (so
+// never without JavaScript, when nothing optional can run anyway).
+// Contour: packages/contour/components/ConsentBanner/README.md.
+import { expanded } from 'virtual:tristanrw-consent';
+import { GPC_DENIED } from '../decision.ts';
+import { fmt, texts } from '../texts.ts';
+import type { Locale } from '../types.ts';
+
+interface Props {
+  lang: Locale;
+  privacyHref: string;
+  declarationHref: string;
+}
+
+const { lang, privacyHref, declarationHref } = Astro.props;
+const t = texts(lang);
+const optional = expanded.categories.filter((c) => c !== 'strictly-necessary');
+// Global Privacy Control only affects Statistics and Marketing (decision.ts, GPC_DENIED).
+const gpcMatters = optional.some((c) => (GPC_DENIED as readonly string[]).includes(c));
+const countries = [
+  ...new Set(
+    Object.values(expanded.services)
+      .filter((s) => s.categories.some((c) => c !== 'strictly-necessary'))
+      .flatMap((s) => s.provider?.thirdCountryTransfer?.countries ?? []),
+  ),
+];
+const [before, after] = t.bannerMore.split('{privacy}') as [string, string];
+const [middle, end] = after.split('{declaration}') as [string, string];
+const button = 'ct-btn ct-btn--small ct-framed ct-focusable';
+---
+
+{optional.length > 0 && (
+  <section class="ct-consent" aria-label={t.cookieSettings} data-consent-banner hidden>
+    <div class="ct-consent__inner">
+      <div class="ct-consent__text ct-scroll">
+        <p>
+          {t.bannerIntro}
+          {countries.length > 0 && (
+            <> {fmt(t.bannerThirdCountry, { countries: countries.join(', ') })}</>
+          )}
+        </p>
+        <p>
+          {t.bannerVoluntary} {before}
+          <a href={privacyHref}>{t.privacyPolicy}</a>
+          {middle}
+          <a href={declarationHref}>{t.cookieDeclaration}</a>
+          {end}
+        </p>
+        {gpcMatters && (
+          <p data-consent-gpc hidden>
+            {t.bannerGpc}
+          </p>
+        )}
+      </div>
+      <div class="ct-consent__actions">
+        <button class={button} type="button" data-consent-action="accept-all">
+          {t.acceptAll}
+        </button>
+        <button class={button} type="button" data-consent-action="reject-all">
+          {t.rejectAll}
+        </button>
+        <button class={button} type="button" data-consent-action="settings">
+          {t.settings}
+        </button>
+      </div>
+    </div>
+  </section>
+)}

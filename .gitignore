@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# Lighthouse CI
+.lighthouseci/
+
+# environment (keep the documented example)
+.env*
+!.env.example
+# Wrangler local secrets and state
+.dev.vars*
+.wrangler/
+
+# Claude Code: worktrees live inside the repo; local settings are per machine
+.claude/worktrees/
+.claude/settings.local.json
+.claude/.cc-writes/
+
+# logs
+npm-debug.log*
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

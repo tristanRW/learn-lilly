@@ -1,0 +1,44 @@
+---
+interface Props {
+  /** A link to this address; without one, a `<button>`. */
+  href?: string;
+  /**
+   * `primary`: one per view. `secondary`: a framed button. `quiet`: underlined text. `small`: a
+   * framed 36px button in a line of small text (footer, consent banner), no sheet, no peel.
+   */
+  variant?: 'primary' | 'secondary' | 'quiet' | 'small';
+  /** A `<button>`'s type: `submit` in a form (the Cookie settings' Close), else `button`. */
+  type?: 'button' | 'submit';
+  /** Hooks for the design system's script, e.g. `data-list-clear`. */
+  [data: `data-${string}`]: string | boolean | undefined;
+}
+
+const { href, variant = 'secondary', type = 'button', ...attrs } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const quiet = variant === 'quiet';
+const small = variant === 'small';
+const sheet = !quiet && !small;
+---
+
+<Tag
+  class:list={[
+    'ct-btn',
+    {
+      'ct-btn--quiet': quiet,
+      'ct-btn--small': small,
+      'ct-btn--primary': variant === 'primary',
+      'ct-framed': !quiet,
+    },
+    'ct-focusable',
+  ]}
+  {...(href ? { href } : { type })}
+  {...attrs}
+>
+  {!sheet ? (
+    <slot />
+  ) : (
+    <span class="ct-btn__sheet">
+      <slot />
+    </span>
+  )}
+</Tag>

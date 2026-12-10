@@ -1,0 +1,57 @@
+---
+// The kit's SiteFooter with this site's words: the revision date, the subjects, the legal pages and the Cookie
+// settings button, then the consent dialog and banner (docs/consent.md).
+import { facets, getLessons, getRevisedDate } from '../lib/content';
+import { isoDate } from '@tristanrw/contour-astro/lib/format';
+import { T } from '../lib/words';
+import { filteredLessonsPath, pagePath } from '../lib/routes';
+import { LEGAL, SITE } from '../lib/site';
+import Button from '@tristanrw/contour-astro/components/Button.astro';
+import SiteFooter from '@tristanrw/contour-astro/components/SiteFooter.astro';
+import ConsentBanner from '@tristanrw/consent/components/ConsentBanner.astro';
+import CookieSettings from '@tristanrw/consent/components/CookieSettings.astro';
+import { texts } from '@tristanrw/consent';
+
+// "Stand" is the newest date in the content (getRevisedDate), and so is the copyright year.
+const revised = isoDate(await getRevisedDate());
+const year = revised.slice(0, 4);
+// The links cell: the subjects that have learning pages, each to the filtered list.
+const subjects = facets(await getLessons()).subject;
+---
+
+<SiteFooter
+  home={{ href: pagePath('home'), label: T.home }}
+  name={SITE.wordmark.name}
+  suffix={SITE.wordmark.suffix}
+  tagline={T.siteTagline}
+  revised={{ label: T.siteRevised, date: revised }}
+  elsewhereLabel={T.bySubject}
+  year={year}
+  owner={SITE.owner}
+>
+  <Fragment slot="links">
+    {subjects.map(({ value, label }) => (
+      <a href={filteredLessonsPath('fach', value)}>{label}</a>
+    ))}
+  </Fragment>
+  <Fragment slot="legal">
+    <a href={LEGAL.privacy.href}>{LEGAL.privacy.label}</a>
+    <a href={LEGAL.imprint.href}>{LEGAL.imprint.label}</a>
+    {/* A link, so that without JavaScript it leads to the cookie declaration. */}
+    <Button variant="small" href={pagePath('cookies')} data-cookie-settings="">
+      {texts(SITE.lang).cookieSettings}
+    </Button>
+  </Fragment>
+</SiteFooter>
+
+{/* The consent dialog and banner (docs/consent.md); the banner only while something needs consent. */}
+<CookieSettings
+  lang={SITE.lang}
+  privacyHref={LEGAL.privacy.href}
+  declarationHref={pagePath('cookies')}
+/>
+<ConsentBanner
+  lang={SITE.lang}
+  privacyHref={LEGAL.privacy.href}
+  declarationHref={pagePath('cookies')}
+/>

@@ -1,0 +1,19 @@
+---
+import { T } from '../lib/words';
+
+interface Props {
+  minutes: number;
+}
+
+const { minutes } = Astro.props;
+const long = minutes > 30;
+---
+
+<span
+  class:list={['ct-readtime', { 'ct-readtime--long': long }]}
+  role="img"
+  aria-label={T.readTime(minutes)}
+>
+  <span class="ct-readtime__rule" data-n={Math.min(minutes, 30)} aria-hidden="true"></span>
+  <span aria-hidden="true">{T.min(minutes)}</span>
+</span>

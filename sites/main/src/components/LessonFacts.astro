@@ -1,0 +1,50 @@
+---
+// A learning page's facts (Contour's FactSheet): subject, topic, school years and level, each
+// linked to the list filtered by it.
+import { lessonFacts, type Lesson } from '../lib/content';
+import { filteredLessonsPath } from '../lib/routes';
+import { gradeLong, topicKey } from '../lib/taxonomy';
+import { T } from '../lib/words';
+
+interface Props {
+  lesson: Lesson;
+}
+
+const { lesson } = Astro.props;
+const facts = lessonFacts(lesson);
+const { subject, topic, grades, level } = lesson.data;
+---
+
+<dl class="ct-facts ct-framed">
+  <div>
+    <dt>{T.subject}</dt>
+    <dd>
+      <a href={filteredLessonsPath('fach', subject)}>{facts.subject}</a>
+    </dd>
+  </div>
+  <div>
+    <dt>{T.topic}</dt>
+    <dd>
+      <a href={filteredLessonsPath('thema', topicKey(topic))}>{facts.topic}</a>
+    </dd>
+  </div>
+  <div>
+    <dt>{T.grade}</dt>
+    <dd>
+      {[...grades]
+        .sort((a, b) => a - b)
+        .map((g, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={filteredLessonsPath('stufe', String(g))}>{gradeLong(g)}</a>
+          </>
+        ))}
+    </dd>
+  </div>
+  <div>
+    <dt>{T.level}</dt>
+    <dd>
+      <a href={filteredLessonsPath('niveau', level)}>{facts.level}</a>
+    </dd>
+  </div>
+</dl>

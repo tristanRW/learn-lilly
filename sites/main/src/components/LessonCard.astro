@@ -1,0 +1,37 @@
+---
+// A learning page as a card (Contour's ProjectCard): subject and school years, the title, the one
+// line, and its topic and level as tags. The whole card is one link.
+import { lessonFacts, type Lesson } from '../lib/content';
+import { lessonPath } from '../lib/routes';
+
+interface Props {
+  lesson: Lesson;
+  /** `h2` when the cards are the page's main content, `h3` under a section heading. */
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { lesson, headingLevel: Heading = 'h3' } = Astro.props;
+const facts = lessonFacts(lesson);
+---
+
+<article class="ct-card">
+  <div class="ct-card__sheet">
+    <p class="ct-card__meta">
+      {facts.subject} · {facts.grades}
+    </p>
+    <Heading class="ct-card__title">
+      <a class="ct-card__link" href={lessonPath(lesson.id)}>
+        {lesson.data.title}
+      </a>
+    </Heading>
+    <p class="ct-card__desc">{lesson.data.description}</p>
+    <ul class="ct-tags" aria-label="Thema und Niveau">
+      <li>
+        <span class="ct-tag ct-framed">{facts.topic}</span>
+      </li>
+      <li>
+        <span class="ct-tag ct-framed">{facts.level}</span>
+      </li>
+    </ul>
+  </div>
+</article>

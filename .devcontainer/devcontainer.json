@@ -1,0 +1,59 @@
+// Dev container for local development: pinned Node 24, npm and the project's
+// tools run inside the container; only Docker is needed on the host.
+// Spec: https://containers.dev/implementors/json_reference/
+{
+  "name": "learn.lilly",
+  // Node 24 LTS (matches .nvmrc and "engines") on Debian 13.
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-trixie",
+  "remoteUser": "node",
+
+  // Installs the Claude Code CLI (auto-updates inside the container by default).
+  // https://code.claude.com/docs/en/devcontainer
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+
+  // The root node_modules lives in a container volume, not in the bind-mounted repo:
+  // faster on macOS/Windows, and host and container never share native binaries.
+  // The Claude Code config volume persists login/settings/history across
+  // rebuilds; CLAUDE_CONFIG_DIR below makes it also hold the OAuth token
+  // (~/.claude.json), which otherwise lives outside ~/.claude.
+  "mounts": [
+    "source=learn-lilly-node_modules-${devcontainerId},target=${containerWorkspaceFolder}/node_modules,type=volume",
+    "source=${localEnv:HOME}/.claude,target=/home/node/.claude,type=bind",
+    "source=${localEnv:HOME}/.claude.json,target=/home/node/.claude.json,type=bind"
+  ],
+
+  "containerEnv": {
+    "ASTRO_TELEMETRY_DISABLED": "1",
+    "WRANGLER_SEND_METRICS": "false"
+    //"CLAUDE_CONFIG_DIR": "/home/node/.claude" // not needed since claude files are bind-mounted
+  },
+
+  // Array form, not a string: Zed double-wraps a string postCreateCommand in
+  // an extra `sh -c`, which silently no-ops it (bash reads empty stdin, exits
+  // 0) and leaves the node_modules volume root-owned, so npm ci then fails
+  // with EACCES. The array form survives Zed's wrapping and behaves
+  // identically in VS Code / the devcontainer CLI.
+  "postCreateCommand": ["bash", ".devcontainer/post-create.sh"],
+
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": { "label": "Astro (npm run dev / preview)", "onAutoForward": "notify" },
+    "8976": { "label": "wrangler login callback", "onAutoForward": "silent" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "astro-build.astro-vscode",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint"
+      ],
+      "settings": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}

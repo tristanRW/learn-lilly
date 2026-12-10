@@ -1,0 +1,23 @@
+---
+import { HERO_TERRAIN, PLATE_TERRAIN } from '../lib/terrain';
+
+interface Props {
+  /** `hero`: the landing sheet and 404 (640 × 560). `plate`: a project card without a screenshot (320 × 180). */
+  kind: 'hero' | 'plate';
+}
+
+const { kind } = Astro.props;
+const lines = kind === 'hero' ? HERO_TERRAIN : PLATE_TERRAIN;
+---
+
+<svg
+  class={kind === 'hero' ? 'ct-terrain' : 'ct-plate-terrain'}
+  viewBox={kind === 'hero' ? '0 0 640 560' : '0 0 320 180'}
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  {lines.map(([cls, d]) => (
+    <path class={cls} d={d} />
+  ))}
+</svg>

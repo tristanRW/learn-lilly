@@ -1,0 +1,37 @@
+{
+  "name": "@tristanrw/contour",
+  "description": "Contour, the design system of tristanrw.info: tokens, CSS, behaviour, fonts and build-time assets. Shipped as source; each site's build compiles it.",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "tokens": "node assets/Tokens/make-tokens.mjs",
+    "tokens:check": "node assets/Tokens/make-tokens.mjs --check"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": "./tokens.json",
+    "./tokens.js": {
+      "types": "./tokens.d.ts",
+      "default": "./tokens.js"
+    },
+    "./components/bundle.css": "./components/bundle.css",
+    "./components/bundle.js": "./components/bundle.js",
+    "./components/theme-init.js": "./components/theme-init.js",
+    "./components/index": {
+      "types": "./components/index.d.ts"
+    },
+    "./fonts/*": "./fonts/*",
+    "./assets/Code/shiki-config.js": {
+      "types": "./assets/Code/shiki-config.d.ts",
+      "default": "./assets/Code/shiki-config.js"
+    },
+    "./assets/Share/share-image.js": {
+      "types": "./assets/Share/share-image.d.ts",
+      "default": "./assets/Share/share-image.js"
+    },
+    "./assets/Share/*.ttf": "./assets/Share/*.ttf",
+    "./assets/Patterns/terrain.ts": "./assets/Patterns/terrain.ts"
+  }
+}

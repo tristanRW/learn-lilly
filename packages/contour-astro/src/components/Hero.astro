@@ -1,0 +1,42 @@
+---
+import Terrain from './Terrain.astro';
+
+interface Props {
+  /** The headline; or the `title` slot when it needs markup (parts in another language). */
+  title?: string;
+  /** The intro; or the `lede` slot. */
+  lede?: string;
+  /** Italic note in the top right corner of the sheet. */
+  note: string;
+  /** Italic note in the bottom right corner (hidden on phones). */
+  revised?: string;
+  /** The smaller sheet of the 404 page. */
+  notFound?: boolean;
+  id?: string;
+}
+
+const { title, lede, note, revised, notFound = false, id = 'hero-title' } = Astro.props;
+---
+
+<section class:list={['ct-hero', { 'ct-hero--notfound': notFound }]} aria-labelledby={id}>
+  <div class="ct-sheet ct-framed">
+    <div class="ct-sheet__inner">
+      <p class="ct-sheet__note ct-sheet__note--tr">{note}</p>
+      {revised && <p class="ct-sheet__note ct-sheet__note--br">{revised}</p>}
+      <div class="ct-hero__terrain">
+        <Terrain kind="hero" />
+      </div>
+      <div class="ct-hero__text">
+        <h1 class="ct-hero__title" id={id}>
+          <slot name="title">{title}</slot>
+        </h1>
+        <p class="ct-hero__lede">
+          <slot name="lede">{lede}</slot>
+        </p>
+        <div class="ct-hero__actions">
+          <slot />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

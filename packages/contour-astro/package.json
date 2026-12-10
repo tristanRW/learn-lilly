@@ -1,0 +1,27 @@
+{
+  "name": "@tristanrw/contour-astro",
+  "description": "Contour for Astro: the components, helpers, config defaults and checks every tristanrw.info site shares. Shipped as source; each site's build compiles it.",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./config": {
+      "types": "./src/config.d.ts",
+      "default": "./src/config.mjs"
+    },
+    "./components/*": "./src/components/*",
+    "./lib/*": "./src/lib/*.ts",
+    "./client/*": "./src/client/*",
+    "./scripts/*": "./scripts/*"
+  },
+  "bin": {
+    "contour-check": "./scripts/check-contour.mjs",
+    "contour-serve": "./scripts/serve-dist.mjs"
+  },
+  "dependencies": {
+    "@tristanrw/contour": "*"
+  },
+  "peerDependencies": {
+    "astro": "^7.4.14"
+  }
+}

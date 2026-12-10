@@ -1,0 +1,65 @@
+<!-- @dsCard group="Games" height=980 width=760 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WordGame — preview</title></head>
+<body>
+<div class="ct-stage">
+  <div class="ct-game">
+    <ol class="ct-letters" aria-label="Guesses">
+      <li class="ct-letters__row" aria-label="Guess 1: crane. C not in the word, R in the right place, A elsewhere, N not in the word, E not in the word">
+        <span class="ct-letter ct-framed ct-letter--absent" aria-hidden="true">c</span><span class="ct-letter ct-framed ct-letter--exact" aria-hidden="true">r</span><span class="ct-letter ct-framed ct-letter--present" aria-hidden="true">a</span><span class="ct-letter ct-framed ct-letter--absent" aria-hidden="true">n</span><span class="ct-letter ct-framed ct-letter--absent" aria-hidden="true">e</span>
+      </li>
+      <li class="ct-letters__row" aria-label="Guess 2">
+        <span class="ct-letter ct-framed ct-letter--filled" aria-hidden="true">b</span><span class="ct-letter ct-framed ct-letter--filled" aria-hidden="true">r</span><span class="ct-letter ct-framed" aria-hidden="true"></span><span class="ct-letter ct-framed" aria-hidden="true"></span><span class="ct-letter ct-framed" aria-hidden="true"></span>
+      </li>
+      <li class="ct-letters__row ct-letters__row--won ct-letters__row--stamp" aria-label="Step 3: poop, the target">
+        <span class="ct-letter ct-framed ct-letter--exact" aria-hidden="true">p</span><span class="ct-letter ct-framed ct-letter--exact" aria-hidden="true">o</span><span class="ct-letter ct-framed ct-letter--exact ct-letter--changed" aria-hidden="true">o</span><span class="ct-letter ct-framed ct-letter--exact" aria-hidden="true">p</span>
+      </li>
+    </ol>
+    <p class="ct-game__msg ct-game__msg--error" role="status">“brxyz” is not in the word list.</p>
+    <div class="ct-keys" aria-label="Keyboard">
+      <div class="ct-keys__row"><button type="button" class="ct-key ct-framed">q</button><button type="button" class="ct-key ct-framed">w</button><button type="button" class="ct-key ct-framed ct-key--absent">e</button><button type="button" class="ct-key ct-framed ct-key--exact">r</button><button type="button" class="ct-key ct-framed">t</button><button type="button" class="ct-key ct-framed">y</button><button type="button" class="ct-key ct-framed">u</button><button type="button" class="ct-key ct-framed">i</button><button type="button" class="ct-key ct-framed">o</button><button type="button" class="ct-key ct-framed">p</button></div>
+      <div class="ct-keys__row"><button type="button" class="ct-key ct-framed ct-key--present">a</button><button type="button" class="ct-key ct-framed">s</button><button type="button" class="ct-key ct-framed">d</button><button type="button" class="ct-key ct-framed">f</button><button type="button" class="ct-key ct-framed">g</button><button type="button" class="ct-key ct-framed">h</button><button type="button" class="ct-key ct-framed">j</button><button type="button" class="ct-key ct-framed">k</button><button type="button" class="ct-key ct-framed">l</button></div>
+      <div class="ct-keys__row"><button type="button" class="ct-key ct-key--wide ct-framed">Delete</button><button type="button" class="ct-key ct-framed">z</button><button type="button" class="ct-key ct-framed">x</button><button type="button" class="ct-key ct-framed ct-key--absent">c</button><button type="button" class="ct-key ct-framed">v</button><button type="button" class="ct-key ct-framed">b</button><button type="button" class="ct-key ct-framed ct-key--absent">n</button><button type="button" class="ct-key ct-framed">m</button><button type="button" class="ct-key ct-key--wide ct-framed">Enter</button></div>
+    </div>
+    <div class="ct-game__panel">
+      <h2 class="ct-game__subhead">Statistics</h2>
+      <label class="ct-game__toggle"><span class="ct-switch"><input type="checkbox" role="switch" checked><span class="ct-switch__track" aria-hidden="true"></span></span>Count practice rounds too</label>
+      <dl class="ct-tally">
+        <div class="ct-tally__item"><dt class="ct-tally__k">Played</dt><dd class="ct-tally__n">12</dd></div>
+        <div class="ct-tally__item"><dt class="ct-tally__k">Solved</dt><dd class="ct-tally__n">92 %</dd></div>
+        <div class="ct-tally__item"><dt class="ct-tally__k">Streak</dt><dd class="ct-tally__n">4</dd></div>
+        <div class="ct-tally__item"><dt class="ct-tally__k">Best streak</dt><dd class="ct-tally__n">7</dd></div>
+      </dl>
+      <ol class="ct-bars" aria-label="Guesses needed">
+        <li class="ct-bars__row"><span class="ct-bars__k">1</span><span class="ct-bars__bar">0</span></li>
+        <li class="ct-bars__row"><span class="ct-bars__k">2</span><span class="ct-bars__bar" style="--share:.2">1</span></li>
+        <li class="ct-bars__row"><span class="ct-bars__k">3</span><span class="ct-bars__bar" style="--share:.6">3</span></li>
+        <li class="ct-bars__row ct-bars__row--current"><span class="ct-bars__k">4</span><span class="ct-bars__bar" style="--share:1">5</span></li>
+        <li class="ct-bars__row"><span class="ct-bars__k">5</span><span class="ct-bars__bar" style="--share:.2">1</span></li>
+        <li class="ct-bars__row"><span class="ct-bars__k">6</span><span class="ct-bars__bar">0</span></li>
+      </ol>
+    </div>
+    <section class="ct-game__panel" aria-label="Archive">
+      <div class="ct-cal">
+        <div class="ct-cal__head">
+          <button type="button" class="ct-btn ct-btn--small ct-framed ct-focusable" disabled><span aria-hidden="true">‹</span><span class="ct-visually-hidden">Previous month</span></button>
+          <p class="ct-cal__month">December 2026</p>
+          <button type="button" class="ct-btn ct-btn--small ct-framed ct-focusable" disabled><span aria-hidden="true">›</span><span class="ct-visually-hidden">Next month</span></button>
+        </div>
+        <div class="ct-cal__grid" aria-hidden="true"><span class="ct-cal__wd">Mo</span><span class="ct-cal__wd">Tu</span><span class="ct-cal__wd">We</span><span class="ct-cal__wd">Th</span><span class="ct-cal__wd">Fr</span><span class="ct-cal__wd">Sa</span><span class="ct-cal__wd">Su</span></div>
+        <div class="ct-cal__grid">
+          <span class="ct-cal__day ct-cal__day--off" aria-hidden="true"></span>
+          <button type="button" class="ct-cal__day ct-cal__day--won ct-framed" aria-label="1 December 2026: solved in 3 guesses"><span class="ct-cal__date">1</span><span class="ct-cal__score">3</span></button>
+          <button type="button" class="ct-cal__day ct-cal__day--lost ct-framed" aria-label="2 December 2026: not solved"><span class="ct-cal__date">2</span><span class="ct-cal__score">–</span></button>
+          <button type="button" class="ct-cal__day ct-cal__day--unplayed ct-framed" aria-label="3 December 2026: not played"><span class="ct-cal__date">3</span><span class="ct-cal__score"></span></button>
+          <button type="button" class="ct-cal__day ct-cal__day--open ct-framed ct-framed--dashed" aria-current="true" aria-label="4 December 2026: started"><span class="ct-cal__date">4</span><span class="ct-cal__score"></span></button>
+          <button type="button" class="ct-cal__day ct-cal__day--won ct-cal__day--today ct-framed" aria-label="5 December 2026, today: solved in 5 guesses"><span class="ct-cal__date">5</span><span class="ct-cal__score">5</span></button>
+          <span class="ct-cal__day ct-cal__day--off" aria-hidden="true">6</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

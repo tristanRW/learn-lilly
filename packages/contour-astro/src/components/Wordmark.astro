@@ -1,0 +1,30 @@
+---
+// The wordmark: the trig point and the name, as one link home (Contour's Wordmark). Shared by
+// every site's header and footer; the site passes where "home" is, its label and its name
+// (learn.lilly: name "learn", suffix ".lilly").
+interface Props {
+  /** The site's home page. */
+  href: string;
+  /** The link's accessible name, e.g. "TristanRW, home". */
+  label: string;
+  large?: boolean;
+  /** The site's own name, shown before "TristanRW" (e.g. "legames"); left out on the main site. */
+  site?: string;
+  /** The name, set in full ("learn"). */
+  name?: string;
+  /** The part after the name, set lighter (".lilly"). */
+  suffix?: string;
+}
+
+const { href, label, large = false, site, name = 'Tristan', suffix = 'RW' } = Astro.props;
+---
+
+<a class:list={['ct-wordmark', { 'ct-wordmark--lg': large }]} href={href} aria-label={label}>
+  <svg class="ct-wordmark__trig" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 3.5 20.5 19h-17z"></path>
+    <circle cx="12" cy="14" r="1.7"></circle>
+  </svg>
+  {site && <span class="ct-wordmark__site">{site}</span>}
+  <span class="ct-wordmark__name">{name}</span>
+  <span class="ct-wordmark__suffix">{suffix}</span>
+</a>

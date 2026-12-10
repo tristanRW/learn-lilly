@@ -1,0 +1,64 @@
+<!-- @dsCard group="Navigation" height=760 width=1100 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CookieSettings — preview</title></head>
+<body>
+<div class="ct-preview-ground" style="padding:32px;display:grid;place-items:center">
+<dialog class="ct-dialog" id="cookie-settings" aria-labelledby="cookie-settings-title" open style="position:static;max-height:640px">
+  <div class="ct-dialog__panel ct-framed">
+    <h2 class="ct-dialog__title" id="cookie-settings-title">Cookie settings</h2>
+    <div class="ct-dialog__body ct-scroll">
+      <p>Choose which services may run. You can change this at any time.</p>
+      <section class="ct-dialog__row" aria-labelledby="c-necessary">
+        <div class="ct-dialog__head">
+          <div>
+            <p class="ct-dialog__name" id="c-necessary">Strictly necessary</p>
+            <p class="ct-dialog__note">Needed for the site to work or for a function you asked for.</p>
+          </div>
+          <span class="ct-dialog__state">Always active</span>
+        </div>
+        <details class="ct-dialog__service" open>
+            <summary>Theme</summary>
+            <div class="ct-dialog__service-body">
+              <dl class="ct-legal">
+                <dt>Provider</dt><dd>The operator of this website</dd>
+                <dt>Purpose</dt><dd>Remembers the theme you picked.</dd>
+                <dt>Stored</dt><dd><ul class="ct-dialog__list"><li><b class="ct-dialog__key">theme</b> — local storage, until deleted</li></ul></dd>
+              </dl>
+            </div>
+          </details>
+      </section>
+      <section class="ct-dialog__row" aria-labelledby="c-tracking">
+        <div class="ct-dialog__head">
+          <div>
+            <p class="ct-dialog__name" id="c-tracking">Statistics</p>
+            <p class="ct-dialog__note">Counting visits and how the site is used.</p>
+          </div>
+          <label class="ct-switch"><input type="checkbox" role="switch" aria-labelledby="c-tracking" checked><span class="ct-switch__track" aria-hidden="true"></span></label>
+        </div>
+      </section>
+      <section class="ct-dialog__row" aria-labelledby="c-media">
+        <div class="ct-dialog__head">
+          <div>
+            <p class="ct-dialog__name" id="c-media">External media</p>
+            <p class="ct-dialog__note">Videos and maps from other providers.</p>
+          </div>
+          <label class="ct-switch"><input type="checkbox" role="switch" aria-labelledby="c-media"><span class="ct-switch__track" aria-hidden="true"></span></label>
+        </div>
+      </section>
+      <div class="ct-dialog__id">
+        <p class="ct-dialog__note">Consent ID (<time>7 December 2026</time>): <code>3f1a0c2e1001b5d02a4400810b7c9e1aef41295399bd4e0c8a7d61f2b3c4d5e6</code></p>
+        <button class="ct-btn ct-btn--small ct-framed ct-focusable" type="button">Copy</button>
+      </div>
+      <p class="ct-dialog__note"><a href="#">Privacy policy</a> · <a href="#">Cookie declaration</a></p>
+    </div>
+    <form method="dialog" class="ct-dialog__actions">
+      <button class="ct-btn ct-framed ct-focusable" type="submit"><span class="ct-btn__sheet">Reject all</span></button>
+      <button class="ct-btn ct-framed ct-focusable" type="submit"><span class="ct-btn__sheet">Accept all</span></button>
+      <button class="ct-btn ct-framed ct-focusable" type="submit"><span class="ct-btn__sheet">Save selection</span></button>
+    </form>
+  </div>
+</dialog>
+</div>
+</body>
+</html>

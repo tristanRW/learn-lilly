@@ -1,0 +1,13 @@
+---
+// In <head>, before any tagged element: the consent manager (a same-origin module) and its
+// configuration as a <meta> (the CSP allows no inline script). docs/consent.md, "Runtime".
+import { expanded } from 'virtual:tristanrw-consent';
+import { runtimeConfig } from '../expand.ts';
+
+const config = JSON.stringify(runtimeConfig(expanded));
+---
+
+<meta name="cookie-consent" content={config} />
+<script>
+  import '../runtime/manager.ts';
+</script>

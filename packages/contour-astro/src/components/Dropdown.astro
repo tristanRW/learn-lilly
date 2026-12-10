@@ -1,0 +1,97 @@
+---
+// The design system's Dropdown (packages/contour/components/Dropdown/README.md): a native <details>
+// with a framed button and a panel of two to six choices. The default slot is what the button
+// shows; the chevron is added here. `bindMenus()` closes it on Escape, an outside click or a
+// choice; `bindLists()` wires choices with a `value` (the Notes sort).
+
+interface Item {
+  /** The choice's name. */
+  label: string;
+  /** A short code shown before the name in muted small caps ("EN"). */
+  code?: string;
+  /** A choice that goes to another page: a link. */
+  href?: string;
+  /** A choice that sets a value: a `<button data-value>`. */
+  value?: string;
+  /** The current choice: plain text (or, with a `value`, the button) with `aria-current`. */
+  current?: boolean;
+  /** The language of the choice's label and target (`lang` and `hreflang` on a link). */
+  lang?: string;
+  /** Hooks for scripts on the item, e.g. `data-language-choice`. */
+  data?: Record<`data-${string}`, string>;
+}
+
+interface Props {
+  items: Item[];
+  /** The form-sized variant, next to inputs: the panel aligns left. */
+  field?: boolean;
+  /** The button's accessible name, including the current choice; or `labelledby`. */
+  label?: string;
+  /** Ids of a visible label and the shown value, for `aria-labelledby` on the button. */
+  labelledby?: string;
+  /** The panel's accessible name; or `panelLabelledby`. */
+  panelLabel?: string;
+  panelLabelledby?: string;
+  /** Hooks for the design system's script, e.g. `data-list-sort`. */
+  [data: `data-${string}`]: string | boolean | undefined;
+}
+
+const {
+  items,
+  field = false,
+  label,
+  labelledby,
+  panelLabel,
+  panelLabelledby,
+  ...attrs
+} = Astro.props;
+---
+
+<details class:list={['ct-dropdown', { 'ct-dropdown--field': field }]} {...attrs}>
+  <summary
+    class="ct-dropdown__btn ct-framed ct-focusable"
+    aria-label={label}
+    aria-labelledby={labelledby}
+  >
+    <slot />
+    <svg class="ct-icon ct-icon--chevron" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </summary>
+  <ul
+    class="ct-dropdown__panel ct-framed"
+    aria-label={panelLabel}
+    aria-labelledby={panelLabelledby}
+  >
+    {items.map(({ label, code, href, value, current, lang, data = {} }) => {
+      const content = (
+        <>
+          {code && <b class="ct-dropdown__code">{code}</b>}
+          {label}
+        </>
+      );
+      return (
+        <li>
+          {value !== undefined ? (
+            <button
+              type="button"
+              data-value={value}
+              aria-current={current ? 'true' : undefined}
+              {...data}
+            >
+              {content}
+            </button>
+          ) : current || !href ? (
+            <span aria-current={current ? 'true' : undefined} {...data}>
+              {content}
+            </span>
+          ) : (
+            <a href={href} lang={lang} hreflang={lang} {...data}>
+              {content}
+            </a>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</details>

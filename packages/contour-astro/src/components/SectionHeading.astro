@@ -1,0 +1,24 @@
+---
+import Button from './Button.astro';
+import DimLine from './DimLine.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  /** A quiet link to the full list. */
+  href?: string;
+  linkLabel?: string;
+}
+
+const { id, title, href, linkLabel } = Astro.props;
+---
+
+<div class="ct-section-head">
+  <h2 id={id}>{title}</h2>
+  {href && linkLabel && (
+    <Button href={href} variant="quiet">
+      {linkLabel}
+    </Button>
+  )}
+  <DimLine />
+</div>

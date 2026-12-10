@@ -1,0 +1,45 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../lib/site';
+import { T } from '../lib/words';
+import '../styles/global.css';
+
+export type Props = import('../components/BaseHead.astro').Props & {
+  /** Classes of <main>; pages that lay out their own sections pass none. */
+  mainClass?: string;
+};
+
+const { mainClass = 'ct-page ct-section', ...props } = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <BaseHead {...props} />
+  </head>
+  <body class="ct-site">
+    <a class="ct-skip" href="#main">
+      {T.skip}
+    </a>
+    <Header />
+    <main id="main" class={mainClass}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<script>
+  // Behaviour from the design system: theme toggle, mobile menu, code-block Copy, the search,
+  // filters and sort of the learning pages, and the peel of cards and buttons.
+  import '@tristanrw/contour/components/bundle.js';
+
+  const { bindThemeToggles, bindMenus, bindCodeCopy, bindLists, bindPeel } = window.Contour;
+  bindThemeToggles();
+  bindMenus();
+  bindCodeCopy();
+  bindLists();
+  bindPeel();
+</script>

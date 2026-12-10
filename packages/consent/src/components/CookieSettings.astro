@@ -1,0 +1,122 @@
+---
+// The Cookie settings dialog (second layer), built from the site's expanded registry: one row per
+// category in use (strictly necessary locked, the others a switch), each with its services; the
+// consent ID; Reject all / Accept all / Save selection of equal weight. While nothing is optional
+// it only lists what is stored, with one Close button. Opened by every [data-cookie-settings]
+// element, the banner's Settings and #cookie-settings in the address (runtime/manager.ts).
+// Contour: packages/contour/components/CookieSettings/README.md.
+import { expanded } from 'virtual:tristanrw-consent';
+import { GPC_DENIED } from '../decision.ts';
+import { fmt, texts } from '../texts.ts';
+import type { Locale } from '../types.ts';
+import ServiceDetails from './ServiceDetails.astro';
+
+interface Props {
+  lang: Locale;
+  /** The privacy policy in this language. */
+  privacyHref: string;
+  /** The cookie declaration page in this language. */
+  declarationHref: string;
+}
+
+const { lang, privacyHref, declarationHref } = Astro.props;
+const t = texts(lang);
+const optional = expanded.categories.some((c) => c !== 'strictly-necessary');
+// Global Privacy Control only affects Statistics and Marketing (decision.ts, GPC_DENIED).
+const gpcMatters = expanded.categories.some((c) => (GPC_DENIED as readonly string[]).includes(c));
+const listed = (category: string) =>
+  Object.values(expanded.services).filter(
+    (s) => s.categories.includes(category as never) && s.requires !== 'any',
+  );
+// Every decision button looks the same: none is pushed (no dark pattern).
+const button = 'ct-btn ct-framed ct-focusable';
+const small = 'ct-btn ct-btn--small ct-framed ct-focusable';
+---
+
+<dialog class="ct-dialog" id="cookie-settings" aria-labelledby="cookie-settings-title">
+  <div class="ct-dialog__panel ct-framed">
+    <h2 class="ct-dialog__title" id="cookie-settings-title">
+      {t.cookieSettings}
+    </h2>
+    <div class="ct-dialog__body ct-scroll">
+      <p>{optional ? t.dialogIntro : t.dialogIntroNone}</p>
+      {gpcMatters && (
+        <p class="ct-dialog__note" data-consent-gpc hidden>
+          {t.gpcNote}
+        </p>
+      )}
+      {expanded.categories.map((category) => (
+        <section class="ct-dialog__row" aria-labelledby={`consent-${category}`}>
+          <div class="ct-dialog__head">
+            <div>
+              <p class="ct-dialog__name" id={`consent-${category}`}>
+                {t.category[category].name}
+              </p>
+              <p class="ct-dialog__note">{t.category[category].description}</p>
+            </div>
+            {category === 'strictly-necessary' ? (
+              <span class="ct-dialog__state">{t.alwaysActive}</span>
+            ) : (
+              <label class="ct-switch">
+                <input
+                  type="checkbox"
+                  role="switch"
+                  data-consent-category={category}
+                  aria-labelledby={`consent-${category}`}
+                />
+                <span class="ct-switch__track" aria-hidden="true" />
+              </label>
+            )}
+          </div>
+          {listed(category).map((service) => (
+            <ServiceDetails service={service} lang={lang} category={category} variant="dialog" />
+          ))}
+        </section>
+      ))}
+      {optional && (
+        <>
+          <div class="ct-dialog__id" data-consent-id-block hidden>
+            <p class="ct-dialog__note">
+              {t.consentId} (<time data-consent-date />
+              ): <code data-consent-id />
+            </p>
+            <p class="ct-dialog__note">{t.consentIdNote}</p>
+            <button class={small} type="button" data-consent-copy data-copied={t.copied}>
+              {t.copy}
+            </button>
+          </div>
+          <p class="ct-dialog__note" data-consent-id-none>
+            {t.consentIdNone}
+          </p>
+        </>
+      )}
+      <p class="ct-dialog__note">
+        <a href={privacyHref}>{t.privacy}</a>
+        {' · '}
+        <a href={declarationHref}>{t.declarationTitle}</a>
+      </p>
+      <p class="ct-dialog__note">
+        {fmt(t.ocdAttribution, { ocd: t.ocdName, date: expanded.ocd.date })}
+      </p>
+    </div>
+    <form method="dialog" class="ct-dialog__actions">
+      {optional ? (
+        <>
+          <button class={button} type="submit" data-consent-action="reject-all">
+            <span class="ct-btn__sheet">{t.rejectAll}</span>
+          </button>
+          <button class={button} type="submit" data-consent-action="accept-all">
+            <span class="ct-btn__sheet">{t.acceptAll}</span>
+          </button>
+          <button class={button} type="submit" data-consent-action="save">
+            <span class="ct-btn__sheet">{t.save}</span>
+          </button>
+        </>
+      ) : (
+        <button class={button} type="submit">
+          <span class="ct-btn__sheet">{t.close}</span>
+        </button>
+      )}
+    </form>
+  </div>
+</dialog>

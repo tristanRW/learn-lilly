@@ -1,0 +1,13 @@
+---
+// The design system's list of facts on a text page (`ct-legal`, TextPage README): label and value in
+// two columns, stacked on phones. In MDX:
+//
+//   <LegalList>
+//     <LegalItem label="Name" value="Rainhard Weidlinger" />
+//     <LegalItem label="Address" value={['4020 Linz', 'Austria']} />
+//   </LegalList>
+---
+
+<dl class="ct-legal">
+  <slot />
+</dl>

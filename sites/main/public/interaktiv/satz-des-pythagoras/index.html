@@ -1,0 +1,386 @@
+<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav class="lilly-back" aria-label="learn.lilly"><a href="/lernen/satz-des-pythagoras/">← Zurück zur Lernseite</a></nav><style>.lilly-back{font:600 15px/1.2 system-ui,sans-serif;padding:10px 16px;background:#155e75}.lilly-back a{color:#fff;text-decoration:none}.lilly-back a:hover{text-decoration:underline}.lilly-back a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+<title>Satz des Pythagoras</title>
+<style>
+:root{
+  --page:#EDF1F5; --grid:#DCE3EA; --paper:#FFFFFF; --paper-2:#F5F7FA;
+  --ink:#152029; --ink-2:#4A5865; --ink-3:#77838F; --line:#D2DAE2;
+  --a:#E06A12; --a-text:#A84B06;
+  --b:#0F9483; --b-text:#0A6B5F;
+  --c:#5250D4; --c-text:#3E3BB3;
+  --err:#B8302A; --err-bg:#FCECEA;
+  --focus:#5250D4;
+  --shadow:0 1px 2px rgba(21,32,41,.05), 0 10px 28px -16px rgba(21,32,41,.22);
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-head:"Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --f-math:"STIX Two Text", "Cambria Math", Cambria, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --page:#0E141A; --grid:#18212A; --paper:#151D25; --paper-2:#1A242E;
+    --ink:#E6ECF2; --ink-2:#A2AFBB; --ink-3:#72808C; --line:#2A3642;
+    --a:#F28A3A; --a-text:#F7A566;
+    --b:#2CC2AE; --b-text:#56D5C4;
+    --c:#8F8CF5; --c-text:#ABA9F8;
+    --err:#F2766D; --err-bg:#3A1F1D;
+    --focus:#ABA9F8;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0E141A; --grid:#18212A; --paper:#151D25; --paper-2:#1A242E;
+  --ink:#E6ECF2; --ink-2:#A2AFBB; --ink-3:#72808C; --line:#2A3642;
+  --a:#F28A3A; --a-text:#F7A566;
+  --b:#2CC2AE; --b-text:#56D5C4;
+  --c:#8F8CF5; --c-text:#ABA9F8;
+  --err:#F2766D; --err-bg:#3A1F1D;
+  --focus:#ABA9F8;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+
+*{box-sizing:border-box}
+body{
+  background-color:var(--page);
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:20px 20px;
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:16px; line-height:1.5;
+}
+.wrap{max-width:1200px; margin:0 auto; padding-inline:16px; padding-block:28px 64px}
+@media (min-width:700px){ .wrap{padding-inline:28px; padding-block:40px 72px} }
+
+h1,h2,h3{font-family:var(--f-head); margin:0; text-wrap:balance; letter-spacing:-.01em; line-height:1.15}
+h1{font-size:clamp(2.1rem, 4.6vw, 3.3rem); font-weight:800; line-height:1.02}
+h2{font-size:1.3rem; font-weight:700}
+h3{font-size:1rem; font-weight:700}
+p{margin:0}
+var, .m{font-family:var(--f-math)}
+var{font-style:italic; font-weight:600}
+.va, .na{color:var(--a-text)} .vb, .nb{color:var(--b-text)} .vc, .nc{color:var(--c-text)}
+.na, .nb, .nc{font-weight:600}
+.eyebrow{font-size:.78rem; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-2); font-weight:700; margin-bottom:.55rem}
+
+/* ---------- Kopf ---------- */
+.intro{display:grid; gap:24px; align-items:end; margin-bottom:28px}
+@media (min-width:880px){ .intro{grid-template-columns:1fr auto; gap:48px} }
+.lead{max-width:58ch; font-size:1.125rem; color:var(--ink-2); margin-top:.8rem}
+.lead b{color:var(--ink)}
+.merke{position:relative; background:var(--paper); border:2px solid var(--ink); border-radius:6px; padding:22px 26px 16px; justify-self:start}
+.merke-tag{position:absolute; top:-.8em; left:16px; background:var(--ink); color:var(--paper); font-weight:700; font-size:.78rem; letter-spacing:.09em; text-transform:uppercase; padding:2px 10px; border-radius:3px}
+.merke-formula{font-family:var(--f-math); font-size:clamp(2.2rem, 5vw, 3.1rem); line-height:1.1; white-space:nowrap}
+.merke-formula var{font-weight:600}
+.merke-words{color:var(--ink-2); font-size:.92rem; margin-top:6px}
+
+/* ---------- Werkbank ---------- */
+.bench{display:grid; gap:20px}
+@media (min-width:920px){ .bench{grid-template-columns:minmax(330px, 390px) minmax(0,1fr); align-items:start} }
+.panel{background:var(--paper); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow)}
+.controls{padding:20px; display:grid; gap:20px}
+.figure{padding:18px; display:grid; gap:14px; min-width:0}
+@media (max-width:919px){ .figure{order:-1} }
+
+.seg{border:0; padding:0; margin:0; min-width:0}
+.seg legend{font-weight:700; padding:0; margin-bottom:8px}
+.seg-opts{display:grid; grid-template-columns:repeat(3, 1fr); gap:3px; padding:3px; background:var(--paper-2); border:1px solid var(--line); border-radius:8px}
+.seg-opts input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+.seg-opts label{display:grid; place-items:center; text-align:center; padding:7px 4px; border-radius:6px; cursor:pointer; font-size:.86rem; font-weight:700; color:var(--ink-2); line-height:1.2}
+.seg-opts label var{font-size:1.15rem; line-height:1}
+.seg-opts label:hover{background:var(--paper)}
+.seg-opts input:checked + label{background:var(--ink); color:var(--paper)}
+.seg-opts input:checked + label var{color:inherit}
+.seg-opts input:focus-visible + label{outline:2px solid var(--focus); outline-offset:2px}
+
+.fields{display:grid; gap:10px}
+.field{--side:var(--a); --side-text:var(--a-text); display:grid; grid-template-columns:minmax(0,1fr) 148px; align-items:center; gap:12px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; transition:background-color .15s}
+.field.side-b{--side:var(--b); --side-text:var(--b-text)}
+.field.side-c{--side:var(--c); --side-text:var(--c-text)}
+.field label{display:flex; align-items:center; gap:10px; font-weight:700; flex-wrap:wrap; row-gap:2px}
+.field label var{color:var(--side-text); font-size:1.2rem}
+.sw{width:18px; height:18px; flex:none; border-radius:2px; border:2px solid var(--side); background:color-mix(in srgb, var(--side) 22%, transparent)}
+.tag{font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--side-text); border:1px solid currentColor; border-radius:99px; padding:0 7px; line-height:1.5}
+.input-wrap{display:flex; align-items:center; gap:6px; border:1.5px solid var(--line); border-radius:6px; background:var(--paper); padding-inline:10px}
+.input-wrap:focus-within{border-color:var(--side); box-shadow:0 0 0 3px color-mix(in srgb, var(--side) 24%, transparent)}
+.input-wrap input{flex:1; min-width:0; width:100%; border:0; background:transparent; outline:none; font:inherit; font-size:1.3rem; font-weight:700; color:var(--ink); padding:6px 0; text-align:right; font-variant-numeric:tabular-nums}
+.approx{font-weight:700; color:var(--side-text); font-size:1.15rem}
+.unit{color:var(--ink-2); font-size:.92rem; min-width:1.6em}
+.field.is-result{background:color-mix(in srgb, var(--side) 9%, var(--paper)); border-color:color-mix(in srgb, var(--side) 50%, var(--line))}
+.field.is-result .input-wrap{border-style:dashed; border-color:color-mix(in srgb, var(--side) 60%, var(--line)); background:transparent}
+.field.is-result input{color:var(--side-text); cursor:default}
+.field.has-error{border-color:var(--err)}
+.field.has-error .input-wrap{border-color:var(--err)}
+
+.opts{display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center}
+.opts label{display:flex; align-items:center; gap:8px; cursor:pointer}
+select{font:inherit; color:var(--ink); background:var(--paper); border:1.5px solid var(--line); border-radius:6px; padding:5px 8px}
+select:focus-visible, button:focus-visible, input[type=checkbox]:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+input[type=checkbox]{width:18px; height:18px; accent-color:var(--ink)}
+
+.presets h3{margin-bottom:8px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chips button{font:inherit; font-size:.92rem; font-weight:700; color:var(--ink); background:var(--paper-2); border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; font-variant-numeric:tabular-nums}
+.chips button:hover{border-color:var(--ink-3); background:var(--paper)}
+
+.error{background:var(--err-bg); color:var(--err); border:1px solid color-mix(in srgb, var(--err) 40%, transparent); border-radius:8px; padding:10px 12px; font-weight:700}
+
+.steps{border-top:1px solid var(--line); padding-top:18px; display:grid; gap:10px}
+.steps.muted .eqs{opacity:.35}
+.eqs{display:grid; gap:3px; font-family:var(--f-math); font-size:1.32rem}
+.eq{display:grid; grid-template-columns:2.4em 1.3em 1fr; align-items:baseline; padding:1px 8px; border-radius:6px}
+.eq .l{text-align:right}
+.eq .r{text-align:center; color:var(--ink-2)}
+.eq.final{background:color-mix(in srgb, var(--res) 12%, var(--paper)); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--res) 45%, transparent); padding-block:3px; margin-top:4px}
+.eq.final .x{font-weight:600}
+.rad{white-space:nowrap}
+.rad .rb{border-top:1.5px solid currentColor; padding:0 3px 0 2px; margin-left:-1px}
+.answer{font-size:1.05rem}
+.answer b{font-variant-numeric:tabular-nums}
+
+/* ---------- Zeichnung ---------- */
+.fig-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 16px}
+.hint{color:var(--ink-2); font-size:.92rem}
+.fig-wrap{position:relative; height:clamp(330px, 46vw + 110px, 600px); border-radius:8px; background:var(--paper)}
+#fig{position:absolute; inset:0; width:100%; height:100%; display:block; user-select:none; -webkit-user-select:none}
+#fig text{font-family:var(--f-body)}
+.fig-wrap.stale #fig{opacity:.22; filter:grayscale(1)}
+.stale-msg{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(88%, 340px); text-align:center; background:var(--paper); border:1.5px solid var(--err); color:var(--err); font-weight:700; padding:12px 14px; border-radius:8px}
+
+.sq{stroke-width:2; stroke-linejoin:round}
+.sq-a{fill:color-mix(in srgb, var(--a) 15%, transparent); stroke:var(--a)}
+.sq-b{fill:color-mix(in srgb, var(--b) 15%, transparent); stroke:var(--b)}
+.sq-c{fill:color-mix(in srgb, var(--c) 15%, transparent); stroke:var(--c)}
+.grid{fill:none; stroke-width:1}
+.grid-a{stroke:color-mix(in srgb, var(--a) 42%, transparent)}
+.grid-b{stroke:color-mix(in srgb, var(--b) 42%, transparent)}
+.grid-c{stroke:color-mix(in srgb, var(--c) 42%, transparent)}
+.tri{fill:var(--paper)}
+.edge{stroke-width:4; stroke-linecap:round}
+.e-a{stroke:var(--a)} .e-b{stroke:var(--b)} .e-c{stroke:var(--c)}
+.ra{fill:none; stroke:var(--ink); stroke-width:1.6}
+.ra-dot{fill:var(--ink)}
+.t-a{fill:var(--a-text)} .t-b{fill:var(--b-text)} .t-c{fill:var(--c-text)}
+.side-label{font-weight:700}
+.side-label .v, .cap .v{font-family:var(--f-math); font-style:italic; font-weight:600}
+.cap{font-family:var(--f-math); font-weight:600; paint-order:stroke; stroke:var(--paper); stroke-width:5px; stroke-linejoin:round}
+.vtx{fill:var(--ink); font-weight:700; paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round}
+.handle{cursor:grab; touch-action:none; outline:none}
+.handle .hit{fill:transparent}
+.handle .dot{fill:var(--paper); stroke:var(--ink); stroke-width:2.5; transition:stroke-width .12s}
+.handle:hover .dot{stroke-width:4}
+.handle:focus-visible .dot{stroke:var(--focus); stroke-width:4}
+.handle:focus-visible .ring{stroke:var(--focus); stroke-width:2; fill:none; opacity:.6}
+.ring{fill:none; stroke:none}
+#fig.dragging, #fig.dragging .handle{cursor:grabbing}
+.fig-wrap.stale .handle{pointer-events:none}
+
+.puzzle .sum{text-align:center}
+.bar-row{display:grid; grid-template-columns:4.4em minmax(0,1fr); align-items:center; gap:10px}
+.bar-label{font-family:var(--f-math); font-size:1.15rem; text-align:right; white-space:nowrap}
+.bar{display:flex; height:32px; border-radius:5px; overflow:hidden; background:var(--paper-2)}
+.bar > div{display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden; white-space:nowrap; font-weight:700; font-size:.88rem; font-variant-numeric:tabular-nums; transition:width .25s ease}
+.bar var{font-size:1.05rem; margin-right:1px}
+.seg-a{background:color-mix(in srgb, var(--a) 20%, var(--paper)); color:var(--a-text); box-shadow:inset 0 0 0 2px var(--a)}
+.seg-b{background:color-mix(in srgb, var(--b) 20%, var(--paper)); color:var(--b-text); box-shadow:inset 0 0 0 2px var(--b)}
+.seg-c{background:color-mix(in srgb, var(--c) 20%, var(--paper)); color:var(--c-text); box-shadow:inset 0 0 0 2px var(--c); width:100%}
+.puzzle{display:grid; gap:10px; border-top:1px solid var(--line); padding-top:14px}
+#puzzle{display:block; width:100%; height:auto; max-height:320px}
+#puzzle text{font-family:var(--f-math); font-weight:600}
+#puzzle .op{fill:var(--ink-2); font-size:30px}
+#puzzle .lbl{font-size:18px}
+.cell-a{fill:color-mix(in srgb, var(--a) 30%, var(--paper)); stroke:var(--a); stroke-width:1}
+.cell-b{fill:color-mix(in srgb, var(--b) 30%, var(--paper)); stroke:var(--b); stroke-width:1}
+.pz-frame{fill:none; stroke-width:2.5}
+.fill-a{fill:color-mix(in srgb, var(--a) 30%, var(--paper))}
+.fill-b{fill:color-mix(in srgb, var(--b) 30%, var(--paper))}
+.pz-grid{fill:none; stroke-width:1; stroke:color-mix(in srgb, var(--ink) 35%, transparent)}
+.sum{font-family:var(--f-math); font-size:1.2rem; font-variant-numeric:tabular-nums}
+
+/* ---------- Erklärung ---------- */
+.learn{display:grid; gap:20px; margin-top:28px}
+@media (min-width:920px){ .learn{grid-template-columns:1.15fr 1fr 1fr} }
+.learn article{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:20px; display:grid; gap:12px; align-content:start}
+.learn dl{margin:0; display:grid; gap:10px}
+.learn dt{font-weight:700}
+.learn dd{margin:0; color:var(--ink-2)}
+.mini{margin:0; display:grid; gap:6px}
+.mini svg{width:100%; max-width:300px; height:auto; display:block}
+.mini figcaption{color:var(--ink-2); font-size:.92rem}
+.mini text{font-family:var(--f-body); font-weight:700; font-size:12px}
+.mini .v{font-family:var(--f-math); font-style:italic; font-size:14px}
+.ftab{border-collapse:collapse; width:100%}
+.ftab th, .ftab td{text-align:left; padding:10px 0; border-bottom:1px solid var(--line); vertical-align:baseline}
+.ftab tr:last-child th, .ftab tr:last-child td{border-bottom:0}
+.ftab th{font-weight:700; padding-right:12px; font-size:.95rem}
+.ftab td{font-family:var(--f-math); font-size:1.25rem; white-space:nowrap}
+.tip{background:var(--paper-2); border-radius:8px; padding:10px 12px; font-size:.95rem}
+.howto{margin:0; padding:0; list-style:none; counter-reset:s; display:grid; gap:10px}
+.howto li{counter-increment:s; display:grid; grid-template-columns:28px 1fr; gap:10px; align-items:baseline}
+.howto li::before{content:counter(s); display:grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1.5px solid var(--ink); font-weight:700; font-size:.82rem; transform:translateY(-1px)}
+
+@media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+</style>
+
+<style>
+.topnav{display:flex;gap:4px;overflow-x:auto;justify-content:safe center;padding:6px max(4vw,16px);background:var(--ink);position:sticky;top:0;z-index:20}
+.topnav a{flex:none;color:var(--paper);text-decoration:none;font:700 15px/1.2 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;padding:0 14px;min-height:44px;border-radius:7px;display:inline-flex;align-items:center;white-space:nowrap}
+.topnav a:hover{background:color-mix(in srgb,var(--paper) 14%,transparent)}
+.topnav a[aria-current=page]{background:var(--paper);color:var(--ink)}
+.topnav a:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+</style>
+<nav class="topnav" aria-label="Seiten"><a href="/interaktiv/satz-des-pythagoras/" aria-current="page">Satz des Pythagoras</a><a href="/interaktiv/dreiecke-in-vierecken/">Dreiecke in Vierecken</a><a href="/interaktiv/dreiecke-in-koerpern/">Dreiecke in Körpern</a></nav>
+<div class="wrap">
+  <header class="intro">
+    <div>
+      <p class="eyebrow">Geometrie · Rechtwinklige Dreiecke</p>
+      <h1>Satz des Pythagoras</h1>
+      <p class="lead">In jedem rechtwinkligen Dreieck gilt: Die Quadrate über den beiden <b>Katheten</b> haben zusammen genau so viel Fläche wie das Quadrat über der <b>Hypotenuse</b>.</p>
+    </div>
+    <div class="merke" aria-label="Merksatz">
+      <span class="merke-tag">Merke</span>
+      <p class="merke-formula"><var class="va">K₁</var>² + <var class="vb">K₂</var>² = <var class="vc">H</var>²</p>
+      <p class="merke-words">Kathete² + Kathete² = Hypotenuse²</p>
+    </div>
+  </header>
+
+  <section class="bench" aria-label="Rechner und Zeichnung">
+    <div class="panel controls">
+      <h2>Seiten eingeben</h2>
+
+      <fieldset class="seg">
+        <legend>Welche Seite ist gesucht?</legend>
+        <div class="seg-opts">
+          <input type="radio" name="mode" id="m-c" value="c" checked>
+          <label for="m-c"><span>Hypotenuse</span><var>H</var></label>
+          <input type="radio" name="mode" id="m-a" value="a">
+          <label for="m-a"><span>Kathete</span><var>K₁</var></label>
+          <input type="radio" name="mode" id="m-b" value="b">
+          <label for="m-b"><span>Kathete</span><var>K₂</var></label>
+        </div>
+      </fieldset>
+
+      <div class="fields">
+        <div class="field side-a" id="f-a">
+          <label for="in-a"><span class="sw" aria-hidden="true"></span>Kathete <var>K₁</var> <span class="tag" hidden>gesucht</span></label>
+          <div class="input-wrap"><span class="approx" hidden>≈</span><input id="in-a" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit u">cm</span></div>
+        </div>
+        <div class="field side-b" id="f-b">
+          <label for="in-b"><span class="sw" aria-hidden="true"></span>Kathete <var>K₂</var> <span class="tag" hidden>gesucht</span></label>
+          <div class="input-wrap"><span class="approx" hidden>≈</span><input id="in-b" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit u">cm</span></div>
+        </div>
+        <div class="field side-c" id="f-c">
+          <label for="in-c"><span class="sw" aria-hidden="true"></span>Hypotenuse <var>H</var> <span class="tag" hidden>gesucht</span></label>
+          <div class="input-wrap"><span class="approx" hidden>≈</span><input id="in-c" inputmode="decimal" autocomplete="off" spellcheck="false"><span class="unit u">cm</span></div>
+        </div>
+      </div>
+
+      <div class="error" id="err" role="alert" hidden></div>
+
+      <div class="opts">
+        <label for="unit">Einheit
+          <select id="unit">
+            <option value="mm">mm</option>
+            <option value="cm" selected>cm</option>
+            <option value="dm">dm</option>
+            <option value="m">m</option>
+            <option value="km">km</option>
+            <option value="LE">LE (ohne Einheit)</option>
+          </select>
+        </label>
+        <label for="gridToggle"><input type="checkbox" id="gridToggle" checked> Kästchen zeigen</label>
+      </div>
+
+      <div class="presets">
+        <h3>Beispiele zum Ausprobieren</h3>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="steps" id="steps">
+        <h3>Rechenweg</h3>
+        <div class="eqs" id="eqs"></div>
+        <p class="answer" id="answer" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="panel figure">
+      <div class="fig-head">
+        <h2>Zeichnung</h2>
+        <p class="hint">Ziehe an den Punkten <b>A</b> und <b>B</b>, um die Katheten zu verändern.</p>
+      </div>
+      <div class="fig-wrap" id="figWrap">
+        <svg id="fig" role="group" aria-label="Zeichnung des rechtwinkligen Dreiecks">
+          <g id="gDraw"></g>
+          <g id="hA" class="handle" data-key="b" tabindex="0" role="slider" aria-label="Punkt A verschieben, ändert Kathete K₂" aria-valuemin="0.5">
+            <circle class="hit" r="22"></circle><circle class="ring" r="14"></circle><circle class="dot" r="8"></circle>
+          </g>
+          <g id="hB" class="handle" data-key="a" tabindex="0" role="slider" aria-label="Punkt B verschieben, ändert Kathete K₁" aria-valuemin="0.5">
+            <circle class="hit" r="22"></circle><circle class="ring" r="14"></circle><circle class="dot" r="8"></circle>
+          </g>
+        </svg>
+        <p class="stale-msg" id="staleMsg" hidden>Mit diesen Werten gibt es kein rechtwinkliges Dreieck.</p>
+      </div>
+
+      <div class="puzzle">
+        <h3>Die Flächen zusammengelegt</h3>
+        <div class="puzzle-scroll"><svg id="puzzle" role="img" aria-label="Quadrat K₁² plus Quadrat K₂² ergibt Quadrat H²"></svg></div>
+        <p class="sum" id="sum"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="learn" aria-label="Erklärung">
+    <article>
+      <h2>Welche Seite ist welche?</h2>
+      <dl>
+        <div>
+          <dt>Katheten <var class="va">K₁</var> und <var class="vb">K₂</var></dt>
+          <dd>Die zwei Seiten, die am rechten Winkel anliegen. Sie bilden den rechten Winkel.</dd>
+        </div>
+        <div>
+          <dt>Hypotenuse <var class="vc">H</var></dt>
+          <dd>Die Seite gegenüber vom rechten Winkel. Sie ist immer die längste Seite im Dreieck.</dd>
+        </div>
+      </dl>
+      <figure class="mini">
+        <svg viewBox="0 0 260 156" role="img" aria-label="Gedrehtes rechtwinkliges Dreieck: Der rechte Winkel ist oben, die Hypotenuse liegt unten.">
+          <line x1="20" y1="125" x2="240" y2="125" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="20" y1="125" x2="160.8" y2="19.4" stroke="var(--b)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="240" y1="125" x2="160.8" y2="19.4" stroke="var(--a)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M148 29 A16 16 0 0 0 170.4 32.2" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+          <circle cx="159.8" cy="27" r="1.8" fill="var(--ink)"/>
+          <text x="130" y="146" text-anchor="middle" fill="var(--c-text)">Hypotenuse <tspan class="v">H</tspan></text>
+          <text transform="translate(80 60) rotate(-36.87)" text-anchor="middle" fill="var(--b-text)">Kathete <tspan class="v">K₂</tspan></text>
+          <text transform="translate(212 62) rotate(53.13)" text-anchor="middle" fill="var(--a-text)">Kathete <tspan class="v">K₁</tspan></text>
+        </svg>
+        <figcaption>Auch wenn das Dreieck gedreht ist: Die Hypotenuse liegt dem rechten Winkel gegenüber. In Aufgaben heißen die Seiten manchmal anders, zum Beispiel <var>x</var>, <var>y</var> und <var>z</var>. Entscheidend ist die Lage zum rechten Winkel.</figcaption>
+      </figure>
+    </article>
+
+    <article>
+      <h2>Die Formel umstellen</h2>
+      <table class="ftab">
+        <tbody>
+          <tr><th scope="row">Hypotenuse gesucht</th><td><var class="vc">H</var> = <span class="rad">√<span class="rb"><var class="va">K₁</var>² + <var class="vb">K₂</var>²</span></span></td></tr>
+          <tr><th scope="row">Kathete <var class="va">K₁</var> gesucht</th><td><var class="va">K₁</var> = <span class="rad">√<span class="rb"><var class="vc">H</var>² − <var class="vb">K₂</var>²</span></span></td></tr>
+          <tr><th scope="row">Kathete <var class="vb">K₂</var> gesucht</th><td><var class="vb">K₂</var> = <span class="rad">√<span class="rb"><var class="vc">H</var>² − <var class="va">K₁</var>²</span></span></td></tr>
+        </tbody>
+      </table>
+      <p class="tip"><b>Merkhilfe:</b> Ist die Hypotenuse gesucht, wird <b>addiert</b>. Ist eine Kathete gesucht, wird <b>subtrahiert</b>.</p>
+    </article>
+
+    <article>
+      <h2>So gehst du vor</h2>
+      <ol class="howto">
+        <li><span>Suche den rechten Winkel. Der Satz gilt nur im rechtwinkligen Dreieck.</span></li>
+        <li><span>Markiere die Hypotenuse: die Seite gegenüber des rechten Winkels.</span></li>
+        <li><span>Setze ein und berechne die Gleichung.</span></li>
+        <li><span>Kontrolliere: Die Hypotenuse muss die längste Seite sein.</span></li>
+      </ol>
+    </article>
+  </section>
+</div>
+
+<script src="app-1.js"></script>
+
+</body></html>

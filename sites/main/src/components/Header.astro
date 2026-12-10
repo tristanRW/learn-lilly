@@ -1,0 +1,24 @@
+---
+// The kit's SiteHeader with this site's page map, words and wordmark.
+import { T } from '../lib/words';
+import { NAV_PAGES, pagePath } from '../lib/routes';
+import { SITE } from '../lib/site';
+import SiteHeader from '@tristanrw/contour-astro/components/SiteHeader.astro';
+
+// The main navigation, the current section marked.
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+const nav = NAV_PAGES.map((page) => {
+  const href = pagePath(page);
+  return { href, label: T.nav[page], current: current.startsWith(href) };
+});
+---
+
+<SiteHeader
+  home={{ href: pagePath('home'), label: T.home }}
+  nav={nav}
+  navLabel={T.mainNav}
+  menuLabel={T.menu}
+  themeLabel={T.themeToBlueprint}
+  name={SITE.wordmark.name}
+  suffix={SITE.wordmark.suffix}
+/>

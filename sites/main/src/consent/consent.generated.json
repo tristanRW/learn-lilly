@@ -1,0 +1,297 @@
+{
+  "policyVersion": 1,
+  "consentLifetimeDays": 180,
+  "urlCheck": "warn",
+  "locales": [
+    "de"
+  ],
+  "categories": [
+    "strictly-necessary",
+    "functionality"
+  ],
+  "hash": {
+    "functionality": "27fca81b03804cad"
+  },
+  "services": {
+    "cloudflare": {
+      "id": "cloudflare",
+      "name": {
+        "en": "Cloudflare (hosting and security)",
+        "de": "Cloudflare (Hosting und Sicherheit)"
+      },
+      "categories": [
+        "strictly-necessary"
+      ],
+      "requires": "all",
+      "provider": {
+        "key": "Cloudflare",
+        "company": "Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA",
+        "privacyPolicyUrl": "https://www.cloudflare.com/privacypolicy/",
+        "thirdCountryTransfer": {
+          "countries": [
+            "US"
+          ],
+          "safeguard": "EU-US Data Privacy Framework"
+        }
+      },
+      "items": [
+        {
+          "name": "__cfruid",
+          "type": "cookie",
+          "match": "exact",
+          "party": "first",
+          "retention": "session",
+          "retentionDays": null,
+          "description": {
+            "en": "Used by the content network, Cloudflare, to identify trusted web traffic.",
+            "de": "Wird vom Content-Netzwerk Cloudflare verwendet, um vertrauenswürdigen Datenverkehr zu erkennen."
+          },
+          "ocdId": "1170a387-6b75-45ed-9d7b-f4e536fb96a0"
+        },
+        {
+          "name": "__cf_bm",
+          "type": "cookie",
+          "match": "exact",
+          "party": "first",
+          "retention": "30 minutes",
+          "retentionDays": 0.021,
+          "description": {
+            "en": "Cloudflare's bot products identify and mitigate automated traffic to protect your site from bad bots. Cloudflare places the __cf_bm cookie on End User devices that access Customer sites that are protected by Bot Management or Bot Fight Mode. The __cf_bm cookie is necessary for the proper functioning of these bot solutions.",
+            "de": "Die Bot-Abwehr von Cloudflare erkennt automatisierte Zugriffe und wehrt sie ab, um die Website vor schädlichen Bots zu schützen. Das Cookie wird nur gesetzt, wenn Bot Management oder Bot Fight Mode aktiv ist, und ist für deren Funktion erforderlich."
+          },
+          "ocdId": "36b7ca9d-ebcd-4d0e-b81e-27d44303f834"
+        },
+        {
+          "name": "cf_chl_2",
+          "type": "cookie",
+          "match": "exact",
+          "party": "first",
+          "retention": "session",
+          "retentionDays": null,
+          "description": {
+            "en": "Used by Cloudflare for the execution of Javascript or Captcha challenges. These cookies are not used for tracking or beyond the scope of the challenge.",
+            "de": "Wird von Cloudflare für die Ausführung von JavaScript- oder Captcha-Prüfungen verwendet. Nicht für Tracking und nicht über die Prüfung hinaus."
+          },
+          "ocdId": "11c9eecd-9cc2-40b7-9766-8f160d3b0e71"
+        },
+        {
+          "name": "_cfuvid",
+          "type": "cookie",
+          "match": "exact",
+          "party": "first",
+          "retention": "session",
+          "retentionDays": null,
+          "description": {
+            "en": "The _cfuvid cookie is only set when a site uses this option in a Rate Limiting Rule, and is only used to allow the Cloudflare WAF to distinguish individual users who share the same IP address.",
+            "de": "Wird nur gesetzt, wenn eine Ratenbegrenzungsregel diese Option nutzt, und dient allein dazu, dass die Cloudflare-Firewall einzelne Nutzer unterscheiden kann, die sich eine IP-Adresse teilen."
+          },
+          "ocdId": "f1fbdbbe-1326-4a0b-9a70-8d260c554936"
+        },
+        {
+          "name": "cf_clearance",
+          "type": "cookie",
+          "match": "exact",
+          "party": "first",
+          "retention": "session",
+          "retentionDays": null,
+          "description": {
+            "en": "Whether a CAPTCHA or Javascript challenge has been solved.",
+            "de": "Hält fest, ob eine Captcha- oder JavaScript-Prüfung bestanden wurde."
+          },
+          "ocdId": "295b46f4-649d-4e06-9352-66173288b564"
+        },
+        {
+          "name": "cf_chl_rc_i",
+          "type": "cookie",
+          "match": "exact",
+          "party": "first",
+          "retention": "session",
+          "retentionDays": null,
+          "description": {
+            "en": "These cookies are for internal use which allows Cloudflare to identify production issues on clients.",
+            "de": "Für den internen Gebrauch durch Cloudflare, um Betriebsfehler auf Seiten der Browser zu erkennen."
+          },
+          "ocdId": "92c0239f-37c6-4dc0-a7e4-cc6b9ebdefc0"
+        },
+        {
+          "name": "cf_chl_rc_ni",
+          "type": "cookie",
+          "match": "exact",
+          "party": "first",
+          "retention": "session",
+          "retentionDays": null,
+          "description": {
+            "en": "These cookies are for internal use which allows Cloudflare to identify production issues on clients.",
+            "de": "Für den internen Gebrauch durch Cloudflare, um Betriebsfehler auf Seiten der Browser zu erkennen."
+          },
+          "ocdId": "35e6fb7b-e088-415c-bed1-4e8d9a22d12d"
+        },
+        {
+          "name": "cf_chl_rc_m",
+          "type": "cookie",
+          "match": "exact",
+          "party": "first",
+          "retention": "session",
+          "retentionDays": null,
+          "description": {
+            "en": "These cookies are for internal use which allows Cloudflare to identify production issues on clients.",
+            "de": "Für den internen Gebrauch durch Cloudflare, um Betriebsfehler auf Seiten der Browser zu erkennen."
+          },
+          "ocdId": "fadb907b-fb79-4e0a-997c-e9a495b452f2"
+        }
+      ],
+      "claims": [
+        "challenges.cloudflare.com/*"
+      ],
+      "files": [],
+      "calls": [],
+      "globals": [],
+      "usedBy": [],
+      "necessaryReason": "Security cookies of the host, set only when Cloudflare’s bot or challenge protection is active, to tell people from automated traffic; never for analytics or advertising."
+    },
+    "consent": {
+      "id": "consent",
+      "name": {
+        "en": "Consent",
+        "de": "Einwilligung"
+      },
+      "description": {
+        "en": "Remembers your choices in the Cookie settings.",
+        "de": "Merkt sich Ihre Auswahl in den Cookie-Einstellungen."
+      },
+      "categories": [
+        "strictly-necessary"
+      ],
+      "requires": "all",
+      "provider": {
+        "key": "self",
+        "company": "tristanrw.info",
+        "legalNoticeUrl": {
+          "en": "https://tristanrw.info/en/legal-notice/",
+          "de": "https://tristanrw.info/de/impressum/"
+        },
+        "privacyPolicyUrl": {
+          "en": "https://tristanrw.info/en/privacy/",
+          "de": "https://tristanrw.info/de/datenschutz/"
+        }
+      },
+      "items": [
+        {
+          "match": "exact",
+          "party": "first",
+          "name": "cookieConsent",
+          "type": "localStorage",
+          "retention": "6 months",
+          "description": {
+            "en": "Stores your consent choices and their reference code (consent ID).",
+            "de": "Speichert Ihre Einwilligungsauswahl und deren Referenzcode (Consent-ID)."
+          },
+          "retentionDays": 180
+        }
+      ],
+      "claims": [],
+      "files": [],
+      "calls": [],
+      "globals": [],
+      "usedBy": []
+    },
+    "theme": {
+      "id": "theme",
+      "name": {
+        "en": "Theme (this visit)",
+        "de": "Design (dieser Besuch)"
+      },
+      "description": {
+        "en": "Keeps the theme you picked with the switch in the header while you move between pages.",
+        "de": "Behält das mit dem Schalter in der Kopfzeile gewählte Design bei, während Sie zwischen den Seiten wechseln."
+      },
+      "categories": [
+        "strictly-necessary"
+      ],
+      "requires": "all",
+      "provider": {
+        "key": "self",
+        "company": "tristanrw.info",
+        "legalNoticeUrl": {
+          "en": "https://tristanrw.info/en/legal-notice/",
+          "de": "https://tristanrw.info/de/impressum/"
+        },
+        "privacyPolicyUrl": {
+          "en": "https://tristanrw.info/en/privacy/",
+          "de": "https://tristanrw.info/de/datenschutz/"
+        }
+      },
+      "items": [
+        {
+          "match": "exact",
+          "party": "first",
+          "name": "theme",
+          "type": "sessionStorage",
+          "retention": "session",
+          "description": {
+            "en": "The theme you picked: “light” (Paper) or “dark” (Blueprint). Written only when you use the switch; deleted when you close the tab.",
+            "de": "Das gewählte Design: „light“ (Paper) oder „dark“ (Blueprint). Nur gespeichert, wenn Sie den Schalter betätigen; gelöscht, wenn Sie den Tab schließen."
+          },
+          "retentionDays": null
+        }
+      ],
+      "claims": [],
+      "files": [],
+      "calls": [],
+      "globals": [],
+      "usedBy": [],
+      "necessaryReason": "Stores only an explicit choice, written when the visitor presses the theme switch, and only for the browser session (sessionStorage, gone when the tab closes): a user-interface customisation the visitor asked for (§ 165 Abs. 3 TKG 2021; Art. 29 WP Opinion 04/2012, 3.6, exempts such session storage)."
+    },
+    "theme-memory": {
+      "id": "theme-memory",
+      "name": {
+        "en": "Theme (remembered)",
+        "de": "Design (gemerkt)"
+      },
+      "description": {
+        "en": "Remembers the theme you picked, so that the site opens in it on your next visit.",
+        "de": "Merkt sich das gewählte Design, damit die Website beim nächsten Besuch darin öffnet."
+      },
+      "categories": [
+        "functionality"
+      ],
+      "requires": "all",
+      "provider": {
+        "key": "self",
+        "company": "tristanrw.info",
+        "legalNoticeUrl": {
+          "en": "https://tristanrw.info/en/legal-notice/",
+          "de": "https://tristanrw.info/de/impressum/"
+        },
+        "privacyPolicyUrl": {
+          "en": "https://tristanrw.info/en/privacy/",
+          "de": "https://tristanrw.info/de/datenschutz/"
+        }
+      },
+      "items": [
+        {
+          "match": "exact",
+          "party": "first",
+          "name": "theme",
+          "type": "localStorage",
+          "retention": "until you delete it or withdraw consent",
+          "description": {
+            "en": "The theme you picked: “light” (Paper) or “dark” (Blueprint). Written only when you use the switch.",
+            "de": "Das gewählte Design: „light“ (Paper) oder „dark“ (Blueprint). Nur gespeichert, wenn Sie den Schalter betätigen."
+          },
+          "retentionDays": null
+        }
+      ],
+      "claims": [],
+      "files": [],
+      "calls": [],
+      "globals": [],
+      "usedBy": [],
+      "rootAttribute": "data-theme-remember"
+    }
+  },
+  "ocd": {
+    "commit": "7786335566460016f07a50705a92fc781c976f6f",
+    "date": "2026-11-06"
+  }
+}

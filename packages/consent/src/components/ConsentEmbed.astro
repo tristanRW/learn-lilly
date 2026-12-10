@@ -1,0 +1,20 @@
+---
+// An external embed (video, map) that waits for consent: the click-to-load placeholder of
+// ../embed.ts. `service` is one of the site's registered services (typed, so a typo fails
+// `astro check`); use the privacy-enhanced address where the vendor has one.
+//   <ConsentEmbed service="youtube-nocookie" src="https://www.youtube-nocookie.com/embed/ID" title="…" lang="en" />
+import { expanded, type ServiceId } from 'virtual:tristanrw-consent';
+import { embedHtml } from '../embed.ts';
+import type { Locale } from '../types.ts';
+
+interface Props {
+  service: ServiceId;
+  src: string;
+  title: string;
+  lang: Locale;
+}
+
+const { service, src, title, lang } = Astro.props;
+---
+
+<Fragment set:html={embedHtml(expanded, { service, src, title, locale: lang })} />

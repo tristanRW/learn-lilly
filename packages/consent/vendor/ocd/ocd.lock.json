@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/jkwakman/Open-Cookie-Database",
+  "file": "open-cookie-database.json",
+  "commit": "7786335566460016f07a50705a92fc781c976f6f",
+  "date": "2026-11-06",
+  "fetched": "2026-12-07",
+  "licence": "Apache-2.0 (vendor/ocd/LICENSE). Open Cookie Database by jkwakman and contributors; this file is an unmodified copy of open-cookie-database.json at the commit above.",
+  "sha256": "e816c610a761f95d509e52cf6e61509f8bc6b8da59c52180f08c8ead44059e04"
+}
