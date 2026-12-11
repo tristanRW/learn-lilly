@@ -38,19 +38,19 @@ To add one: take the artifact's HTML, move each inline `<script>` into a file ne
 
 ## Where things live
 
-| What               | Where                                                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------------------------------- |
-| Learning pages     | `src/content/lessons/<name>.md(x)`; template `src/content/_templates/lessons.md`                              |
-| Other pages        | `src/content/pages/<slug>.md`: `index` (home text), `lernen` (list title), `cookies`, `404`                   |
-| Collection schemas | `src/content.config.ts`                                                                                       |
-| Page map           | `src/lib/routes.ts` — the only place that writes an internal URL                                              |
-| Subjects, levels   | `src/lib/taxonomy.ts`                                                                                         |
-| Interface words    | `src/lib/words.ts`; site name, wordmark and legal links: `src/lib/site.ts`                                    |
-| Layouts, views     | `src/layouts/` (`BaseLayout` → `PageLayout` / `PostLayout` / `TextPageLayout`), `src/views/`                  |
-| Components         | `src/components/` (the site's own); shared ones from `@tristanrw/contour-astro/components/…`                  |
-| Routes             | `src/pages/[...slug].astro` (every page from the page map), `404.astro`, `og/[...slug].png.ts` (share images) |
-| Interactive tools  | `public/interaktiv/`                                                                                          |
-| Host config        | `wrangler.jsonc`, `public/_headers`; `npm run preview:headers -w sites/main` serves `dist/` the same way      |
+| What               | Where                                                                                                                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Learning pages     | `src/content/lessons/<name>.md(x)`; template `src/content/_templates/lessons.md`                                        |
+| Other pages        | `src/content/pages/<slug>.md`: `index` (home text), `lernen` (list title), `datenschutz`, `impressum`, `cookies`, `404` |
+| Collection schemas | `src/content.config.ts`                                                                                                 |
+| Page map           | `src/lib/routes.ts` — the only place that writes an internal URL                                                        |
+| Subjects, levels   | `src/lib/taxonomy.ts`                                                                                                   |
+| Interface words    | `src/lib/words.ts`; site name, wordmark and legal links: `src/lib/site.ts`                                              |
+| Layouts, views     | `src/layouts/` (`BaseLayout` → `PageLayout` / `PostLayout` / `TextPageLayout`), `src/views/`                            |
+| Components         | `src/components/` (the site's own); shared ones from `@tristanrw/contour-astro/components/…`                            |
+| Routes             | `src/pages/[...slug].astro` (every page from the page map), `404.astro`, `og/[...slug].png.ts` (share images)           |
+| Interactive tools  | `public/interaktiv/`                                                                                                    |
+| Host config        | `wrangler.jsonc`, `public/_headers`; `npm run preview:headers -w sites/main` serves `dist/` the same way                |
 
 ## Deployment
 

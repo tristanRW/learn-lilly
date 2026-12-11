@@ -98,12 +98,12 @@ export const TEXTS = {
       'strictly-necessary': {
         name: 'Essenziell',
         description:
-          'Nötig, damit die Website funktioniert und Ihre Einstellungen während des Besuchs beibehält. Immer aktiv.',
+          'Nötig, damit die Website funktioniert und deine Einstellungen während des Besuchs beibehält. Immer aktiv.',
       },
       functionality: {
         name: 'Präferenzen',
         description:
-          'Merken sich Ihre gewählten Einstellungen (etwa Design oder Sprache) für Ihren nächsten Besuch.',
+          'Merken sich deine Einstellungen (etwa das Design) für deinen nächsten Besuch.',
       },
       tracking: {
         name: 'Statistik',
@@ -119,37 +119,37 @@ export const TEXTS = {
       },
     },
     bannerIntro:
-      'Mit Ihrer Einwilligung nutzt diese Website optionale Dienste. Ohne sie läuft nur, was unbedingt erforderlich ist.',
+      'Mit deiner Einwilligung nutzt diese Website optionale Dienste. Ohne sie läuft nur, was unbedingt erforderlich ist.',
     bannerThirdCountry: 'Einige davon verarbeiten Daten außerhalb der EU ({countries}).',
     bannerVoluntary:
-      'Ihre Einwilligung ist freiwillig und jederzeit unter „Cookie-Einstellungen“ am Fuß jeder Seite widerrufbar.',
+      'Deine Einwilligung ist freiwillig und jederzeit unter „Cookie-Einstellungen“ am Fuß jeder Seite widerrufbar.',
     bannerMore: 'Mehr in der {privacy} und der {declaration}.',
     privacyPolicy: 'Datenschutzerklärung',
     cookieDeclaration: 'Cookie-Erklärung',
     declarationTitle: 'Cookie-Erklärung',
     bannerGpc:
-      'Ihr Browser sendet Global Privacy Control. Dienste, die Sie verfolgen, bleiben daher aus, solange Sie sie nicht unter „Einstellungen“ einschalten.',
+      'Dein Browser sendet Global Privacy Control. Dienste, die dich verfolgen, bleiben daher aus, solange du sie nicht unter „Einstellungen“ einschaltest.',
     gpcNote:
-      'Ihr Browser sendet Global Privacy Control. Statistik und Werbung bleiben daher aus, solange Sie sie hier nicht einschalten.',
+      'Dein Browser sendet Global Privacy Control. Statistik und Werbung bleiben daher aus, solange du sie hier nicht einschaltest.',
     acceptAll: 'Alle akzeptieren',
     rejectAll: 'Alle ablehnen',
     settings: 'Einstellungen',
     save: 'Auswahl speichern',
     close: 'Schließen',
     dialogIntro:
-      'Wählen Sie, welche optionalen Dienste laufen dürfen. Sie können Ihre Wahl hier jederzeit ändern oder widerrufen.',
+      'Wähle, welche optionalen Dienste laufen dürfen. Du kannst deine Wahl hier jederzeit ändern oder widerrufen.',
     dialogIntroNone:
-      'Diese Website speichert nur, was sie zum Funktionieren braucht und was Sie selbst wählen. Es gibt daher nichts, wofür Ihre Einwilligung nötig wäre. Gespeichert wird Folgendes:',
+      'Diese Website speichert nur, was sie zum Funktionieren braucht und was du selbst wählst. Es gibt daher nichts, wofür deine Einwilligung nötig wäre. Gespeichert wird Folgendes:',
     alwaysActive: 'Immer aktiv',
     onlyIfAll: 'Nur aktiv, wenn {list} alle erlaubt sind.',
     loadedVia: 'Geladen über {name}.',
     provider: 'Anbieter',
     privacy: 'Datenschutzerklärung',
-    rightsPortal: 'Ihre Rechte',
+    rightsPortal: 'Deine Rechte',
     optOut: 'Widerspruch',
     thirdCountry: 'Übermittlung nach',
-    storage: 'In Ihrem Browser gespeichert',
-    storageNone: 'In Ihrem Browser wird nichts gespeichert.',
+    storage: 'In deinem Browser gespeichert',
+    storageNone: 'In deinem Browser wird nichts gespeichert.',
     itemName: 'Name',
     itemPurpose: 'Zweck',
     itemRetention: 'Speicherdauer',
@@ -162,23 +162,23 @@ export const TEXTS = {
     },
     prefixNote: 'Namen, die so beginnen',
     thirdPartyNote:
-      'Cookies, die ein Anbieter setzt, kann diese Website beim Widerruf nicht löschen; nutzen Sie den Widerspruch beim Anbieter oder die Einstellungen Ihres Browsers.',
-    consentId: 'Ihre Consent-ID',
-    consentIdNote: 'Nennen Sie sie, wenn Sie uns zu Ihrer Einwilligung kontaktieren.',
-    consentIdNone: 'Sie haben noch keine Auswahl getroffen.',
+      'Cookies, die ein Anbieter setzt, kann diese Website beim Widerruf nicht löschen; nutze den Widerspruch beim Anbieter oder die Einstellungen deines Browsers.',
+    consentId: 'Deine Consent-ID',
+    consentIdNote: 'Nenne sie, wenn du uns zu deiner Einwilligung kontaktierst.',
+    consentIdNone: 'Du hast noch keine Auswahl getroffen.',
     copy: 'Kopieren',
     copied: 'Kopiert',
     ocdAttribution: 'Cookie-Angaben auf Grundlage der {ocd}, Stand {date}.',
     ocdName: 'Open Cookie Database',
     declarationIntro:
-      'Diese Erklärung gilt für diese Websites: {sites}. Sie führt alle Dienste auf, die diese nutzen, was sie in Ihrem Browser speichern, wie lange und auf welcher der Websites.',
+      'Diese Erklärung gilt für {sites}. Sie führt alle Dienste auf, die die Website nutzt, was sie in deinem Browser speichern und wie lange.',
     declarationSettings:
-      'Welche Cookies erlaubt sind, können Sie in den {settings} einsehen und steuern. Ihr Browser speichert Ihre Auswahl für jede Website getrennt; die Einstellungen gelten daher für die Website, auf der Sie gerade sind ({host}).',
+      'Welche Cookies erlaubt sind, kannst du in den {settings} einsehen und steuern. Dein Browser speichert deine Auswahl für diese Website ({host}).',
     usedOn: 'Verwendet auf',
     embedNote: 'Beim Laden dieses Inhalts werden Daten an {provider} übermittelt.',
     loadOnce: 'Einmal laden',
     alwaysAllow: '{category} immer erlauben',
-    noScript: 'Dieser Inhalt braucht JavaScript und Ihre Einwilligung, um zu laden.',
+    noScript: 'Dieser Inhalt braucht JavaScript und deine Einwilligung, um zu laden.',
   },
 } as const satisfies Record<Locale, unknown>;
 
@@ -231,11 +231,11 @@ export function formatRetention(text: string, locale: Locale): { text: string; l
     return {
       text:
         locale === 'de'
-          ? 'bis Sie es löschen oder Ihre Einwilligung widerrufen'
+          ? 'bis du es löschst oder deine Einwilligung widerrufst'
           : 'until you delete it or withdraw your consent',
     };
   if (/persistent|forever|until (you|the visitor)/.test(t))
-    return { text: locale === 'de' ? 'bis Sie es löschen' : 'until you delete it' };
+    return { text: locale === 'de' ? 'bis du es löschst' : 'until you delete it' };
   const match = /^(\d+(?:\.\d+)?)\s*(minute|hour|day|week|month|year)s?$/.exec(t);
   if (!match) return locale === 'en' ? { text } : { text, lang: 'en' };
   const [singular, plural] = UNIT_NAMES[locale][match[2]!]!;
