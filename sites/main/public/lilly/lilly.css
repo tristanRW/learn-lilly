@@ -1,0 +1,319 @@
+/*
+ * The look of learn.lilly's interactive pages, shared by the overview (/) and every page in
+ * /interaktiv/: colours, the header bar, the footer and the list. The interactive pages keep
+ * their own styles for what is inside them; this file only makes the frame and the overview
+ * match them. The colours are the ones the maths pages were built with (light and dark).
+ * Everything is namespaced (lilly-, --l-), so that it cannot collide with a page's own styles
+ * or with Contour's (the overview also loads Contour, for the cookie dialog).
+ */
+:root {
+  --l-page: #edf1f5;
+  --l-grid: #dce3ea;
+  --l-paper: #ffffff;
+  --l-paper-2: #f5f7fa;
+  --l-ink: #152029;
+  --l-ink-2: #4a5865;
+  --l-ink-3: #77838f;
+  --l-line: #d2dae2;
+  --l-a: #a84b06;
+  --l-b: #0a6b5f;
+  --l-c: #3e3bb3;
+  --l-c-wash: #ecebfb;
+  --l-focus: #5250d4;
+  --l-shadow: 0 1px 2px rgba(21, 32, 41, 0.05), 0 10px 28px -16px rgba(21, 32, 41, 0.22);
+  --l-f-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --l-f-head: 'Bricolage Grotesque', 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --l-page: #0e141a;
+    --l-grid: #18212a;
+    --l-paper: #151d25;
+    --l-paper-2: #1a242e;
+    --l-ink: #e6ecf2;
+    --l-ink-2: #a2afbb;
+    --l-ink-3: #72808c;
+    --l-line: #2a3642;
+    --l-a: #f7a566;
+    --l-b: #56d5c4;
+    --l-c: #aba9f8;
+    --l-c-wash: #24233f;
+    --l-focus: #aba9f8;
+    --l-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+:root[data-theme='dark'] {
+  --l-page: #0e141a;
+  --l-grid: #18212a;
+  --l-paper: #151d25;
+  --l-paper-2: #1a242e;
+  --l-ink: #e6ecf2;
+  --l-ink-2: #a2afbb;
+  --l-ink-3: #72808c;
+  --l-line: #2a3642;
+  --l-a: #f7a566;
+  --l-b: #56d5c4;
+  --l-c: #aba9f8;
+  --l-c-wash: #24233f;
+  --l-focus: #aba9f8;
+  --l-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- The header bar (every page) ---------- */
+.lilly-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 6px max(4vw, 16px);
+  background: var(--l-ink);
+  color: var(--l-paper);
+  font: 700 15px/1.2 var(--l-f-body);
+}
+.lilly-bar a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 7px;
+}
+.lilly-bar a:focus-visible {
+  outline: 2px solid var(--l-paper);
+  outline-offset: 2px;
+}
+.lilly-bar__brand {
+  font: 800 1.25rem/1 var(--l-f-head);
+  letter-spacing: -0.01em;
+  padding: 6px 0;
+}
+.lilly-bar__brand span {
+  font-weight: 500;
+  opacity: 0.7;
+}
+.lilly-bar__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+.lilly-bar__back:hover {
+  background: color-mix(in srgb, var(--l-paper) 14%, transparent);
+}
+
+/* ---------- The footer (every page) ---------- */
+.lilly-foot {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px max(4vw, 16px) 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  border-top: 1px solid var(--l-line);
+  color: var(--l-ink-2);
+  font: 14px/1.4 var(--l-f-body);
+}
+.lilly-foot a {
+  color: inherit;
+}
+.lilly-foot a:hover {
+  color: var(--l-ink);
+}
+.lilly-foot__owner {
+  margin-right: auto;
+}
+
+/* ---------- The overview page ---------- */
+body.lilly {
+  margin: 0;
+  background-color: var(--l-page);
+  background-image:
+    linear-gradient(var(--l-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--l-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--l-ink);
+  font: 16px/1.5 var(--l-f-body);
+}
+.lilly :focus-visible {
+  outline: 2px solid var(--l-focus);
+  outline-offset: 2px;
+}
+.lilly-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 16px 64px;
+}
+@media (min-width: 700px) {
+  .lilly-wrap {
+    padding: 40px 28px 72px;
+  }
+}
+.lilly h1 {
+  margin: 0;
+  font: 800 clamp(2.1rem, 4.6vw, 3.3rem) / 1.02 var(--l-f-head);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--l-ink);
+}
+.lilly-lead {
+  max-width: 58ch;
+  margin: 0.8rem 0 0;
+  font-size: 1.125rem;
+  color: var(--l-ink-2);
+}
+
+/* Filters: one segmented row per facet, as the tabs of the interactive pages. */
+.lilly-filters {
+  display: grid;
+  gap: 10px;
+  margin: 28px 0 0;
+}
+.lilly-filters[hidden] {
+  display: none;
+}
+.lilly-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.lilly-filter__label {
+  min-width: 7.5em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--l-ink-2);
+}
+.lilly-filter__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--l-paper);
+  border: 1px solid var(--l-line);
+  border-radius: 10px;
+}
+.lilly-filter__options button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--l-ink-2);
+  font: 700 15px/1.2 var(--l-f-body);
+  cursor: pointer;
+}
+.lilly-filter__options button:hover {
+  background: var(--l-paper-2);
+}
+.lilly-filter__options button[aria-pressed='true'] {
+  background: var(--l-ink);
+  color: var(--l-paper);
+}
+.lilly-count {
+  margin: 24px 0 10px;
+  font-size: 0.9rem;
+  color: var(--l-ink-2);
+}
+
+/* The list: one row per page, the whole row a link. */
+.lilly-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.lilly-list li[hidden] {
+  display: none;
+}
+.lilly-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 20px;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--l-paper);
+  border: 1px solid var(--l-line);
+  border-radius: 10px;
+  box-shadow: var(--l-shadow);
+  color: var(--l-ink);
+  text-decoration: none;
+}
+.lilly-item:hover {
+  border-color: var(--l-c);
+  background: var(--l-c-wash);
+}
+.lilly-item__body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.lilly-item__meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--l-ink-2);
+}
+.lilly-item__title {
+  font: 700 1.3rem/1.15 var(--l-f-head);
+  letter-spacing: -0.01em;
+}
+.lilly-item__desc {
+  color: var(--l-ink-2);
+  max-width: 70ch;
+}
+.lilly-item__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.lilly-tag {
+  padding: 2px 10px;
+  border: 1px solid var(--l-line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--l-ink-2);
+}
+.lilly-tag--interactive {
+  border-color: var(--l-c);
+  color: var(--l-c);
+}
+.lilly-item__go {
+  font: 700 1.4rem/1 var(--l-f-head);
+  color: var(--l-ink-3);
+}
+.lilly-item:hover .lilly-item__go {
+  color: var(--l-c);
+}
+.lilly-empty {
+  margin: 18px 0 0;
+  color: var(--l-ink-2);
+}
+.lilly-empty button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--l-c);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Contour paints <html>; on the overview the page colour is the body's. */
+html:has(body.lilly) {
+  background: var(--l-page);
+}

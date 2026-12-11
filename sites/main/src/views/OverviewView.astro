@@ -1,0 +1,95 @@
+---
+import ListLayout from '../layouts/ListLayout.astro';
+import { facets, getLessons, getPage, lessonFacts, type Lesson } from '../lib/content';
+import { interactivePath, lessonPath } from '../lib/routes';
+import { SUBJECT_KEYS } from '../lib/taxonomy';
+import { T } from '../lib/words';
+
+// The overview at /: every learning page as one row of a list, in the look of the interactive
+// pages. A row links straight to the page that has the content: the interactive page if there is
+// one, else the learning page. Filters by subject and school year (the script below), kept in the
+// address (?fach=mathematik&stufe=7), so that a filtered list can be linked.
+const page = await getPage('home');
+const lessons = (await getLessons()).sort(
+  (a, b) =>
+    SUBJECT_KEYS.indexOf(a.data.subject) - SUBJECT_KEYS.indexOf(b.data.subject) ||
+    Math.min(...a.data.grades) - Math.min(...b.data.grades) ||
+    a.data.title.localeCompare(b.data.title, 'de'),
+);
+const { subject, grade } = facets(lessons);
+
+const FILTERS = [
+  { key: 'fach', label: T.subject, values: subject },
+  { key: 'stufe', label: T.grade, values: grade },
+];
+
+const target = (lesson: Lesson) =>
+  lesson.data.interactive ? interactivePath(lesson.data.interactive) : lessonPath(lesson.id);
+---
+
+<ListLayout description={page.data.description}>
+  <h1>{page.data.title}</h1>
+  <p class="lilly-lead">{page.data.description}</p>
+
+  {/* Shown by the script: without JavaScript the full list stays. */}
+  <div class="lilly-filters" data-lilly-filters hidden>
+    {FILTERS.filter(({ values }) => values.length > 1).map(({ key, label, values }) => (
+      <div class="lilly-filter" role="group" aria-label={label}>
+        <span class="lilly-filter__label">{label}</span>
+        <div class="lilly-filter__options" data-lilly-filter={key}>
+          <button type="button" data-value="" aria-pressed="true">
+            {T.all}
+          </button>
+          {values.map(({ value, label: valueLabel }) => (
+            <button type="button" data-value={value} aria-pressed="false">
+              {valueLabel}
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <p class="lilly-count" data-lilly-count aria-live="polite">
+    {T.lessonCount(lessons.length)}
+  </p>
+
+  <ul class="lilly-list">
+    {lessons.map((lesson) => {
+      const facts = lessonFacts(lesson);
+      return (
+        <li data-fach={lesson.data.subject} data-stufe={lesson.data.grades.join(' ')}>
+          <a class="lilly-item" href={target(lesson)}>
+            <span class="lilly-item__body">
+              <span class="lilly-item__meta">
+                {facts.subject} · {facts.topic}
+              </span>
+              <span class="lilly-item__title">{lesson.data.title}</span>
+              <span class="lilly-item__desc">{lesson.data.description}</span>
+              <span class="lilly-item__tags">
+                <span class="lilly-tag">{facts.grades}</span>
+                <span class="lilly-tag">{facts.level}</span>
+                {lesson.data.interactive && (
+                  <span class="lilly-tag lilly-tag--interactive">{T.interactive}</span>
+                )}
+              </span>
+            </span>
+            <span class="lilly-item__go" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+
+  <p class="lilly-empty" data-lilly-empty hidden>
+    {T.noMatch}{' '}
+    <button type="button" data-lilly-reset>
+      {T.showAll}
+    </button>
+  </p>
+</ListLayout>
+
+{/* A same-origin file: the CSP allows no inline script, and Astro inlines small scripts. */}
+<script is:inline type="module" src="/lilly/overview.js"></script>

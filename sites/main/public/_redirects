@@ -1,0 +1,3 @@
+# Redirects, applied by the Cloudflare Worker (static assets). The list of learning pages moved
+# to the overview at / (src/lib/routes.ts).
+/lernen/ / 301

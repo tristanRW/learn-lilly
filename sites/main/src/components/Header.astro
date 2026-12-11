@@ -9,7 +9,11 @@ import SiteHeader from '@tristanrw/contour-astro/components/SiteHeader.astro';
 const current = Astro.url.pathname.replace(/\/?$/, '/');
 const nav = NAV_PAGES.map((page) => {
   const href = pagePath(page);
-  return { href, label: T.nav[page], current: current.startsWith(href) };
+  return {
+    href,
+    label: T.nav[page],
+    current: page === 'home' ? current === href : current.startsWith(href),
+  };
 });
 ---
 

@@ -1,0 +1,35 @@
+---
+// The footer of the overview, as on the interactive pages (public/lilly/lilly.css), with the
+// Cookie settings (a link to the declaration without JavaScript) and the consent dialog and
+// banner (docs/consent.md).
+import { LEGAL, SITE } from '../lib/site';
+import { pagePath } from '../lib/routes';
+import { getRevisedDate } from '../lib/content';
+import ConsentBanner from '@tristanrw/consent/components/ConsentBanner.astro';
+import CookieSettings from '@tristanrw/consent/components/CookieSettings.astro';
+import { texts } from '@tristanrw/consent';
+
+const year = (await getRevisedDate()).getFullYear();
+---
+
+<footer class="lilly-foot">
+  <span class="lilly-foot__owner">
+    © {year} {SITE.owner}
+  </span>
+  <a href={LEGAL.privacy.href}>{LEGAL.privacy.label}</a>
+  <a href={LEGAL.imprint.href}>{LEGAL.imprint.label}</a>
+  <a href={pagePath('cookies')} data-cookie-settings="">
+    {texts(SITE.lang).cookieSettings}
+  </a>
+</footer>
+
+<CookieSettings
+  lang={SITE.lang}
+  privacyHref={LEGAL.privacy.href}
+  declarationHref={pagePath('cookies')}
+/>
+<ConsentBanner
+  lang={SITE.lang}
+  privacyHref={LEGAL.privacy.href}
+  declarationHref={pagePath('cookies')}
+/>

@@ -8,7 +8,7 @@ import {
   shareImage,
 } from '@tristanrw/contour/assets/Share/share-image.js';
 import { getLessons, getPage, lessonFacts } from '../../lib/content';
-import { PAGES, type PageKey } from '../../lib/routes';
+import { LESSONS_SLUG, PAGES, type PageKey } from '../../lib/routes';
 import { SITE } from '../../lib/site';
 import { isoDate } from '@tristanrw/contour-astro/lib/format';
 import { PRESETS, terrainSvg } from '@tristanrw/contour-astro/lib/terrain';
@@ -30,7 +30,7 @@ export const getStaticPaths = (async () => {
   }
   for (const lesson of await getLessons()) {
     const facts = lessonFacts(lesson);
-    cards[`${PAGES.lessons.slug}/${lesson.id}`] = {
+    cards[`${LESSONS_SLUG}/${lesson.id}`] = {
       title: lesson.data.title,
       kind: `${facts.subject} · ${facts.grades}`,
       date: isoDate(lesson.data.date),

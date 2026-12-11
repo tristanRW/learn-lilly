@@ -23,17 +23,9 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<link rel="stylesheet" href="/lilly/lilly.css"></head>
 <body>
-<nav class="lilly-back" aria-label="learn.lilly"><a href="/lernen/rechtwinklige-dreiecke-in-koerpern/">← Zurück zur Lernseite</a></nav><style>.lilly-back{font:600 15px/1.2 system-ui,sans-serif;padding:10px 16px;background:#155e75}.lilly-back a{color:#fff;text-decoration:none}.lilly-back a:hover{text-decoration:underline}.lilly-back a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
-<style>
-.topnav{display:flex;gap:4px;overflow-x:auto;justify-content:safe center;padding:6px max(4vw,16px);background:var(--ink);position:sticky;top:0;z-index:20}
-.topnav a{flex:none;color:var(--paper);text-decoration:none;font:700 15px/1.2 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;padding:0 14px;min-height:44px;border-radius:7px;display:inline-flex;align-items:center;white-space:nowrap}
-.topnav a:hover{background:color-mix(in srgb,var(--paper) 14%,transparent)}
-.topnav a[aria-current=page]{background:var(--paper);color:var(--ink)}
-.topnav a:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
-</style>
-<nav class="topnav" aria-label="Seiten"><a href="/interaktiv/satz-des-pythagoras/">Satz des Pythagoras</a><a href="/interaktiv/dreiecke-in-vierecken/">Dreiecke in Vierecken</a><a href="/interaktiv/dreiecke-in-koerpern/" aria-current="page">Dreiecke in Körpern</a></nav>
+<header class="lilly-bar"><a class="lilly-bar__brand" href="/" aria-label="learn.lilly, alle Lernseiten">learn<span>.lilly</span></a><a class="lilly-bar__back" href="/">← Alle Lernseiten</a></header>
 <div class="wrap">
 
 <style>
@@ -143,6 +135,7 @@ button{font:inherit;color:inherit}
 </div>
 </div>
 
+<footer class="lilly-foot"><span class="lilly-foot__owner">© 2026 Elisabeth Allmer</span><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a><a href="/cookies/">Cookie-Erklärung</a></footer>
 <script src="/interaktiv/vendor/three-r128.min.js"></script>
 <script src="app-1.js"></script>
 </body>
