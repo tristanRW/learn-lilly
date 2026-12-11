@@ -4,25 +4,31 @@
 // a CSP that blocks something on the page fails CI.
 //
 // The pages are read from the build, not written here, so renaming a learning page cannot break
-// CI: the home page, the header nav (Lernseiten) and the first learning page on the home page.
-//
+// CI: the overview, the first learning page in dist/lernen/ and the overview's first footer link
+// (the privacy policy). The interactive tools (/interaktiv/) are standalone exports and are not
+// measured.
+
 // An ES module with a named `ci` export: Lighthouse CI loads it with require(), which takes ES
 // modules from Node 22.12 on (the site uses Node 24).
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const PORT = 4399;
 // The shared server that copies the host's behaviour (@tristanrw/contour-astro).
 const SERVE = fileURLToPath(import.meta.resolve('@tristanrw/contour-astro/scripts/serve-dist.mjs'));
 const read = (file) => (existsSync(`dist/${file}`) ? readFileSync(`dist/${file}`, 'utf8') : '');
-const all = (text, pattern) => [...text.matchAll(pattern)].map((m) => m[1]);
 
 const home = read('index.html');
-const nav = /<nav class="ct-nav"[^>]*>([\s\S]*?)<\/nav>/.exec(home)?.[1] ?? '';
+const footer = /<footer class="lilly-foot"[^>]*>([\s\S]*?)<\/footer>/.exec(home)?.[1] ?? '';
+const lesson = existsSync('dist/lernen')
+  ? readdirSync('dist/lernen', { withFileTypes: true }).find(
+      (d) => d.isDirectory() && existsSync(`dist/lernen/${d.name}/index.html`),
+    )?.name
+  : undefined;
 const paths = [
-  '/',
-  ...all(nav, /href="([^"]+)"/g),
-  ...all(home, /class="ct-card__link" href="([^"]+)"/g).slice(0, 1),
+  ...(home ? ['/'] : []),
+  ...(lesson ? [`/lernen/${lesson}/`] : []),
+  ...[...footer.matchAll(/href="(\/[^"]+)"/g)].map((m) => m[1]).slice(0, 1),
 ];
 if (paths.length < 3)
   throw new Error(`lighthouserc.js: found only ${paths.join(', ')}; build first.`);
