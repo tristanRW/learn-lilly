@@ -11,7 +11,7 @@ export const T = {
   menu: 'Menü',
   home: 'learn.lilly, Startseite',
   themeToBlueprint: 'Zum dunklen Design wechseln',
-  nav: { lessons: 'Lernseiten' },
+  nav: { home: 'Alle Lernseiten' },
   siteRevised: 'Stand',
   lastUpdated: 'Zuletzt aktualisiert',
   revised: 'Überarbeitet',
@@ -57,6 +57,9 @@ export const T = {
   toStart: 'Zur Startseite',
   insetNote: 'Merke',
   insetWarning: 'Achtung',
+  // The overview
+  noMatch: 'Keine Lernseite passt zu dieser Auswahl.',
+  showAll: 'Alle zeigen',
   privacy: 'Datenschutz',
   imprint: 'Impressum',
 } as const;

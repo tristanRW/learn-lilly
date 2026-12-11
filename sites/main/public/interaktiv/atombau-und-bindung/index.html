@@ -1,43 +1,47 @@
-<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<nav class="lilly-back" aria-label="learn.lilly"><a href="/lernen/atombau-und-chemische-bindung/">← Zurück zur Lernseite</a></nav><style>.lilly-back{font:600 15px/1.2 system-ui,sans-serif;padding:10px 16px;background:#155e75}.lilly-back a{color:#fff;text-decoration:none}.lilly-back a:hover{text-decoration:underline}.lilly-back a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="/lilly/lilly.css"></head><body>
+<header class="lilly-bar"><a class="lilly-bar__brand" href="/" aria-label="learn.lilly, alle Lernseiten">learn<span>.lilly</span></a><a class="lilly-bar__back" href="/">← Alle Lernseiten</a></header>
 <title>Rutherford-Streuversuch</title>
 <style>
-/* Layout: helles Labor – großes Versuchsbild links, Steuerung + Messwerte rechts, darunter die Atomansicht. Bewusst nur ein helles Thema. */
+/* Layout: helles Labor – großes Versuchsbild links, Steuerung + Messwerte rechts, darunter die Atomansicht. Bewusst nur ein helles Thema.
+   Farben, Schriften, Karten und Reiter wie auf den Mathematik-Seiten (learn.lilly, /lilly/lilly.css). */
 :root{
-  --bg:#f3f5f8; --panel:#ffffff; --line:#d6dbe3; --fg:#1b1f27; --muted:#5b6372;
+  --bg:#F5F7FA; --panel:#ffffff; --line:#D2DAE2; --fg:#152029; --muted:#4A5865;
+  --page:#EDF1F5; --grid:#DCE3EA;
+  --shadow:0 1px 2px rgba(21,32,41,.05), 0 10px 28px -16px rgba(21,32,41,.22);
   --gold:#a87a12; --alpha:#d9481c; --scint:#13895c; --nucleus:#b07d0a;
-  --f-display:"Spectral",Georgia,"Times New Roman",serif;
-  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:light;
 }
-html,body{background:var(--bg);color:var(--fg)}
-body{font-family:var(--f-body);font-size:15px;line-height:1.55}
-.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:28px}
+html,body{background-color:var(--page);color:var(--fg)}
+body{font-family:var(--f-body);font-size:16px;line-height:1.5;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 28px 72px;display:flex;flex-direction:column;gap:28px}
 header{display:flex;flex-direction:column;gap:6px;max-width:68ch}
-.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-h1{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.5vw,46px);line-height:1.08;margin:0;text-wrap:balance}
-h1 em{font-style:italic;font-weight:500;color:var(--gold)}
-h2{font-family:var(--f-display);font-weight:500;font-size:22px;margin:0;text-wrap:balance}
+.eyebrow{font-family:var(--f-body);font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1 em{font-style:normal;font-weight:inherit;color:inherit}
+h2{font-family:var(--f-display);font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:0;text-wrap:balance}
 p{margin:0;color:var(--muted)}
+header p{font-size:1.125rem;max-width:58ch}
 p strong{color:var(--fg);font-weight:600}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
 @media (max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
-.stage{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#ffffff}
+.stage{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#ffffff;box-shadow:var(--shadow)}
 canvas{display:block;width:100%}
 #apparatus{aspect-ratio:16/11}
 @media (max-width:600px){#apparatus{aspect-ratio:1/1}}
 #atoms{aspect-ratio:16/6;cursor:crosshair}
 @media (max-width:600px){#atoms{aspect-ratio:4/3}}
 aside{display:flex;flex-direction:column;gap:16px;min-width:0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:14px}
-.card h3{margin:0;font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:14px}
+.card h3{margin:0;font-family:var(--f-display);font-size:1.05rem;letter-spacing:-.01em;color:var(--fg);font-weight:700}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-button{font-family:var(--f-body);font-size:14px;font-weight:500;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:4px;padding:8px 14px;cursor:pointer}
+button{font-family:var(--f-body);font-size:15px;font-weight:700;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 14px;cursor:pointer}
 button:hover{border-color:var(--muted)}
-button.primary{background:var(--gold);border-color:var(--gold);color:#ffffff}
+button.primary{background:var(--fg);border-color:var(--fg);color:#ffffff}
 button.primary:hover{filter:brightness(1.08)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--scint);outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:2px solid #5250D4;outline-offset:2px}
 .ctl{display:flex;flex-direction:column;gap:6px}
 .ctl label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 .ctl output{font-family:var(--f-mono);color:var(--fg);font-variant-numeric:tabular-nums}
@@ -59,11 +63,11 @@ td:first-child{color:var(--muted)}
 .findings div{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:12px}
 .findings b{font-family:var(--f-display);font-weight:500;font-size:18px;color:var(--fg)}
 .findings span{color:var(--muted);font-size:14px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tab{border:none;border-bottom:2px solid transparent;border-radius:0;padding:10px 14px;color:var(--muted);white-space:nowrap}
-.tab:hover{color:var(--fg)}
-.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--gold)}
-.tab span{font-family:var(--f-mono);font-size:12px;color:var(--gold);margin-right:6px}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.tab{border:none;border-radius:7px;min-height:44px;padding:0 14px;background:transparent;color:var(--muted);white-space:nowrap;flex:none}
+.tab:hover{background:var(--bg);color:var(--fg)}
+.tab[aria-selected="true"]{background:var(--fg);color:#ffffff}
+.tab span{font-family:var(--f-mono);font-size:12px;font-weight:500;opacity:.75;margin-right:6px}
 .slide{display:flex;flex-direction:column;gap:28px}
 #shell{aspect-ratio:1/1;max-height:640px}
 select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;width:100%}
@@ -79,7 +83,7 @@ select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--
 @media (max-width:600px){#bond,#metal,#cov{aspect-ratio:4/3}}
 .iso-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:760px){.iso-grid{grid-template-columns:minmax(0,1fr)}}
-.iso{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.iso{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .iso canvas{aspect-ratio:1/1;max-width:260px;align-self:center;border-radius:4px}
 .iso-head{display:flex;align-items:center;gap:14px}
 .iso-grid:has(.iso-one){grid-template-columns:minmax(0,1fr)}
@@ -391,6 +395,7 @@ input#scrub{margin:0}
   </div>
 </div>
 
+<footer class="lilly-foot"><span class="lilly-foot__owner">© 2026 Elisabeth Allmer</span><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a><a href="/cookies/">Cookie-Erklärung</a></footer>
 <script src="app-1.js"></script>
 
 <script src="app-2.js"></script>

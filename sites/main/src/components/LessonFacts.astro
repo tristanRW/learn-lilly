@@ -3,7 +3,7 @@
 // linked to the list filtered by it.
 import { lessonFacts, type Lesson } from '../lib/content';
 import { filteredLessonsPath } from '../lib/routes';
-import { gradeLong, topicKey } from '../lib/taxonomy';
+import { gradeLong } from '../lib/taxonomy';
 import { T } from '../lib/words';
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 
 const { lesson } = Astro.props;
 const facts = lessonFacts(lesson);
-const { subject, topic, grades, level } = lesson.data;
+const { subject, grades } = lesson.data;
 ---
 
 <dl class="ct-facts ct-framed">
@@ -24,9 +24,7 @@ const { subject, topic, grades, level } = lesson.data;
   </div>
   <div>
     <dt>{T.topic}</dt>
-    <dd>
-      <a href={filteredLessonsPath('thema', topicKey(topic))}>{facts.topic}</a>
-    </dd>
+    <dd>{facts.topic}</dd>
   </div>
   <div>
     <dt>{T.grade}</dt>
@@ -43,8 +41,6 @@ const { subject, topic, grades, level } = lesson.data;
   </div>
   <div>
     <dt>{T.level}</dt>
-    <dd>
-      <a href={filteredLessonsPath('niveau', level)}>{facts.level}</a>
-    </dd>
+    <dd>{facts.level}</dd>
   </div>
 </dl>

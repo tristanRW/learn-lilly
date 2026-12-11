@@ -1,0 +1,14 @@
+---
+// The header bar of the overview, the same as the one every interactive page has
+// (public/interaktiv/*/index.html; styles: public/lilly/lilly.css). Keep the two in step.
+import { pagePath } from '../lib/routes';
+import { SITE } from '../lib/site';
+import { T } from '../lib/words';
+---
+
+<header class="lilly-bar">
+  <a class="lilly-bar__brand" href={pagePath('home')} aria-label={T.home}>
+    {SITE.wordmark.name}
+    <span>{SITE.wordmark.suffix}</span>
+  </a>
+</header>

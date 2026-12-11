@@ -1,0 +1,30 @@
+---
+// The overview's layout: the look of the interactive pages (public/lilly/lilly.css) instead of
+// Contour's page frame. Contour's stylesheet still loads, for the cookie dialog and banner.
+import BaseHead from '../components/BaseHead.astro';
+import LillyBar from '../components/LillyBar.astro';
+import LillyFooter from '../components/LillyFooter.astro';
+import { SITE } from '../lib/site';
+import { T } from '../lib/words';
+import '../styles/global.css';
+
+export type Props = import('../components/BaseHead.astro').Props;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <BaseHead {...Astro.props} />
+    <link rel="stylesheet" href="/lilly/lilly.css" />
+  </head>
+  <body class="lilly">
+    <a class="ct-skip" href="#main">
+      {T.skip}
+    </a>
+    <LillyBar />
+    <main id="main" class="lilly-wrap">
+      <slot />
+    </main>
+    <LillyFooter />
+  </body>
+</html>
