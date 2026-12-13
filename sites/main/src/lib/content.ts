@@ -1,17 +1,9 @@
+import { existsSync } from 'node:fs';
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { readingMinutes } from '@tristanrw/contour-astro/lib/reading-time';
 import { PAGES, type PageKey } from './routes';
-import {
-  gradeLong,
-  gradesLabel,
-  LEVELS,
-  SUBJECT_KEYS,
-  SUBJECTS,
-  topicKey,
-  type Subject,
-} from './taxonomy';
+import { gradesLabel, LEVELS, SUBJECT_KEYS, SUBJECTS, type Subject } from './taxonomy';
 
-export type Lesson = CollectionEntry<'lessons'>;
+export type Tool = CollectionEntry<'tools'>;
 
 /** Drafts are visible in `astro dev` but excluded from production builds. */
 export const isPublished = ({ data }: { data: { draft: boolean } }): boolean =>
@@ -43,19 +35,24 @@ export async function assertPagesInMap(): Promise<void> {
   }
 }
 
-/** Published learning pages, newest first (same date: by title). */
-export async function getLessons(): Promise<Lesson[]> {
-  const lessons = await getCollection('lessons', isPublished);
-  return lessons.sort(
+/**
+ * The published interactive pages, in the order of the list: by subject, then the lowest school
+ * year, then title. Stops the build if an entry has no page in public/interaktiv/<name>/.
+ */
+export async function getTools(): Promise<Tool[]> {
+  const tools = await getCollection('tools', isPublished);
+  const missing = tools.filter(({ id }) => !existsSync(`public/interaktiv/${id}/index.html`));
+  if (missing.length) {
+    throw new Error(
+      `src/content/tools/: no public/interaktiv/<name>/index.html for ${missing.map(({ id }) => id).join(', ')}`,
+    );
+  }
+  return tools.sort(
     (a, b) =>
-      b.data.date.valueOf() - a.data.date.valueOf() || a.data.title.localeCompare(b.data.title),
+      SUBJECT_KEYS.indexOf(a.data.subject) - SUBJECT_KEYS.indexOf(b.data.subject) ||
+      Math.min(...a.data.grades) - Math.min(...b.data.grades) ||
+      a.data.title.localeCompare(b.data.title, 'de'),
   );
-}
-
-/** The published lessons a lesson names under `related`, in its order. */
-export async function getRelated(lesson: Lesson): Promise<Lesson[]> {
-  const all = await getLessons();
-  return lesson.data.related.flatMap(({ id }) => all.filter((l) => l.id === id));
 }
 
 /** One facet value as the list's filter shows it. */
@@ -65,26 +62,12 @@ export interface FacetValue {
   count: number;
 }
 
-/** The facets of a set of lessons, each value with its count, in a stable order. */
-export function facets(lessons: Lesson[]): {
-  subject: FacetValue[];
-  grade: FacetValue[];
-  topic: FacetValue[];
-  level: FacetValue[];
-} {
+/** The subjects and school years of a set of pages, each value with its count, in a stable order. */
+export function facets(tools: Tool[]): { subject: FacetValue[]; grade: FacetValue[] } {
   const count = <K extends string>(keys: K[]) =>
     keys.reduce((m, k) => m.set(k, (m.get(k) ?? 0) + 1), new Map<K, number>());
-
-  const subjects = count(lessons.map((l) => l.data.subject));
-  const grades = count(lessons.flatMap((l) => l.data.grades.map(String)));
-  const levels = count(lessons.map((l) => l.data.level));
-  const topics = new Map<string, FacetValue>();
-  for (const { data } of lessons) {
-    const key = topicKey(data.topic);
-    const known = topics.get(key);
-    if (known) known.count++;
-    else topics.set(key, { value: key, label: data.topic, count: 1 });
-  }
+  const subjects = count(tools.map((t) => t.data.subject));
+  const grades = count(tools.flatMap((t) => t.data.grades.map(String)));
   return {
     subject: SUBJECT_KEYS.filter((s) => subjects.has(s)).map((s) => ({
       value: s,
@@ -94,49 +77,27 @@ export function facets(lessons: Lesson[]): {
     grade: [...grades.keys()]
       .sort((a, b) => Number(a) - Number(b))
       .map((g) => ({ value: g, label: `${g}.`, count: grades.get(g) ?? 0 })),
-    topic: [...topics.values()].sort((a, b) => a.label.localeCompare(b.label, 'de')),
-    level: (Object.keys(LEVELS) as (keyof typeof LEVELS)[])
-      .filter((l) => levels.has(l))
-      .map((l) => ({ value: l, label: LEVELS[l], count: levels.get(l) ?? 0 })),
   };
 }
 
-/** The labels of a lesson's facets, for cards and the fact sheet. */
-export function lessonFacts({ data }: Lesson) {
+/** The labels of a page's facets, for its row in the list. */
+export function toolFacts({ data }: Tool) {
   return {
     subject: SUBJECTS[data.subject as Subject],
     topic: data.topic,
     grades: gradesLabel(data.grades),
-    gradesLong: [...data.grades]
-      .sort((a, b) => a - b)
-      .map(gradeLong)
-      .join(', '),
     level: LEVELS[data.level],
   };
 }
 
-let revised: Promise<Date> | undefined;
-/**
- * The site's "Stand" date (footer, home page): the newest `date` or `updated` in its content. Not
- * the build date, so rebuilding unchanged content keeps the date.
- */
-export function getRevisedDate(): Promise<Date> {
-  // Computed once per build; in `astro dev` on every page, so that edits show.
-  if (import.meta.env.DEV) revised = undefined;
-  revised ??= (async () => {
-    const dated = [
-      ...(await getCollection('lessons', isPublished)),
-      ...(await getCollection('pages', isPublished)),
-    ].flatMap(({ data }) => [
-      'date' in data ? data.date : undefined,
-      'updated' in data ? data.updated : undefined,
-    ]);
-    const times = dated.filter((d): d is Date => d instanceof Date).map((d) => d.valueOf());
-    if (!times.length) throw new Error('No dated content: the "Stand" date has nothing to go by.');
-    return new Date(Math.max(...times));
-  })();
-  return revised;
+/** The year of the newest page (copyright line): its `date` or `updated`. */
+export async function getRevisedYear(): Promise<number> {
+  const dates = [
+    ...(await getCollection('tools', isPublished)),
+    ...(await getCollection('pages')),
+  ].flatMap(({ data }) => {
+    const d = data as { date?: Date; updated?: Date };
+    return [d.date, d.updated].filter((x): x is Date => x instanceof Date);
+  });
+  return Math.max(...dates.map((d) => d.getFullYear()), new Date(0).getFullYear());
 }
-
-/** Reading time in minutes of a learning page, computed at build time. */
-export const getReadingMinutes = (entry: Lesson): number => readingMinutes(entry.body);

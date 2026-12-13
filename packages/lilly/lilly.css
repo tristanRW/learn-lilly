@@ -1,0 +1,932 @@
+/*
+ * Lilly — the design system of learn.lilly (README.md: tokens, components, markup).
+ *
+ * Taken from the interactive pages, where the look was first built: squared paper, white panels,
+ * dark ink for what is selected, three colours for what belongs together (a orange, b teal,
+ * c indigo), a legible sans for reading and a serif only for mathematics. Light and dark follow
+ * the system setting; [data-theme] on <html> overrides it.
+ *
+ * Contents
+ *   1. Tokens          colours (light, dark), type, space, radius, shadow
+ *   2. Base            .lilly on <body>: paper, type, focus, skip link
+ *   3. Frame           header bar, page width, footer
+ *   4. Type            title block, eyebrow, lead, prose (text pages), legal lists
+ *   5. Components      panel, Merke box, button, segmented control, tag, filters, list, empty state
+ *   6. Cookie consent  the markup of @tristanrw/consent (banner, dialog, switch, declaration)
+ *
+ * Every class starts with lilly- and every custom property with --l-, so that a page's own styles
+ * (an interactive page keeps those) cannot collide with them. Section 6 styles the consent
+ * package's own class names (ct-…), which the package renders.
+ */
+
+/* ---------- 1. Tokens ---------- */
+
+:root {
+  color-scheme: light;
+  /* Surfaces */
+  --l-page: #edf1f5; /* the squared paper behind everything */
+  --l-grid: #dce3ea; /* its 20px lines */
+  --l-paper: #ffffff; /* panels, list rows, the dialog */
+  --l-paper-2: #f5f7fa; /* wells inside a panel, hover */
+  /* Text and lines */
+  --l-ink: #152029; /* text; also the fill of what is selected */
+  --l-ink-2: #4a5865; /* secondary text */
+  --l-ink-3: #77838f; /* hints, arrows */
+  --l-line: #d2dae2; /* borders */
+  /* The three colours: a line, its text colour (AA on paper) and a wash behind it */
+  --l-a: #e06a12;
+  --l-a-text: #a84b06;
+  --l-a-wash: #fcefe4;
+  --l-b: #0f9483;
+  --l-b-text: #0a6b5f;
+  --l-b-wash: #e2f4f1;
+  --l-c: #5250d4;
+  --l-c-text: #3e3bb3;
+  --l-c-wash: #ecebfb;
+  /* States */
+  --l-err: #b8302a;
+  --l-err-wash: #fcecea;
+  --l-focus: #5250d4;
+  --l-on-ink: #ffffff; /* text on an ink fill */
+  --l-shadow: 0 1px 2px rgba(21, 32, 41, 0.05), 0 10px 28px -16px rgba(21, 32, 41, 0.22);
+
+  /* Type: system faces first named by their intended families, so a device that has them uses them */
+  --l-f-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --l-f-head: 'Bricolage Grotesque', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --l-f-math: 'STIX Two Text', 'Cambria Math', Cambria, 'Times New Roman', serif;
+  --l-f-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --l-t-title: clamp(2.1rem, 4.6vw, 3.3rem);
+  --l-t-h2: 1.3rem;
+  --l-t-h3: 1.05rem;
+  --l-t-lead: 1.125rem;
+  --l-t-body: 1rem;
+  --l-t-small: 0.875rem;
+  --l-t-eyebrow: 0.78rem;
+
+  /* Space, radius, widths */
+  --l-s-1: 4px;
+  --l-s-2: 8px;
+  --l-s-3: 12px;
+  --l-s-4: 16px;
+  --l-s-5: 20px;
+  --l-s-6: 28px;
+  --l-s-7: 40px;
+  --l-s-8: 64px;
+  --l-r-panel: 10px;
+  --l-r-control: 7px;
+  --l-r-pill: 999px;
+  --l-w-page: 1200px;
+  --l-w-text: 46rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --l-page: #0e141a;
+    --l-grid: #18212a;
+    --l-paper: #151d25;
+    --l-paper-2: #1a242e;
+    --l-ink: #e6ecf2;
+    --l-ink-2: #a2afbb;
+    --l-ink-3: #72808c;
+    --l-line: #2a3642;
+    --l-a: #f28a3a;
+    --l-a-text: #f7a566;
+    --l-a-wash: #33241a;
+    --l-b: #2cc2ae;
+    --l-b-text: #56d5c4;
+    --l-b-wash: #16302d;
+    --l-c: #8f8cf5;
+    --l-c-text: #aba9f8;
+    --l-c-wash: #24233f;
+    --l-err: #f2766d;
+    --l-err-wash: #3a1f1d;
+    --l-focus: #aba9f8;
+    --l-on-ink: #0e141a;
+    --l-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --l-page: #0e141a;
+  --l-grid: #18212a;
+  --l-paper: #151d25;
+  --l-paper-2: #1a242e;
+  --l-ink: #e6ecf2;
+  --l-ink-2: #a2afbb;
+  --l-ink-3: #72808c;
+  --l-line: #2a3642;
+  --l-a: #f28a3a;
+  --l-a-text: #f7a566;
+  --l-a-wash: #33241a;
+  --l-b: #2cc2ae;
+  --l-b-text: #56d5c4;
+  --l-b-wash: #16302d;
+  --l-c: #8f8cf5;
+  --l-c-text: #aba9f8;
+  --l-c-wash: #24233f;
+  --l-err: #f2766d;
+  --l-err-wash: #3a1f1d;
+  --l-focus: #aba9f8;
+  --l-on-ink: #0e141a;
+  --l-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- 2. Base ---------- */
+
+html:has(body.lilly) {
+  background: var(--l-page);
+}
+body.lilly {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--l-page);
+  background-image:
+    linear-gradient(var(--l-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--l-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--l-ink);
+  font: var(--l-t-body) / 1.5 var(--l-f-body);
+  -webkit-text-size-adjust: 100%;
+}
+.lilly *,
+.lilly *::before,
+.lilly *::after {
+  box-sizing: border-box;
+}
+.lilly :focus-visible {
+  outline: 2px solid var(--l-focus);
+  outline-offset: 2px;
+}
+.lilly a {
+  color: var(--l-c-text);
+  text-underline-offset: 0.15em;
+}
+.lilly a:hover {
+  color: var(--l-ink);
+}
+.lilly var,
+.lilly .lilly-math {
+  font-family: var(--l-f-math);
+}
+.lilly var {
+  font-style: italic;
+  font-weight: 600;
+}
+.lilly-skip {
+  position: absolute;
+  left: var(--l-s-4);
+  top: -100px;
+  z-index: 50;
+  padding: var(--l-s-2) var(--l-s-4);
+  border-radius: var(--l-r-control);
+  background: var(--l-paper);
+  color: var(--l-ink);
+  font-weight: 700;
+}
+.lilly-skip:focus {
+  top: var(--l-s-2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lilly *,
+  .lilly *::before,
+  .lilly *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- 3. Frame ---------- */
+
+/* The header bar: the wordmark (home) and, on a content page, the way back to the list. */
+.lilly-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--l-s-4);
+  min-height: 52px;
+  padding: 6px max(4vw, var(--l-s-4));
+  background: var(--l-ink);
+  color: var(--l-on-ink);
+  font: 700 15px/1.2 var(--l-f-body);
+}
+.lilly-bar a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--l-r-control);
+}
+.lilly-bar a:hover {
+  color: inherit;
+}
+.lilly-bar a:focus-visible {
+  outline: 2px solid var(--l-on-ink);
+  outline-offset: 2px;
+}
+.lilly-bar__brand {
+  font: 800 1.25rem/1 var(--l-f-head);
+  letter-spacing: -0.01em;
+  padding: 6px 0;
+}
+.lilly-bar__brand span {
+  font-weight: 500;
+  opacity: 0.7;
+}
+.lilly-bar__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+.lilly-bar__back:hover {
+  background: color-mix(in srgb, var(--l-on-ink) 14%, transparent);
+}
+
+/* The page's content, centred. --text for running text (legal pages). */
+.lilly-wrap {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--l-w-page);
+  margin: 0 auto;
+  padding: var(--l-s-6) var(--l-s-4) var(--l-s-8);
+}
+.lilly-wrap--text {
+  max-width: calc(var(--l-w-text) + 2 * var(--l-s-6));
+}
+@media (min-width: 700px) {
+  .lilly-wrap {
+    padding: var(--l-s-7) var(--l-s-6) 72px;
+  }
+}
+
+/* The footer: rights holder, then the legal links and the cookie settings. */
+.lilly-foot {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--l-w-page);
+  margin: 0 auto;
+  padding: var(--l-s-5) max(4vw, var(--l-s-4)) 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--l-s-2) var(--l-s-5);
+  align-items: center;
+  border-top: 1px solid var(--l-line);
+  color: var(--l-ink-2);
+  font: var(--l-t-small) / 1.4 var(--l-f-body);
+}
+.lilly-foot a {
+  color: inherit;
+}
+.lilly-foot a:hover {
+  color: var(--l-ink);
+}
+.lilly-foot__owner {
+  margin-right: auto;
+}
+
+/* ---------- 4. Type ---------- */
+
+.lilly-head {
+  margin-bottom: var(--l-s-6);
+}
+.lilly-title,
+.lilly h1 {
+  margin: 0;
+  font: 800 var(--l-t-title) / 1.02 var(--l-f-head);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--l-ink);
+}
+.lilly-eyebrow {
+  margin: 0 0 0.55rem;
+  font-size: var(--l-t-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--l-ink-2);
+}
+.lilly-lead {
+  max-width: 58ch;
+  margin: 0.8rem 0 0;
+  font-size: var(--l-t-lead);
+  color: var(--l-ink-2);
+}
+.lilly-lead b,
+.lilly-lead strong {
+  color: var(--l-ink);
+}
+.lilly-meta {
+  margin: var(--l-s-3) 0 0;
+  font-size: var(--l-t-small);
+  color: var(--l-ink-3);
+}
+
+/* Running text from Markdown: one white sheet, headings in the display face. */
+.lilly-prose {
+  max-width: var(--l-w-text);
+  padding: var(--l-s-6);
+  background: var(--l-paper);
+  border: 1px solid var(--l-line);
+  border-radius: var(--l-r-panel);
+  box-shadow: var(--l-shadow);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  .lilly-prose {
+    padding: var(--l-s-5) var(--l-s-4);
+  }
+}
+.lilly-prose > :first-child {
+  margin-top: 0;
+}
+.lilly-prose > :last-child {
+  margin-bottom: 0;
+}
+.lilly-prose h2,
+.lilly-prose h3 {
+  font-family: var(--l-f-head);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.lilly-prose h2 {
+  margin: 2.2em 0 0.6em;
+  padding-top: 1.1em;
+  border-top: 1px solid var(--l-line);
+  font-size: var(--l-t-h2);
+  font-weight: 700;
+}
+.lilly-prose h2:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.lilly-prose h3 {
+  margin: 1.6em 0 0.4em;
+  font-size: var(--l-t-h3);
+  font-weight: 700;
+}
+.lilly-prose p,
+.lilly-prose ul,
+.lilly-prose ol,
+.lilly-prose dl,
+.lilly-prose table {
+  margin: 0.75em 0;
+}
+.lilly-prose ul,
+.lilly-prose ol {
+  padding-left: 1.3em;
+}
+.lilly-prose li + li {
+  margin-top: 0.35em;
+}
+.lilly-prose code {
+  font: 0.9em var(--l-f-mono);
+  background: var(--l-paper-2);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+  overflow-wrap: anywhere;
+}
+.lilly-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--l-t-small);
+}
+.lilly-prose th,
+.lilly-prose td {
+  padding: var(--l-s-2) var(--l-s-3);
+  border-bottom: 1px solid var(--l-line);
+  text-align: left;
+  vertical-align: top;
+}
+.lilly-prose th {
+  font-weight: 700;
+}
+
+/* Facts as label and value (legal notice, controller, authority). The consent package's .ct-legal
+   gets the same look (section 6). */
+.lilly-legal {
+  display: grid;
+  grid-template-columns: minmax(7em, max-content) minmax(0, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--l-line);
+}
+.lilly-legal dt,
+.lilly-legal dd {
+  margin: 0;
+  padding: var(--l-s-2) var(--l-s-3) var(--l-s-2) 0;
+  border-bottom: 1px solid var(--l-line);
+}
+.lilly-legal dt {
+  color: var(--l-ink-2);
+}
+.lilly-legal dd {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 5. Components ---------- */
+
+/* Panel: a white sheet for a group of controls or a block of content. */
+.lilly-panel {
+  padding: var(--l-s-5);
+  background: var(--l-paper);
+  border: 1px solid var(--l-line);
+  border-radius: var(--l-r-panel);
+  box-shadow: var(--l-shadow);
+}
+.lilly-panel > h2,
+.lilly-panel > h3 {
+  margin: 0 0 var(--l-s-3);
+  font: 700 var(--l-t-h2) / 1.2 var(--l-f-head);
+  letter-spacing: -0.01em;
+}
+
+/* Merke: the one thing to remember, framed in ink with a label tab. */
+.lilly-merke {
+  position: relative;
+  margin: var(--l-s-6) 0 var(--l-s-4);
+  padding: 22px 26px 16px;
+  background: var(--l-paper);
+  border: 2px solid var(--l-ink);
+  border-radius: 6px;
+}
+.lilly-merke .lilly-math {
+  font-size: 1.6rem;
+}
+.lilly-merke__tag {
+  position: absolute;
+  top: -0.8em;
+  left: var(--l-s-4);
+  padding: 2px 10px;
+  border-radius: 3px;
+  background: var(--l-ink);
+  color: var(--l-on-ink);
+  font-size: var(--l-t-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* Button: a link or a <button>. --primary is the one main action (ink fill). */
+.lilly-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--l-s-2);
+  min-height: 44px;
+  padding: 0 var(--l-s-4);
+  border: 1px solid var(--l-line);
+  border-radius: var(--l-r-control);
+  background: var(--l-paper);
+  color: var(--l-ink);
+  font: 700 15px/1.2 var(--l-f-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.lilly .lilly-btn {
+  color: var(--l-ink);
+  text-decoration: none;
+}
+.lilly .lilly-btn:hover {
+  border-color: var(--l-ink-3);
+  background: var(--l-paper-2);
+  color: var(--l-ink);
+}
+.lilly .lilly-btn--primary {
+  border-color: var(--l-ink);
+  background: var(--l-ink);
+  color: var(--l-on-ink);
+}
+.lilly .lilly-btn--primary:hover {
+  border-color: var(--l-ink);
+  background: color-mix(in srgb, var(--l-ink) 86%, var(--l-paper));
+  color: var(--l-on-ink);
+}
+.lilly-btn--small {
+  min-height: 34px;
+  padding: 0 var(--l-s-3);
+  font-size: var(--l-t-small);
+}
+
+/* Segmented control: one choice from a few, as buttons with aria-pressed (or aria-selected in a
+   tablist). The chosen one is filled with ink. */
+.lilly-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--l-s-1);
+  padding: var(--l-s-1);
+  background: var(--l-paper);
+  border: 1px solid var(--l-line);
+  border-radius: var(--l-r-panel);
+}
+.lilly-seg > button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--l-r-control);
+  background: transparent;
+  color: var(--l-ink-2);
+  font: 700 15px/1.2 var(--l-f-body);
+  cursor: pointer;
+}
+.lilly-seg > button:hover {
+  background: var(--l-paper-2);
+  color: var(--l-ink);
+}
+.lilly-seg > button[aria-pressed='true'],
+.lilly-seg > button[aria-selected='true'] {
+  background: var(--l-ink);
+  color: var(--l-on-ink);
+}
+
+/* Tag: a short fact as a pill. --a, --b, --c in the three colours. */
+.lilly-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--l-line);
+  border-radius: var(--l-r-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--l-ink-2);
+}
+.lilly-tag--a {
+  border-color: var(--l-a);
+  color: var(--l-a-text);
+}
+.lilly-tag--b {
+  border-color: var(--l-b);
+  color: var(--l-b-text);
+}
+.lilly-tag--c {
+  border-color: var(--l-c);
+  color: var(--l-c-text);
+}
+
+/* Filters: one labelled segmented control per facet, above a list. */
+.lilly-filters {
+  display: grid;
+  gap: 10px;
+  margin: var(--l-s-6) 0 0;
+}
+.lilly-filters[hidden] {
+  display: none;
+}
+.lilly-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.lilly-filter__label {
+  min-width: 7.5em;
+  font-size: var(--l-t-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--l-ink-2);
+}
+.lilly-count {
+  margin: var(--l-s-5) 0 10px;
+  font-size: 0.9rem;
+  color: var(--l-ink-2);
+}
+
+/* List: one row per page, the whole row a link to it. */
+.lilly-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.lilly-list > li[hidden] {
+  display: none;
+}
+.lilly .lilly-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--l-s-1) var(--l-s-5);
+  align-items: center;
+  padding: var(--l-s-4) var(--l-s-5);
+  background: var(--l-paper);
+  border: 1px solid var(--l-line);
+  border-radius: var(--l-r-panel);
+  box-shadow: var(--l-shadow);
+  color: var(--l-ink);
+  text-decoration: none;
+}
+.lilly .lilly-item:hover {
+  border-color: var(--l-c);
+  background: var(--l-c-wash);
+  color: var(--l-ink);
+}
+.lilly-item__body {
+  display: grid;
+  gap: var(--l-s-1);
+  min-width: 0;
+}
+.lilly-item__meta {
+  font-size: var(--l-t-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--l-ink-2);
+}
+.lilly-item__title {
+  font: 700 var(--l-t-h2) / 1.15 var(--l-f-head);
+  letter-spacing: -0.01em;
+}
+.lilly-item__desc {
+  max-width: 70ch;
+  color: var(--l-ink-2);
+}
+.lilly-item__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--l-s-1);
+}
+.lilly-item__go {
+  font: 700 1.4rem/1 var(--l-f-head);
+  color: var(--l-ink-3);
+}
+.lilly-item:hover .lilly-item__go {
+  color: var(--l-c-text);
+}
+
+/* Empty state: when nothing matches, or a page is not found. */
+.lilly-empty {
+  margin: var(--l-s-5) 0 0;
+  color: var(--l-ink-2);
+}
+.lilly-empty button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--l-c-text);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- 6. Cookie consent (the markup of @tristanrw/consent) ---------- */
+
+/* Its buttons and helper classes */
+.lilly .ct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--l-s-4);
+  border: 1px solid var(--l-line);
+  border-radius: var(--l-r-control);
+  background: var(--l-paper);
+  color: var(--l-ink);
+  font: 700 15px/1.2 var(--l-f-body);
+  cursor: pointer;
+}
+.lilly .ct-btn:hover {
+  border-color: var(--l-ink-3);
+  background: var(--l-paper-2);
+}
+.lilly .ct-btn--small {
+  min-height: 34px;
+  padding: 0 var(--l-s-3);
+  font-size: var(--l-t-small);
+}
+/* Every consent button has the same weight: no choice is pushed by colour (docs/consent.md). */
+/* Contour's drawn frame (.ct-framed) and peeling sheet (.ct-btn__sheet) are not Lilly's look: the
+   frame is the border above, the sheet is only its label, the focus ring the one every control has. */
+.lilly .ct-framed {
+  position: relative;
+}
+.lilly .ct-btn__sheet {
+  display: contents;
+}
+.lilly .ct-focusable:focus-visible {
+  outline: 2px solid var(--l-focus);
+  outline-offset: 2px;
+}
+.lilly .ct-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Banner: fixed at the foot of the viewport while a decision is open. */
+.lilly .ct-consent {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  padding: var(--l-s-4) max(4vw, var(--l-s-4));
+  background: var(--l-paper);
+  border-top: 2px solid var(--l-ink);
+  box-shadow: 0 -10px 28px -16px rgba(21, 32, 41, 0.35);
+  font-size: var(--l-t-small);
+}
+.lilly .ct-consent[hidden] {
+  display: none;
+}
+.lilly .ct-consent__inner {
+  max-width: var(--l-w-page);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--l-s-3) var(--l-s-6);
+  align-items: center;
+  justify-content: space-between;
+}
+.lilly .ct-consent__text {
+  flex: 1 1 32rem;
+  max-height: 40vh;
+}
+.lilly .ct-consent__text p {
+  margin: 0 0 var(--l-s-2);
+}
+.lilly .ct-consent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--l-s-2);
+}
+
+/* Dialog: Cookie settings. */
+.lilly .ct-dialog {
+  width: min(40rem, calc(100vw - 2 * var(--l-s-4)));
+  max-height: calc(100vh - 2 * var(--l-s-4));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--l-ink);
+}
+.lilly .ct-dialog::backdrop {
+  background: rgba(14, 20, 26, 0.55);
+}
+.lilly .ct-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2 * var(--l-s-4));
+  background: var(--l-paper);
+  border: 1px solid var(--l-line);
+  border-radius: var(--l-r-panel);
+  box-shadow: var(--l-shadow);
+}
+.lilly .ct-dialog__title {
+  margin: 0;
+  padding: var(--l-s-5) var(--l-s-5) var(--l-s-3);
+  font: 800 1.6rem/1.1 var(--l-f-head);
+  letter-spacing: -0.01em;
+}
+.lilly .ct-dialog__body {
+  padding: 0 var(--l-s-5);
+  font-size: 0.95rem;
+}
+.lilly .ct-dialog__body > p {
+  margin: 0 0 var(--l-s-3);
+}
+.lilly .ct-dialog__row {
+  padding: var(--l-s-3) 0;
+  border-top: 1px solid var(--l-line);
+}
+.lilly .ct-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--l-s-4);
+}
+.lilly .ct-dialog__name {
+  margin: 0;
+  font: 700 var(--l-t-h3) / 1.3 var(--l-f-head);
+}
+.lilly .ct-dialog__note {
+  margin: var(--l-s-1) 0 var(--l-s-2);
+  color: var(--l-ink-2);
+  font-size: var(--l-t-small);
+}
+.lilly .ct-dialog__state {
+  flex: none;
+  padding: 2px 10px;
+  border: 1px solid var(--l-line);
+  border-radius: var(--l-r-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--l-ink-2);
+}
+.lilly .ct-dialog__service {
+  margin: var(--l-s-2) 0 0;
+  padding: var(--l-s-2) var(--l-s-3);
+  background: var(--l-paper-2);
+  border-radius: var(--l-r-control);
+}
+.lilly .ct-dialog__service summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.lilly .ct-dialog__service-body {
+  padding-top: var(--l-s-2);
+}
+.lilly .ct-dialog__list {
+  margin: 0 0 var(--l-s-2);
+  padding-left: 1.2em;
+  font-size: var(--l-t-small);
+}
+.lilly .ct-dialog__key {
+  font-family: var(--l-f-mono);
+  font-weight: 600;
+}
+.lilly .ct-dialog__id code {
+  font-family: var(--l-f-mono);
+  overflow-wrap: anywhere;
+}
+.lilly .ct-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--l-s-2);
+  margin: 0;
+  padding: var(--l-s-4) var(--l-s-5) var(--l-s-5);
+  border-top: 1px solid var(--l-line);
+}
+
+/* Switch: a category's on/off. */
+.lilly .ct-switch {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  cursor: pointer;
+}
+.lilly .ct-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.lilly .ct-switch__track {
+  width: 46px;
+  height: 26px;
+  padding: 3px;
+  border-radius: var(--l-r-pill);
+  background: var(--l-line);
+  transition: background 0.15s;
+}
+.lilly .ct-switch__track::after {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--l-paper);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s;
+}
+.lilly .ct-switch input:checked + .ct-switch__track {
+  background: var(--l-ink);
+}
+.lilly .ct-switch input:checked + .ct-switch__track::after {
+  transform: translateX(20px);
+}
+.lilly .ct-switch input:focus-visible + .ct-switch__track {
+  outline: 2px solid var(--l-focus);
+  outline-offset: 2px;
+}
+
+/* The consent package's facts list, in the dialog and on the declaration page. */
+.lilly .ct-legal {
+  display: grid;
+  grid-template-columns: minmax(7em, max-content) minmax(0, 1fr);
+  margin: var(--l-s-2) 0;
+  border-top: 1px solid var(--l-line);
+  font-size: var(--l-t-small);
+}
+.lilly .ct-legal dt,
+.lilly .ct-legal dd {
+  margin: 0;
+  padding: 6px var(--l-s-3) 6px 0;
+  border-bottom: 1px solid var(--l-line);
+}
+.lilly .ct-legal dt {
+  color: var(--l-ink-2);
+}
+.lilly .ct-legal dd {
+  overflow-wrap: anywhere;
+}
+
+/* An embed waiting for consent (not used on learn.lilly yet). */
+.lilly .ct-embed {
+  padding: var(--l-s-5);
+  background: var(--l-paper-2);
+  border: 1px dashed var(--l-line);
+  border-radius: var(--l-r-panel);
+}

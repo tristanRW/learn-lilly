@@ -4,12 +4,12 @@ Run from the repository root; each command covers every site (`--workspaces --if
 
 ```sh
 npm run check          # astro check per site — 0 errors, 0 warnings, 0 hints
-npm run check:contour  # packages/contour/ still fits each site (entry points, generated files, removed files)
+npm run check:contour  # packages/contour/ still fits each site that uses it (none does now: learn.lilly is in Lilly)
 npm run lint           # eslint, whole repository
 npm run format         # prettier (CI runs format:check)
 npm test               # unit tests (packages/consent: consent ID, decisions, registry expansion, build check)
 npm run build          # every site; no new warnings (docs/rules.md, "Warnings"; fix causes, never suppress)
-npm run check:dist     # after build: each site's dist/ is CSP-clean and uses only classes bundle.css defines
+npm run check:dist     # after build: each site's dist/ is CSP-clean, has Lilly's frame and uses only Lilly's classes (lilly-check)
 npm run check:consent  # after build: each site's consent registry is complete and consent.generated.json is current
 ```
 

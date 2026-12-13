@@ -1,0 +1,36 @@
+---
+// Every page of the site: Lilly's frame (packages/lilly/README.md): the bar, the content, the
+// footer with the cookie settings, then the consent dialog. Interactive pages have the same bar
+// and footer in their own HTML (public/interaktiv/).
+import BaseHead from '../components/BaseHead.astro';
+import LillyBar from '../components/LillyBar.astro';
+import LillyFooter from '../components/LillyFooter.astro';
+import { SITE } from '../lib/site';
+import { T } from '../lib/words';
+
+export type Props = import('../components/BaseHead.astro').Props & {
+  /** `text` for running text (legal pages): a narrower column. */
+  width?: 'page' | 'text';
+  /** Shows "← Alle Lernseiten" in the bar (every page but the list). */
+  back?: boolean;
+};
+
+const { width = 'page', back = true, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <BaseHead {...head} />
+  </head>
+  <body class="lilly">
+    <a class="lilly-skip" href="#main">
+      {T.skip}
+    </a>
+    <LillyBar back={back} />
+    <main id="main" class:list={['lilly-wrap', width === 'text' && 'lilly-wrap--text']}>
+      <slot />
+    </main>
+    <LillyFooter />
+  </body>
+</html>

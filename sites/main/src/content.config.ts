@@ -1,4 +1,4 @@
-import { defineCollection, reference } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { LEVEL_KEYS, MAX_GRADE, MIN_GRADE, SUBJECT_KEYS } from './lib/taxonomy';
@@ -12,20 +12,20 @@ const base = {
   draft: z.boolean().default(false), // kept out of the production build
 };
 
-// Standalone pages: the text of the home page (index), the list of learning pages (lernen), the
-// cookie declaration and the 404. The file name is the page's URL slug (src/lib/routes.ts).
+// Standalone pages: the overview's title and line (index), the legal pages, the cookie declaration
+// and the 404. The file name is the page's URL slug (src/lib/routes.ts).
 const pages = defineCollection({
   loader: glob({ base: './src/content/pages', pattern: contentPattern }),
   schema: z.object({
     ...base,
-    updated: z.coerce.date().optional(), // shown as "Zuletzt aktualisiert …" on plain text pages
+    updated: z.coerce.date().optional(), // shown as "Zuletzt aktualisiert …" on text pages
   }),
 });
 
-// Learning pages: src/content/lessons/<name>.md(x), at /lernen/<name>/. Every field is
-// documented in src/content/_templates/lessons.md.
-const lessons = defineCollection({
-  loader: glob({ base: './src/content/lessons', pattern: contentPattern }),
+// The interactive pages in the list: src/content/tools/<name>.md, frontmatter only, one per page
+// in public/interaktiv/<name>/ (same name). The list links straight to the page.
+const tools = defineCollection({
+  loader: glob({ base: './src/content/tools', pattern: contentPattern }),
   schema: z.object({
     ...base,
     subject: z.enum(SUBJECT_KEYS),
@@ -36,15 +36,9 @@ const lessons = defineCollection({
       .refine((g) => new Set(g).size === g.length, 'grades lists a school year twice'),
     level: z.enum(LEVEL_KEYS),
     date: z.coerce.date(), // published
-    updated: z.coerce.date().optional(), // shown as "Überarbeitet …" in the header
-    // A standalone interactive tool in public/interaktiv/<name>/ (its folder name).
-    interactive: z
-      .string()
-      .regex(/^[a-z0-9-]+$/)
-      .optional(),
-    related: z.array(reference('lessons')).default([]),
+    updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]), // searchable words, not shown
   }),
 });
 
-export const collections = { pages, lessons };
+export const collections = { pages, tools };

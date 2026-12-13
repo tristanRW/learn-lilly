@@ -1,7 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Button from '@tristanrw/contour-astro/components/Button.astro';
-import Hero from '@tristanrw/contour-astro/components/Hero.astro';
+import Layout from '../layouts/Layout.astro';
 import { getPage } from '../lib/content';
 import { pagePath } from '../lib/routes';
 import { T } from '../lib/words';
@@ -10,16 +8,13 @@ import { T } from '../lib/words';
 const page = await getPage('404');
 ---
 
-<BaseLayout
-  title={page.data.title}
-  description={page.data.description}
-  noindex
-  image="/og/home.png"
-  mainClass="ct-page ct-page--hero ct-page--solo"
->
-  <Hero title={page.data.title} lede={page.data.description} note={T.notFoundNote} notFound>
-    <Button href={pagePath('home')} variant="primary">
-      {T.toStart}
-    </Button>
-  </Hero>
-</BaseLayout>
+<Layout title={page.data.title} description={page.data.description} noindex>
+  <header class="lilly-head">
+    <p class="lilly-eyebrow">{T.notFoundNote}</p>
+    <h1>{page.data.title}</h1>
+    <p class="lilly-lead">{page.data.description}</p>
+  </header>
+  <a class="lilly-btn lilly-btn--primary" href={pagePath('home')}>
+    {T.toStart}
+  </a>
+</Layout>

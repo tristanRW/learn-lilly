@@ -1,11 +1,22 @@
-# Design system: Contour and the Astro kit
+# Design system: Lilly (and what is left of Contour)
 
-Every site in this repository looks and behaves the same because it uses the same two packages. Neither is published; both are workspace packages, shipped as source and compiled by each site's build.
+learn.lilly has its own design system, **Lilly** (`packages/lilly/`, `@tristanrw/lilly`). It was worked out from the interactive pages, where the look was first built, and every page of the site uses it: the list at `/`, the interactive pages, the privacy policy, the legal notice, the cookie declaration, the Cookie settings dialog and the 404 page. Its `README.md` is the source of truth for tokens, classes and markup; `preview.html` shows every component.
 
-| Package                    | Folder                    | What it is                                                                                                                                                                                                                                                                    |
-| -------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@tristanrw/contour`       | `packages/contour/`       | The Contour design system (copied from tristanrw.info, light theme recoloured for learn.lilly; additions below): tokens, `bundle.css`, `bundle.js`, the theme script, fonts, Shiki config, share images, terrain. An export, **replaced as a whole** when the design changes. |
-| `@tristanrw/contour-astro` | `packages/contour-astro/` | Contour for Astro: the components and helpers every site renders identically, the shared Astro settings (`contourConfig()`), and the checks (`contour-check`, `contour-serve`). Hand-written; maintained in place.                                                            |
+| Package                    | Folder                    | What it is                                                                                                                                                             |
+| -------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@tristanrw/lilly`         | `packages/lilly/`         | Lilly: `lilly.css` (tokens light and dark, frame, type, components, the consent markup), the Astro integration that serves it at `/lilly/lilly.css`, and `lilly-check` |
+| `@tristanrw/contour`       | `packages/contour/`       | The skeleton's design system, copied from tristanrw.info. No page uses its look any more; `contourConfig()` still takes its Shiki config                               |
+| `@tristanrw/contour-astro` | `packages/contour-astro/` | `contourConfig()` (static output, trailing slash, CSS as files) and `contour-serve` (serves `dist/` with the real headers)                                             |
+
+## Lilly (`packages/lilly/`)
+
+- One stylesheet, one address: `lilly()` in the site's integrations serves `packages/lilly/lilly.css` at `/lilly/lilly.css` (dev server and build). The Astro pages link it in `BaseHead`, the interactive pages in their own `<head>`. Never copy the file into a site.
+- Classes start with `lilly-`, custom properties with `--l-`. Never write a colour value in a page; use the tokens. A class a page needs and Lilly lacks goes into `lilly.css`, its README and `preview.html`, in the same change.
+- Light and dark follow the device (`prefers-color-scheme`); `data-theme` on `<html>` fixes one. There is no theme switch, so the site stores nothing.
+- The consent package renders its own `ct-` markup; Lilly's section 6 styles it. All consent buttons have equal weight.
+- `npm run check:dist` runs `lilly-check` after the build: every page (interactive pages included) loads `/lilly/lilly.css` and has the bar and the footer, uses only `lilly-`/`ct-` classes `lilly.css` defines, and has no inline script; the Astro pages also no `<style>`, no `style=""` and no `<main tabindex>`.
+
+The rest of this file describes Contour and the kit as they came from tristanrw.info. They stay because `contourConfig()` and `contour-serve` are still used, and because tristanrw.info may be merged back one day; none of it applies to how learn.lilly looks.
 
 ## Contour (`packages/contour/`)
 

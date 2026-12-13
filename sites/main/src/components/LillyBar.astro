@@ -1,0 +1,26 @@
+---
+// The bar at the top of every page, the same as in the interactive pages
+// (public/interaktiv/*/index.html). Keep the two in step.
+import { pagePath } from '../lib/routes';
+import { SITE } from '../lib/site';
+import { T } from '../lib/words';
+
+interface Props {
+  /** "← Alle Lernseiten" on the right: every page but the list itself. */
+  back?: boolean;
+}
+
+const { back = true } = Astro.props;
+---
+
+<header class="lilly-bar">
+  <a class="lilly-bar__brand" href={pagePath('home')} aria-label={T.home}>
+    {SITE.wordmark.name}
+    <span>{SITE.wordmark.suffix}</span>
+  </a>
+  {back && (
+    <a class="lilly-bar__back" href={pagePath('home')}>
+      ← {T.allPages}
+    </a>
+  )}
+</header>

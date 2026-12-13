@@ -1,0 +1,35 @@
+---
+// The footer of every page, as in the interactive pages: rights holder, the legal pages and the
+// Cookie settings (a link to the declaration without JavaScript), then the consent dialog and
+// banner (docs/consent.md). The banner only appears while something needs consent.
+import { LEGAL, SITE } from '../lib/site';
+import { pagePath } from '../lib/routes';
+import { getRevisedYear } from '../lib/content';
+import ConsentBanner from '@tristanrw/consent/components/ConsentBanner.astro';
+import CookieSettings from '@tristanrw/consent/components/CookieSettings.astro';
+import { texts } from '@tristanrw/consent';
+
+const year = await getRevisedYear();
+---
+
+<footer class="lilly-foot">
+  <span class="lilly-foot__owner">
+    © {year} {SITE.owner}
+  </span>
+  <a href={LEGAL.privacy.href}>{LEGAL.privacy.label}</a>
+  <a href={LEGAL.imprint.href}>{LEGAL.imprint.label}</a>
+  <a href={pagePath('cookies')} data-cookie-settings="">
+    {texts(SITE.lang).cookieSettings}
+  </a>
+</footer>
+
+<CookieSettings
+  lang={SITE.lang}
+  privacyHref={LEGAL.privacy.href}
+  declarationHref={pagePath('cookies')}
+/>
+<ConsentBanner
+  lang={SITE.lang}
+  privacyHref={LEGAL.privacy.href}
+  declarationHref={pagePath('cookies')}
+/>

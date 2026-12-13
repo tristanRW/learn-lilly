@@ -1,0 +1,8 @@
+# Redirects, applied by the Cloudflare Worker (static assets). The learning pages under /lernen/
+# were removed (2026-12-13): the list at / links straight to the interactive pages, so each old
+# address leads to the interactive page that took its place.
+/lernen/ / 301
+/lernen/satz-des-pythagoras/ /interaktiv/satz-des-pythagoras/ 301
+/lernen/rechtwinklige-dreiecke-in-vierecken/ /interaktiv/dreiecke-in-vierecken/ 301
+/lernen/rechtwinklige-dreiecke-in-koerpern/ /interaktiv/dreiecke-in-koerpern/ 301
+/lernen/atombau-und-chemische-bindung/ /interaktiv/atombau-und-bindung/ 301

@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { facets, getPage, getTools, toolFacts } from '../lib/content';
+import { toolPath } from '../lib/routes';
+import { T } from '../lib/words';
+
+// The overview at /: every interactive page as one row of a list (Lilly's list, filters and
+// tags). A row links straight to the page. Filters by subject and school year
+// (public/overview.js), kept in the address (?fach=mathematik&stufe=7), so that a filtered list
+// can be linked.
+const page = await getPage('home');
+const tools = await getTools();
+const { subject, grade } = facets(tools);
+
+const FILTERS = [
+  { key: 'fach', label: T.subject, values: subject },
+  { key: 'stufe', label: T.grade, values: grade },
+].filter(({ values }) => values.length > 1);
+---
+
+<Layout description={page.data.description} back={false}>
+  <header>
+    <h1>{page.data.title}</h1>
+    <p class="lilly-lead">{page.data.description}</p>
+  </header>
+
+  {/* Shown by the script: without JavaScript the full list stays. */}
+  <div class="lilly-filters" data-lilly-filters hidden>
+    {FILTERS.map(({ key, label, values }) => (
+      <div class="lilly-filter" role="group" aria-label={label}>
+        <span class="lilly-filter__label">{label}</span>
+        <div class="lilly-seg" data-lilly-filter={key}>
+          <button type="button" data-value="" aria-pressed="true">
+            {T.all}
+          </button>
+          {values.map(({ value, label: valueLabel }) => (
+            <button type="button" data-value={value} aria-pressed="false">
+              {valueLabel}
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <p class="lilly-count" data-lilly-count aria-live="polite">
+    {T.pageCount(tools.length)}
+  </p>
+
+  <ul class="lilly-list">
+    {tools.map((tool) => {
+      const facts = toolFacts(tool);
+      return (
+        <li data-fach={tool.data.subject} data-stufe={tool.data.grades.join(' ')}>
+          <a class="lilly-item" href={toolPath(tool.id)}>
+            <span class="lilly-item__body">
+              <span class="lilly-item__meta">
+                {facts.subject} · {facts.topic}
+              </span>
+              <span class="lilly-item__title">{tool.data.title}</span>
+              <span class="lilly-item__desc">{tool.data.description}</span>
+              <span class="lilly-item__tags">
+                <span class="lilly-tag">{facts.grades}</span>
+                <span class="lilly-tag">{facts.level}</span>
+              </span>
+            </span>
+            <span class="lilly-item__go" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+
+  <p class="lilly-empty" data-lilly-empty hidden>
+    {T.noMatch}{' '}
+    <button type="button" data-lilly-reset>
+      {T.showAll}
+    </button>
+  </p>
+</Layout>
+
+{/* A same-origin file: the CSP allows no inline script, and Astro inlines small scripts. */}
+<script is:inline type="module" src="/overview.js"></script>
