@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heronsche Flächenformel</title>
+<meta name="description" content="Den Flächeninhalt eines Dreiecks nur aus den drei Seitenlängen berechnen: was die Formel sagt, warum sie so aussehen muss und wie man sie beweist.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lilly/lilly.css">
+<style>
+/* Heron: page-only styles, written with Lilly's tokens (packages/lilly/README.md). Side a orange,
+   side b teal, side c indigo, as everywhere on learn.lilly. */
+.heron{font-size:1.0625rem;line-height:1.65}
+.heron h2{margin:var(--l-s-8) 0 var(--l-s-3);font:700 var(--l-t-h2)/1.25 var(--l-f-head);letter-spacing:-.01em;text-wrap:balance}
+.heron h3{margin:var(--l-s-6) 0 var(--l-s-2);font:700 var(--l-t-h3)/1.3 var(--l-f-head)}
+.heron p{margin:.7rem 0}
+.sec-no{display:block;margin-bottom:var(--l-s-1);font:700 var(--l-t-eyebrow)/1.2 var(--l-f-mono);letter-spacing:.06em;color:var(--l-ink-3)}
+.m{font-family:var(--l-f-math);font-style:italic;white-space:nowrap}
+.a{color:var(--l-a-text)} .b{color:var(--l-b-text)} .c{color:var(--l-c-text)}
+.display{margin:var(--l-s-4) 0;padding:var(--l-s-4);overflow-x:auto;text-align:center;font:1.25rem/1.5 var(--l-f-math);background:var(--l-paper);border:1px solid var(--l-line);border-radius:var(--l-r-panel)}
+.display i{font-style:italic}
+.lilly-merke .display{margin:0;padding:0;border:0;background:none;font-size:1.55rem}
+.sqrt{display:inline-flex;align-items:stretch}
+.sqrt::before{content:"√";font-style:normal;margin-right:1px}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 .15em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;font-size:.9em}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.note{margin:var(--l-s-4) 0;padding:var(--l-s-3) var(--l-s-4);background:var(--l-paper);border:1px solid var(--l-line);border-left:4px solid var(--l-ink);border-radius:var(--l-r-control);font-size:.95rem}
+
+/* Explorer */
+.explorer{margin:var(--l-s-5) 0}
+.explorer svg{display:block;width:100%;height:auto;background:var(--l-paper-2);border-radius:var(--l-r-control)}
+.row{display:flex;flex-wrap:wrap;gap:var(--l-s-2);margin:var(--l-s-3) 0}
+.row .lilly-btn[aria-pressed="true"]{border-color:var(--l-ink);background:var(--l-ink);color:var(--l-on-ink)}
+.sliders{display:grid;gap:var(--l-s-2);margin:var(--l-s-3) 0}
+.slider{display:grid;grid-template-columns:1.6rem minmax(0,1fr) 3.2rem;align-items:center;gap:var(--l-s-3)}
+.slider label{font:italic 600 1.2rem/1 var(--l-f-math)}
+.slider output{text-align:right;font:.95rem var(--l-f-mono);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;accent-color:var(--l-ink)}
+.factors{display:grid;grid-template-columns:4.2rem minmax(0,1fr) 3.6rem;gap:.35rem .6rem;align-items:center;margin-top:var(--l-s-4);font-size:.9rem}
+.factors .lbl{font:italic 1rem var(--l-f-math)}
+.track{height:10px;overflow:hidden;background:var(--l-paper-2);border-radius:5px}
+.fill{height:100%;border-radius:5px;transition:width .15s}
+.factors .val{text-align:right;font-family:var(--l-f-mono);font-variant-numeric:tabular-nums}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:var(--l-s-2);margin-top:var(--l-s-4)}
+.tile{padding:var(--l-s-2) var(--l-s-3);background:var(--l-paper-2);border:1px solid transparent;border-radius:var(--l-r-control)}
+.tile .k{font-size:.78rem;color:var(--l-ink-2)}
+.tile .v{font:1.05rem var(--l-f-mono);font-variant-numeric:tabular-nums}
+.tile.main{border-color:var(--l-ink)}
+.tile.main .v{font-size:1.25rem;font-weight:700}
+.status{margin-top:var(--l-s-3);font-size:.92rem;color:var(--l-ink-2)}
+.status.bad{padding:var(--l-s-2) var(--l-s-3);color:var(--l-err);background:var(--l-err-wash);border-radius:var(--l-r-control)}
+
+/* Proof steps */
+.steps{margin:var(--l-s-4) 0;padding:0;list-style:none;counter-reset:st}
+.steps li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.2rem .6rem;padding:var(--l-s-3) 0;border-bottom:1px solid var(--l-line)}
+.steps li::before{counter-increment:st;content:counter(st);padding-top:.35rem;font:700 .8rem var(--l-f-mono);color:var(--l-ink-3)}
+.steps .eq{overflow-x:auto;white-space:nowrap;font:1.12rem var(--l-f-math)}
+.steps .why{grid-column:2;font-size:.9rem;color:var(--l-ink-2)}
+.steps .live{grid-column:2;font:.8rem var(--l-f-mono);color:var(--l-c-text)}
+details{margin:var(--l-s-2) 0;padding:var(--l-s-3) var(--l-s-4);background:var(--l-paper);border:1px solid var(--l-line);border-radius:var(--l-r-panel)}
+summary{cursor:pointer;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tablewrap{margin:var(--l-s-4) 0;overflow-x:auto;background:var(--l-paper);border:1px solid var(--l-line);border-radius:var(--l-r-panel)}
+th,td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid var(--l-line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:700;color:var(--l-ink-2)}
+.convention{margin-top:var(--l-s-7);font-size:.85rem;color:var(--l-ink-3)}
+@media (max-width:420px){.display{font-size:1.05rem}.lilly-merke .display{font-size:1.2rem}.steps .eq{font-size:1rem}}
+</style>
+</head>
+<body class="lilly">
+<a class="lilly-skip" href="#main">Zum Inhalt springen</a>
+<header class="lilly-bar"><a class="lilly-bar__brand" href="/" aria-label="learn.lilly, alle Lernseiten">learn<span>.lilly</span></a><a class="lilly-bar__back" href="/">← Alle Lernseiten</a></header>
+<main id="main" class="lilly-wrap lilly-wrap--text heron">
+
+<header class="lilly-head">
+  <p class="lilly-eyebrow">Mathematik · Flächeninhalt von Dreiecken</p>
+  <h1>Heronsche Flächenformel</h1>
+  <p class="lilly-lead">Wie du den Flächeninhalt eines Dreiecks nur aus seinen drei Seitenlängen berechnest: was die Formel sagt, warum sie so aussehen muss und wie sie aus Regeln folgt, die du schon kennst.</p>
+</header>
+
+<h2><span class="sec-no">01 · Die Formel</span>Drei Längen rein, eine Fläche raus</h2>
+<p>Nimm ein beliebiges Dreieck mit den Seiten <span class="m a">a</span>, <span class="m b">b</span> und <span class="m c">c</span>. Berechne zuerst den <em>halben Umfang</em> <span class="m">s</span>:</p>
+<div class="display"><i>s</i> = <span class="frac"><span><i class="a">a</i> + <i class="b">b</i> + <i class="c">c</i></span><span>2</span></span></div>
+<p>Dann ist der Flächeninhalt</p>
+<aside class="lilly-merke" aria-label="Merksatz">
+  <span class="lilly-merke__tag">Merke</span>
+  <div class="display"><i>A</i> = <span class="sqrt"><span><i>s</i> · (<i>s</i> − <i class="a">a</i>) · (<i>s</i> − <i class="b">b</i>) · (<i>s</i> − <i class="c">c</i>)</span></span></div>
+</aside>
+<p>Keine Winkel, keine Höhe, kein rechter Winkel nötig. Die Formel ist nach Heron von Alexandria benannt, der sie um 60 n. Chr. in seiner <em>Metrica</em> bewiesen hat. Vielleicht kannte sie Archimedes schon zwei Jahrhunderte früher.</p>
+
+<section class="lilly-panel explorer" aria-label="Dreieck zum Ausprobieren">
+  <h2>Ausprobieren</h2>
+  <svg id="fig" viewBox="0 0 600 340" role="img" aria-labelledby="figTitle">
+    <title id="figTitle">Das Dreieck mit den gewählten Seitenlängen, maßstabsgetreu gezeichnet</title>
+    <polygon id="tri" fill="var(--l-paper)" stroke="none"/>
+    <g id="g-incircle">
+      <circle id="inc" fill="none" stroke="var(--l-ink-3)" stroke-width="1.2"/>
+      <line id="rline" stroke="var(--l-ink-3)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <text id="rlab" font-family="var(--l-f-math)" font-style="italic" font-size="15" fill="var(--l-ink-2)">r</text>
+    </g>
+    <g id="g-tangent" stroke-width="7" stroke-linecap="butt"></g>
+    <line id="sa" stroke="var(--l-a)" stroke-width="3" stroke-linecap="round"/>
+    <line id="sb" stroke="var(--l-b)" stroke-width="3" stroke-linecap="round"/>
+    <line id="sc" stroke="var(--l-c)" stroke-width="3" stroke-linecap="round"/>
+    <g id="g-height">
+      <line id="hline" stroke="var(--l-ink)" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <path id="hsq" fill="none" stroke="var(--l-ink)" stroke-width="1.1"/>
+      <text id="hlab" font-family="var(--l-f-math)" font-style="italic" font-size="16" fill="var(--l-ink)">h</text>
+    </g>
+    <text id="la" font-family="var(--l-f-math)" font-style="italic" font-weight="600" font-size="20" fill="var(--l-a-text)">a</text>
+    <text id="lb" font-family="var(--l-f-math)" font-style="italic" font-weight="600" font-size="20" fill="var(--l-b-text)">b</text>
+    <text id="lc" font-family="var(--l-f-math)" font-style="italic" font-weight="600" font-size="20" fill="var(--l-c-text)">c</text>
+    <text id="vA" font-family="var(--l-f-body)" font-size="14" fill="var(--l-ink-2)">A</text>
+    <text id="vB" font-family="var(--l-f-body)" font-size="14" fill="var(--l-ink-2)">B</text>
+    <text id="vC" font-family="var(--l-f-body)" font-size="14" fill="var(--l-ink-2)">C</text>
+    <text id="flat" x="300" y="170" text-anchor="middle" font-family="var(--l-f-body)" font-size="16" fill="var(--l-err)"></text>
+  </svg>
+
+  <div class="row" role="group" aria-label="Was die Zeichnung zeigt">
+    <button class="lilly-btn lilly-btn--small" id="t-height" type="button" aria-pressed="true">Höhe h</button>
+    <button class="lilly-btn lilly-btn--small" id="t-incircle" type="button" aria-pressed="false">Inkreis und Tangentenabschnitte</button>
+  </div>
+
+  <div class="sliders">
+    <div class="slider"><label for="ia" class="a">a</label><input id="ia" type="range" min="1" max="20" step="0.5" value="7"><output id="oa" for="ia">7</output></div>
+    <div class="slider"><label for="ib" class="b">b</label><input id="ib" type="range" min="1" max="20" step="0.5" value="8"><output id="ob" for="ib">8</output></div>
+    <div class="slider"><label for="ic" class="c">c</label><input id="ic" type="range" min="1" max="20" step="0.5" value="10"><output id="oc" for="ic">10</output></div>
+  </div>
+  <div class="row" role="group" aria-label="Beispiele">
+    <button class="lilly-btn lilly-btn--small" type="button" data-p="3,4,5">3 · 4 · 5 rechtwinklig</button>
+    <button class="lilly-btn lilly-btn--small" type="button" data-p="8,8,8">gleichseitig</button>
+    <button class="lilly-btn lilly-btn--small" type="button" data-p="13,14,15">13 · 14 · 15</button>
+    <button class="lilly-btn lilly-btn--small" type="button" data-p="5,5,9.5">schmal, gleichschenklig</button>
+    <button class="lilly-btn lilly-btn--small" type="button" data-p="4,6,10">flach drücken</button>
+  </div>
+
+  <div class="factors" id="factors" aria-label="Die vier Faktoren unter der Wurzel"></div>
+  <div class="readout">
+    <div class="tile"><div class="k">s = (a + b + c) : 2</div><div class="v" id="rs">–</div></div>
+    <div class="tile"><div class="k">Produkt unter der Wurzel</div><div class="v" id="rp">–</div></div>
+    <div class="tile main"><div class="k">Fläche nach Heron</div><div class="v" id="rA">–</div></div>
+    <div class="tile"><div class="k">Probe: ½ · c · h</div><div class="v" id="rH">–</div></div>
+    <div class="tile"><div class="k">Probe: r · s (Inkreis)</div><div class="v" id="rR">–</div></div>
+  </div>
+  <div class="status" id="status" role="status"></div>
+</section>
+
+<p>Probier <strong>flach drücken</strong>: Bei den Seiten 4, 6 und 10 sind die zwei kurzen Seiten zusammen genau so lang wie die lange. Das Dreieck fällt zu einer Strecke zusammen, und ein Faktor wird null. Diese Beobachtung ist der Schlüssel zur ganzen Formel.</p>
+
+<h2><span class="sec-no">02 · Warum sie so aussieht</span>Man könnte die Formel fast erraten</h2>
+<p>Bevor wir etwas herleiten: Ein paar Dinge, die wir über Dreiecke wissen, legen die Antwort schon fast fest.</p>
+
+<h3>Drei Seiten reichen</h3>
+<p>Nach dem Kongruenzsatz SSS legen drei Seitenlängen ein Dreieck fest, bis auf Drehen und Spiegeln. Dabei ändert sich die Fläche nicht. Also <em>muss</em> die Fläche eine Rechnung mit <span class="m a">a</span>, <span class="m b">b</span> und <span class="m c">c</span> sein. Die Frage ist nur, welche.</p>
+
+<h3>Sie muss symmetrisch sein</h3>
+<p>Wenn du die Seiten anders benennst, bleibt es dasselbe Dreieck. Vertauschst du zwei von <span class="m a">a</span>, <span class="m b">b</span>, <span class="m c">c</span>, darf sich das Ergebnis also nicht ändern.</p>
+
+<h3>Sie muss null werden, wenn das Dreieck flach ist</h3>
+<p>Ist <span class="m"><i class="a">a</i> = <i class="b">b</i> + <i class="c">c</i></span>, dann ist das Dreieck eine Strecke ohne Fläche. Die Fläche (zum Quadrat) sollte also den Faktor <span class="m">(<i class="b">b</i> + <i class="c">c</i> − <i class="a">a</i>)</span> enthalten. Wegen der Symmetrie dann auch <span class="m">(<i class="a">a</i> + <i class="c">c</i> − <i class="b">b</i>)</span> und <span class="m">(<i class="a">a</i> + <i class="b">b</i> − <i class="c">c</i>)</span>.</p>
+
+<h3>Die Einheiten müssen passen</h3>
+<p>Eine Fläche hat die Einheit Länge², also hat <span class="m">A²</span> die Einheit Länge⁴: ein Produkt aus vier Längen. Drei haben wir schon. Die vierte muss auch symmetrisch sein, und die einfachste symmetrische Länge ist der Umfang <span class="m">(<i class="a">a</i> + <i class="b">b</i> + <i class="c">c</i>)</span>. Eine Vermutung:</p>
+<div class="display"><i>A</i>² = <i>k</i> · (<i class="a">a</i>+<i class="b">b</i>+<i class="c">c</i>)(−<i class="a">a</i>+<i class="b">b</i>+<i class="c">c</i>)(<i class="a">a</i>−<i class="b">b</i>+<i class="c">c</i>)(<i class="a">a</i>+<i class="b">b</i>−<i class="c">c</i>)</div>
+<p>Die Zahl <span class="m">k</span> findest du mit einem Dreieck, das du kennst: Das rechtwinklige 3-4-5-Dreieck hat die Fläche 6, also <span class="m">36 = k · 12 · 6 · 4 · 2 = 576 k</span> und damit <span class="m">k = 1/16</span>. Schreibst du jede Klammer mit <span class="m">s</span> (zum Beispiel <span class="m">−<i class="a">a</i>+<i class="b">b</i>+<i class="c">c</i> = 2(<i>s</i>−<i class="a">a</i>)</span>), wird aus <span class="m">1/16 · 2s · 2(s−a) · 2(s−b) · 2(s−c)</span> genau Herons <span class="m">s(s−a)(s−b)(s−c)</span>.</p>
+<div class="note"><b>Das ist eine Überlegung, kein Beweis.</b> Sie zeigt, warum die Formel diese Form hat, setzt aber voraus, dass die Antwort eine einfache Rechnung mit den Seiten ist. Der Beweis folgt unten.</div>
+
+<h2><span class="sec-no">03 · Beweis</span>Herleitung aus vier bekannten Regeln</h2>
+<p>Der Beweis braucht nur Schulwissen (Winkelfunktionen ab der 10. Schulstufe; ganz unten steht ein Weg nur mit Pythagoras):</p>
+<ul>
+  <li>Fläche mit einem Winkel: <span class="m"><i>A</i> = ½ <i class="a">a</i><i class="b">b</i> sin <i>γ</i></span>, wobei <span class="m">γ</span> der Winkel zwischen <span class="m a">a</span> und <span class="m b">b</span> ist.</li>
+  <li><span class="m">sin²<i>γ</i> = 1 − cos²<i>γ</i></span>.</li>
+  <li>Cosinussatz: <span class="m"><i class="c">c</i>² = <i class="a">a</i>² + <i class="b">b</i>² − 2<i class="a">a</i><i class="b">b</i> cos <i>γ</i></span>.</li>
+  <li>Dritte binomische Formel: <span class="m"><i>X</i>² − <i>Y</i>² = (<i>X</i> − <i>Y</i>)(<i>X</i> + <i>Y</i>)</span>.</li>
+</ul>
+<p>Die Idee: den Winkel loswerden. Die Flächenformel braucht <span class="m">sin <i>γ</i></span>, der Cosinussatz liefert <span class="m">cos <i>γ</i></span> aus den Seiten, und <span class="m">sin² + cos² = 1</span> verbindet beide. Der Rest ist Faktorisieren. Die farbigen Zahlen unter jeder Zeile rechnen die Zeile für das Dreieck oben aus, so siehst du, dass jeder Schritt denselben Wert ergibt.</p>
+
+<ol class="steps" id="steps">
+  <li><div class="eq"><i>A</i> = ½ <i class="a">a</i><i class="b">b</i> sin <i>γ</i></div><div class="why">Start mit der Flächenformel mit Winkel.</div><div class="live"></div></li>
+  <li><div class="eq">16<i>A</i>² = 4<i class="a">a</i>²<i class="b">b</i>² sin²<i>γ</i></div><div class="why">Beide Seiten quadrieren und mal 16 nehmen. Das Quadrieren erspart eine Wurzel, die 16 hält die Zahlen später ganz.</div><div class="live"></div></li>
+  <li><div class="eq">16<i>A</i>² = 4<i class="a">a</i>²<i class="b">b</i>² − 4<i class="a">a</i>²<i class="b">b</i>² cos²<i>γ</i> = (2<i class="a">a</i><i class="b">b</i>)² − (2<i class="a">a</i><i class="b">b</i> cos <i>γ</i>)²</div><div class="why">sin²γ durch 1 − cos²γ ersetzen. Beide Teile sind Quadrate.</div><div class="live"></div></li>
+  <li><div class="eq">16<i>A</i>² = (2<i class="a">a</i><i class="b">b</i>)² − (<i class="a">a</i>² + <i class="b">b</i>² − <i class="c">c</i>²)²</div><div class="why">Cosinussatz umgeformt: 2ab cos γ = a² + b² − c². Der Winkel ist weg, nur Seiten bleiben.</div><div class="live"></div></li>
+  <li><div class="eq">16<i>A</i>² = [2<i class="a">a</i><i class="b">b</i> − <i class="a">a</i>² − <i class="b">b</i>² + <i class="c">c</i>²] · [2<i class="a">a</i><i class="b">b</i> + <i class="a">a</i>² + <i class="b">b</i>² − <i class="c">c</i>²]</div><div class="why">Dritte binomische Formel, X² − Y² = (X − Y)(X + Y).</div><div class="live"></div></li>
+  <li><div class="eq">16<i>A</i>² = [<i class="c">c</i>² − (<i class="a">a</i> − <i class="b">b</i>)²] · [(<i class="a">a</i> + <i class="b">b</i>)² − <i class="c">c</i>²]</div><div class="why">In jeder Klammer steckt eine binomische Formel: a² − 2ab + b² = (a − b)² und a² + 2ab + b² = (a + b)².</div><div class="live"></div></li>
+  <li><div class="eq">16<i>A</i>² = (<i class="c">c</i> − <i class="a">a</i> + <i class="b">b</i>)(<i class="c">c</i> + <i class="a">a</i> − <i class="b">b</i>)(<i class="a">a</i> + <i class="b">b</i> − <i class="c">c</i>)(<i class="a">a</i> + <i class="b">b</i> + <i class="c">c</i>)</div><div class="why">Noch einmal die dritte binomische Formel, für jede Klammer. Das sind genau die vier Faktoren aus der Vermutung.</div><div class="live"></div></li>
+  <li><div class="eq">16<i>A</i>² = 2(<i>s</i>−<i class="a">a</i>) · 2(<i>s</i>−<i class="b">b</i>) · 2(<i>s</i>−<i class="c">c</i>) · 2<i>s</i> = 16 · <i>s</i>(<i>s</i>−<i class="a">a</i>)(<i>s</i>−<i class="b">b</i>)(<i>s</i>−<i class="c">c</i>)</div><div class="why">a + b + c = 2s einsetzen. Dann ist b + c − a = 2s − 2a = 2(s − a), und genauso für die anderen.</div><div class="live"></div></li>
+  <li><div class="eq"><i>A</i> = <span class="sqrt"><span><i>s</i>(<i>s</i>−<i class="a">a</i>)(<i>s</i>−<i class="b">b</i>)(<i>s</i>−<i class="c">c</i>)</span></span></div><div class="why">Durch 16 dividieren und die positive Wurzel ziehen. Fertig.</div><div class="live"></div></li>
+</ol>
+
+<details>
+  <summary>Derselbe Beweis ohne Winkelfunktionen (nur Pythagoras)</summary>
+  <p>Fälle die Höhe <i>h</i> von C auf die Seite <i class="c">c</i>. Den Abstand von A bis zum Fußpunkt nennen wir <i>x</i>. Das Dreieck zerfällt in zwei rechtwinklige Dreiecke, also gilt nach Pythagoras</p>
+  <p class="display"><i>h</i>² = <i class="b">b</i>² − <i>x</i>² &nbsp;und&nbsp; <i>h</i>² = <i class="a">a</i>² − (<i class="c">c</i> − <i>x</i>)²</p>
+  <p>Setzt du beides gleich, fallen die <i>x</i>² weg, und es bleibt <i>x</i> = (<i class="b">b</i>² + <i class="c">c</i>² − <i class="a">a</i>²) : (2<i class="c">c</i>). Setz das in die erste Gleichung ein und multipliziere mit 4<i class="c">c</i>²:</p>
+  <p class="display">(2<i class="c">c</i><i>h</i>)² = (2<i class="b">b</i><i class="c">c</i>)² − (<i class="b">b</i>² + <i class="c">c</i>² − <i class="a">a</i>²)²</p>
+  <p>Weil <i>A</i> = ½<i class="c">c</i><i>h</i>, steht links 16<i>A</i>². Das ist Schritt 4 von oben mit vertauschten Buchstaben, und das Faktorisieren geht genauso weiter. Übrigens ist <i>x</i> nichts anderes als <i class="b">b</i> · cos <i>α</i>, deshalb passen die beiden Beweise zusammen.</p>
+</details>
+
+<h2><span class="sec-no">04 · Was dahintersteckt</span>Was s − a wirklich misst</h2>
+<p>Die Faktoren <span class="m">s − a</span>, <span class="m">s − b</span> und <span class="m">s − c</span> sehen aus wie Rechenreste, sind aber echte Längen in der Zeichnung. Schalte oben <strong>Inkreis und Tangentenabschnitte</strong> ein.</p>
+<p>Der Inkreis berührt alle drei Seiten. Von jeder Ecke aus sind die beiden Tangentenabschnitte bis zum Kreis gleich lang. Wir nennen sie <span class="m">x</span> bei A, <span class="m">y</span> bei B und <span class="m">z</span> bei C. Jede Seite besteht aus zweien davon:</p>
+<div class="display"><i class="c">c</i> = <i>x</i> + <i>y</i>, &nbsp; <i class="b">b</i> = <i>x</i> + <i>z</i>, &nbsp; <i class="a">a</i> = <i>y</i> + <i>z</i></div>
+<p>Zusammengezählt ergibt das <span class="m">2s = 2(x + y + z)</span>, also <span class="m">x + y + z = s</span>. Dann ist <span class="m">x = s − (y + z) = s − a</span>, und genauso <span class="m">y = s − b</span> und <span class="m">z = s − c</span>. <strong>Die Faktoren in Herons Formel sind die Tangentenabschnitte an den drei Ecken.</strong></p>
+<p>Es gibt noch eine Verbindung. Teile das Dreieck in drei Stücke mit dem Inkreismittelpunkt als Spitze und je einer Seite als Grundlinie. Jedes Stück hat die Höhe <span class="m">r</span>, also</p>
+<div class="display"><i>A</i> = ½<i>r</i><i class="a">a</i> + ½<i>r</i><i class="b">b</i> + ½<i>r</i><i class="c">c</i> = <i>r</i> · <i>s</i></div>
+<p>Heron selbst hat seinen Beweis in der <em>Metrica</em> auf diesen Inkreis gebaut, denn Winkelfunktionen gab es damals noch nicht in brauchbarer Form. Zusammen mit <span class="m">A = r · s</span> liefert die Formel auch den Inkreisradius aus den Seiten allein:</p>
+<div class="display"><i>r</i> = <span class="sqrt"><span><span class="frac"><span>(<i>s</i>−<i class="a">a</i>)(<i>s</i>−<i class="b">b</i>)(<i>s</i>−<i class="c">c</i>)</span><span><i>s</i></span></span></span></span></div>
+
+<h2><span class="sec-no">05 · Probe</span>Sonderfälle stimmen</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Dreieck</th><th>s</th><th>s(s−a)(s−b)(s−c)</th><th>Fläche</th></tr></thead>
+  <tbody>
+    <tr><td>3, 4, 5 (rechtwinklig)</td><td>6</td><td>6 · 3 · 2 · 1 = 36</td><td>6 = ½ · 3 · 4 ✓</td></tr>
+    <tr><td>13, 14, 15</td><td>21</td><td>21 · 8 · 7 · 6 = 7056</td><td>84</td></tr>
+    <tr><td>gleichseitig, Seite a</td><td>3a/2</td><td>(3a/2)(a/2)³ = 3a⁴/16</td><td>(√3/4) a² ✓</td></tr>
+    <tr><td>4, 6, 10 (flach)</td><td>10</td><td>10 · 6 · 4 · 0 = 0</td><td>0</td></tr>
+    <tr><td>2, 3, 6 (unmöglich)</td><td>5,5</td><td>5,5 · 3,5 · 2,5 · (−0,5) &lt; 0</td><td>keine Lösung</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Die letzte Zeile zeigt: Die Formel prüft auch, ob es das Dreieck überhaupt gibt. Jeder Faktor <span class="m">s − a</span> ist genau dann positiv, wenn <span class="m">a &lt; b + c</span>, und das ist die Dreiecksungleichung. Ist ein Faktor null oder negativ, gibt es kein Dreieck.</p>
+
+<h2><span class="sec-no">06 · Teste dich</span>Fünf kurze Fragen</h2>
+<p>Überleg dir jede Antwort, bevor du sie aufklappst.</p>
+<details><summary>1 · Wie groß ist die Fläche eines Dreiecks mit den Seiten 7, 8 und 9?</summary><p>s = 12, also A = √(12 · 5 · 4 · 3) = √720 = 12√5 ≈ 26,83.</p></details>
+<details><summary>2 · Was passiert mit der Fläche, wenn du jede Seite verdoppelst? Woran siehst du das in der Formel?</summary><p>Sie wird viermal so groß. s und jedes s − a verdoppeln sich, das Produkt unter der Wurzel wird 2⁴ = 16-mal so groß und die Wurzel daraus 4-mal. Das ist das „Fläche ist Länge²“-Argument aus Abschnitt 02.</p></details>
+<details><summary>3 · Warum quadrieren wir in Schritt 2 die Fläche, statt direkt mit sin γ zu rechnen?</summary><p>Der Cosinussatz liefert cos γ, nicht sin γ. Um von cos γ zu sin γ zu kommen, brauchst du eine Wurzel, √(1 − cos²γ). Quadrieren wir die Fläche zuerst, reicht sin²γ = 1 − cos²γ, und die Wurzel kommt erst ganz am Schluss.</p></details>
+<details><summary>4 · Welcher Faktor wird null, wenn das Dreieck mit a = 10, b = 6, c = 4 zusammenfällt, und warum genau der?</summary><p>s = 10, also s − a = 0. Die längste Seite ist so lang wie die beiden anderen zusammen, und s − a = (b + c − a) : 2 misst, um wie viel b + c länger ist als a.</p></details>
+<details><summary>5 · Wie lang ist im Inkreisbild der Tangentenabschnitt an der Ecke B beim 3-4-5-Dreieck mit a = 3, b = 4, c = 5?</summary><p>s = 6, also s − b = 2. Probe: Die Abschnitte sind s − a = 3, s − b = 2, s − c = 1, und c = 3 + 2 = 5, b = 3 + 1 = 4, a = 2 + 1 = 3. Der Inkreisradius ist r = A : s = 6 : 6 = 1.</p></details>
+
+<h2><span class="sec-no">07 · Wie es weitergeht</span>Verallgemeinerungen</h2>
+<p><strong>Formel von Brahmagupta.</strong> Für ein Viereck, dessen Ecken auf einem Kreis liegen (Sehnenviereck), mit den Seiten <i>a, b, c, d</i> und <i>s</i> = (a + b + c + d) : 2 ist die Fläche √[(s−a)(s−b)(s−c)(s−d)]. Lass <i>d</i> auf 0 schrumpfen, dann wird aus dem Viereck ein Dreieck und aus der Formel die von Heron.</p>
+<p><strong>Cayley-Menger-Determinante.</strong> Herons 16A² lässt sich als Determinante aus den quadrierten Seitenlängen schreiben. Nach demselben Muster bekommt man das Volumen eines Tetraeders aus seinen sechs Kanten, und so weiter in höhere Dimensionen.</p>
+
+<p class="convention">Bezeichnungen wie üblich: Die Seite a liegt der Ecke A gegenüber, b der Ecke B, c der Ecke C; γ ist der Winkel bei C.</p>
+</main>
+<footer class="lilly-foot"><span class="lilly-foot__owner">© 2026 Elisabeth Allmer</span><a href="/datenschutz/">Datenschutz</a><a href="/impressum/">Impressum</a><a href="/cookies/">Cookie-Einstellungen</a></footer>
+<script src="app-1.js"></script>
+</body>
+</html>
