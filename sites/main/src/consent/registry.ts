@@ -11,8 +11,9 @@ export default defineRegistry({
   consentLifetimeDays: 180,
   urlCheck: 'warn',
   locales: ['de'],
-  // Contour's theme switch (for the visit; remembered with Preferences) and Cloudflare's security
-  // cookies.
-  services: { ...SHARED_SERVICES },
+  // Only Cloudflare's security cookies. The site itself stores nothing: Lilly follows the system's
+  // light or dark setting and has no theme switch, so the shared theme services are not used.
+  // With no optional service there is no banner and no stored decision (docs/consent.md).
+  services: { cloudflare: SHARED_SERVICES.cloudflare },
   overrides: [...SHARED_OVERRIDES],
 });

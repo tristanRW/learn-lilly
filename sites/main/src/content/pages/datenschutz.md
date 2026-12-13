@@ -1,12 +1,12 @@
 ---
 title: Datenschutzerklärung
 description: Welche Daten diese Website verarbeitet, auf welcher Rechtsgrundlage, wie lange sie gespeichert werden und welche Rechte Sie dabei haben.
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 ## § 1 Allgemeine Informationen
 
-In dieser Datenschutzerklärung finden Sie detaillierte Informationen darüber, was mit Ihren persönlichen Daten geschieht, wenn Sie unsere Website learn.lilly besuchen, einschließlich ihrer Lernseiten und interaktiven Übungen. Alle Daten, die eine persönliche Identifizierung Ihrerseits ermöglichen, sind personenbezogene Daten. Bei der Verarbeitung Ihrer Daten halten wir uns strikt an die gesetzlichen Vorgaben, insbesondere die Datenschutz-Grundverordnung („DSGVO“), das österreichische Datenschutzgesetz („DSG“) und das Telekommunikationsgesetz 2021 („TKG 2021“). Uns ist es sehr wichtig, dass Ihr Besuch auf unserer Website vollkommen sicher ist.
+In dieser Datenschutzerklärung finden Sie detaillierte Informationen darüber, was mit Ihren persönlichen Daten geschieht, wenn Sie unsere Website learn.lilly besuchen, einschließlich ihrer interaktiven Lernseiten. Alle Daten, die eine persönliche Identifizierung Ihrerseits ermöglichen, sind personenbezogene Daten. Bei der Verarbeitung Ihrer Daten halten wir uns strikt an die gesetzlichen Vorgaben, insbesondere die Datenschutz-Grundverordnung („DSGVO“), das österreichische Datenschutzgesetz („DSG“) und das Telekommunikationsgesetz 2021 („TKG 2021“). Uns ist es sehr wichtig, dass Ihr Besuch auf unserer Website vollkommen sicher ist.
 
 ## § 2 Verantwortliche
 
@@ -40,19 +40,13 @@ Die übermittelten Daten werden bei uns gespeichert, bis Ihre Anfrage abschließ
 
 ## § 5 Cookies und ähnliche Technologien
 
-Unsere Website setzt selbst keine Cookies und bindet keine Inhalte, Skripte oder Schriften von Dritten ein; alle Dateien, auch die der interaktiven Übungen, werden von der eigenen Domain geladen. Die interaktiven Übungen speichern nichts in Ihrem Browser. Die Website legt nur wenige Einträge im Speicher Ihres Browsers ab (im lokalen Speicher und im Sitzungsspeicher), und zwar jeweils erst, wenn Sie selbst etwas tun, nämlich das Design wechseln oder eine Cookie-Entscheidung treffen. Diese Einträge verbleiben in Ihrem Browser, werden nicht an uns oder Dritte übertragen und enthalten keine Angaben zu Ihrer Person. Darüber hinaus kann unser Hoster Cloudflare (§ 3) Cookies zur Sicherheit setzen.
+Unsere Website setzt selbst keine Cookies, legt nichts im Speicher Ihres Browsers ab (weder im lokalen Speicher noch im Sitzungsspeicher) und bindet keine Inhalte, Skripte oder Schriften von Dritten ein; alle Dateien, auch die der interaktiven Lernseiten, werden von der eigenen Domain geladen. Helle und dunkle Darstellung richten sich nach der Einstellung Ihres Geräts und werden nicht gespeichert. Die interaktiven Lernseiten speichern ebenfalls nichts; was Sie dort eingeben, bleibt in der geöffneten Seite und ist beim Schließen weg.
 
-**Welche Cookies und Einträge es gibt, wer sie setzt, wofür und wie lange sie gespeichert werden, steht in der [Cookie-Erklärung](/cookies/).** In den Cookie-Einstellungen (Schaltfläche „Cookie-Einstellungen“ am Fuß jeder Seite, ebenso in der Cookie-Erklärung verlinkt) können Sie jederzeit einsehen und steuern, welche Cookies erlaubt sind.
+Lediglich unser Hoster Cloudflare (§ 3) kann Cookies setzen, um die Website vor Angriffen und Missbrauch zu schützen. Sie dienen dazu, Anfragen von Menschen und automatisierten Zugriffen zu unterscheiden, und werden nicht zu Analyse- oder Werbezwecken eingesetzt. Da sie technisch erforderlich sind, bedürfen sie keiner Einwilligung (§ 165 Abs. 3 TKG 2021). Deshalb zeigt die Website keinen Cookie-Hinweis und speichert keine Cookie-Entscheidung.
 
-**Ohne Einwilligung (Kategorie „Essenziell“):** Speicherungen, die technisch erforderlich sind, um eine von Ihnen ausdrücklich gewünschte Funktion für die Dauer Ihres Besuchs bereitzustellen (etwa das gewählte Design beim Wechsel zwischen den Seiten), Ihre Cookie-Entscheidung zu beachten oder die Website vor Angriffen und Missbrauch zu schützen (die Cookies von Cloudflare), bedürfen keiner Einwilligung (§ 165 Abs. 3 TKG 2021). Die Cookies von Cloudflare dienen dazu, Anfragen von Menschen und automatisierten Zugriffen zu unterscheiden; sie werden nicht zu Analyse- oder Werbezwecken eingesetzt. Ihre Cookie-Entscheidung wird mit Ihrer Auswahl je Kategorie, deren Zeitpunkt und einer Consent-ID gespeichert, einem Referenzcode, der diese Angaben beschreibt. Sie gilt sechs Monate; danach fragt die Website erneut, ebenso wenn sich die Dienste einer Kategorie oder diese Erklärung wesentlich ändern.
+**Welche Cookies es gibt, wer sie setzt, wofür und wie lange sie gespeichert werden, steht in der [Cookie-Erklärung](/cookies/).** Dieselben Angaben zeigen die Cookie-Einstellungen (Verweis „Cookie-Einstellungen“ am Fuß jeder Seite). Die Cookie-Einstellungen sind eine Eigenentwicklung; Daten werden dabei nicht an Dritte übermittelt. Die Angaben zu Cookies von Cloudflare stützen sich auf die Open Cookie Database.
 
-**Nur mit Ihrer Einwilligung (Kategorie „Präferenzen“):** Speicherungen, die Ihre Einstellungen über den Besuch hinaus merken, derzeit nur das gewählte Design. Rechtsgrundlage ist Ihre Einwilligung (§ 165 Abs. 3 TKG 2021). Beim ersten Besuch fragt ein Hinweis am unteren Bildschirmrand mit den gleichrangigen Schaltflächen „Alle akzeptieren“, „Alle ablehnen“ und „Einstellungen“ nach Ihrer Einwilligung; die Website ist auch ohne Entscheidung voll nutzbar. Ohne Einwilligung funktioniert die Designwahl ebenso, wird aber nicht über den Besuch hinaus gemerkt. Die Einträge bleiben gespeichert, bis Sie sie in Ihrem Browser löschen oder Ihre Einwilligung widerrufen.
-
-Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft in den Cookie-Einstellungen widerrufen; die Einträge, die nur mit Einwilligung gespeichert werden, werden dabei gelöscht. Lehnen Sie ab, werden auch solche Einträge gelöscht, die frühere Versionen der Website ohne Einwilligung angelegt haben, ebenso Einträge früherer Versionen der Cookie-Einstellungen.
-
-Die Cookie-Einstellungen sind eine Eigenentwicklung; Daten werden dabei nicht an Dritte übermittelt. Die Angaben zu Cookies von Cloudflare in der Cookie-Erklärung stützen sich auf die Open Cookie Database.
-
-Cookies und ähnliche Technologien für Statistik, Werbung oder eingebundene Inhalte Dritter setzen wir nicht ein. Sollte sich das ändern, geschähe es nur mit Ihrer Einwilligung, und wir würden diese Erklärung und die Cookie-Erklärung zuvor anpassen. Sendet Ihr Browser das Signal „Global Privacy Control“, blieben Statistik und Werbung dann abgelehnt, solange Sie sie nicht selbst einschalten.
+Cookies und ähnliche Technologien für Einstellungen, Statistik, Werbung oder eingebundene Inhalte Dritter setzen wir nicht ein. Sollte sich das ändern, geschähe es nur mit Ihrer Einwilligung, die die Website dann über einen Hinweis mit gleichrangigen Schaltflächen zum Annehmen und Ablehnen einholen würde, und wir würden diese Erklärung und die Cookie-Erklärung zuvor anpassen. Sendet Ihr Browser das Signal „Global Privacy Control“, blieben Statistik und Werbung dann abgelehnt, solange Sie sie nicht selbst einschalten.
 
 ## § 6 Verwendung und Weitergabe von Daten
 
@@ -164,6 +158,6 @@ Unsere zuständige Aufsichtsbehörde ist:
 
 ## § 10 Gültigkeit und Änderung dieser Datenschutzerklärung
 
-Diese Fassung der Datenschutzerklärung datiert vom 10.12.2026 und tritt mit ihrer Veröffentlichung auf dieser Website in Kraft. Wir behalten uns vor, diese Erklärung bei Bedarf und unter Einhaltung der geltenden Datenschutzgesetze zu ändern. Dies kann beispielsweise erforderlich sein, um neuen rechtlichen Anforderungen gerecht zu werden oder um Änderungen an unserer Website oder neuen, über unsere Website angebotenen Diensten zu berücksichtigen. Die jeweils aktuelle Version, die zum Zeitpunkt Ihres Besuchs auf unserer Website abrufbar ist, ist maßgeblich.
+Diese Fassung der Datenschutzerklärung datiert vom 13.12.2026 und tritt mit ihrer Veröffentlichung auf dieser Website in Kraft. Wir behalten uns vor, diese Erklärung bei Bedarf und unter Einhaltung der geltenden Datenschutzgesetze zu ändern. Dies kann beispielsweise erforderlich sein, um neuen rechtlichen Anforderungen gerecht zu werden oder um Änderungen an unserer Website oder neuen, über unsere Website angebotenen Diensten zu berücksichtigen. Die jeweils aktuelle Version, die zum Zeitpunkt Ihres Besuchs auf unserer Website abrufbar ist, ist maßgeblich.
 
 Im Falle von Änderungen veröffentlichen wir diese auf dieser Seite, um Sie umfassend darüber zu informieren, welche personenbezogenen Daten wir erfassen, wie wir sie verarbeiten und unter welchen Bedingungen wir sie gegebenenfalls weitergeben.

@@ -1,15 +1,15 @@
 ---
-// The footer of the overview, as on the interactive pages (public/lilly/lilly.css), with the
-// Cookie settings (a link to the declaration without JavaScript) and the consent dialog and
-// banner (docs/consent.md).
+// The footer of every page, as in the interactive pages: rights holder, the legal pages and the
+// Cookie settings (a link to the declaration without JavaScript), then the consent dialog and
+// banner (docs/consent.md). The banner only appears while something needs consent.
 import { LEGAL, SITE } from '../lib/site';
 import { pagePath } from '../lib/routes';
-import { getRevisedDate } from '../lib/content';
+import { getRevisedYear } from '../lib/content';
 import ConsentBanner from '@tristanrw/consent/components/ConsentBanner.astro';
 import CookieSettings from '@tristanrw/consent/components/CookieSettings.astro';
 import { texts } from '@tristanrw/consent';
 
-const year = (await getRevisedDate()).getFullYear();
+const year = await getRevisedYear();
 ---
 
 <footer class="lilly-foot">

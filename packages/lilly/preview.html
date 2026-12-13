@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Lilly's components on one page (README.md). Open the file in a browser; add data-theme="dark"
+     to <html> (or switch the system to dark) to see the dark theme. Not served by the site. -->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lilly – Vorschau</title>
+    <link rel="stylesheet" href="./lilly.css" />
+  </head>
+  <body class="lilly">
+    <a class="lilly-skip" href="#main">Zum Inhalt springen</a>
+    <header class="lilly-bar">
+      <a class="lilly-bar__brand" href="#" aria-label="learn.lilly, alle Lernseiten"
+        >learn<span>.lilly</span></a
+      >
+      <a class="lilly-bar__back" href="#">← Alle Lernseiten</a>
+    </header>
+
+    <main id="main" class="lilly-wrap">
+      <header class="lilly-head">
+        <p class="lilly-eyebrow">Mathematik · Satz des Pythagoras</p>
+        <h1>Lilly</h1>
+        <p class="lilly-lead">
+          Das Design-System von learn.lilly: Karopapier, weiße Blätter, dunkle Tinte für das
+          Gewählte und drei Farben für das, was zusammengehört.
+        </p>
+        <p class="lilly-meta">Zuletzt aktualisiert 13. Dezember 2026</p>
+      </header>
+
+      <section class="lilly-panel">
+        <h2>Panel</h2>
+        <p>Ein weißes Blatt für eine Gruppe von Bedienelementen oder einen Inhaltsblock.</p>
+        <p>
+          <a class="lilly-btn lilly-btn--primary" href="#">Hauptaktion</a>
+          <button class="lilly-btn" type="button">Knopf</button>
+          <button class="lilly-btn lilly-btn--small" type="button">Klein</button>
+        </p>
+        <div class="lilly-seg" role="group" aria-label="Gesucht">
+          <button type="button" aria-pressed="true">Hypotenuse</button>
+          <button type="button" aria-pressed="false">Kathete</button>
+          <button type="button" aria-pressed="false">Kathete</button>
+        </div>
+        <p>
+          <span class="lilly-tag">7. Schulstufe</span>
+          <span class="lilly-tag lilly-tag--a">Kathete a</span>
+          <span class="lilly-tag lilly-tag--b">Kathete b</span>
+          <span class="lilly-tag lilly-tag--c">Hypotenuse c</span>
+        </p>
+      </section>
+
+      <aside class="lilly-merke">
+        <span class="lilly-merke__tag">Merke</span>
+        <p class="lilly-math"><var>a</var>² + <var>b</var>² = <var>c</var>²</p>
+      </aside>
+
+      <div class="lilly-filters">
+        <div class="lilly-filter" role="group" aria-label="Fach">
+          <span class="lilly-filter__label">Fach</span>
+          <div class="lilly-seg">
+            <button type="button" aria-pressed="true">Alle</button>
+            <button type="button" aria-pressed="false">Mathematik</button>
+            <button type="button" aria-pressed="false">Chemie</button>
+          </div>
+        </div>
+      </div>
+      <p class="lilly-count">2 Lernseiten</p>
+      <ul class="lilly-list">
+        <li>
+          <a class="lilly-item" href="#">
+            <span class="lilly-item__body">
+              <span class="lilly-item__meta">Mathematik · Satz des Pythagoras</span>
+              <span class="lilly-item__title">Satz des Pythagoras</span>
+              <span class="lilly-item__desc"
+                >Seiten berechnen, Formel umstellen, ausprobieren.</span
+              >
+              <span class="lilly-item__tags">
+                <span class="lilly-tag">7. Schulstufe</span>
+                <span class="lilly-tag">Grundlagen</span>
+              </span>
+            </span>
+            <span class="lilly-item__go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="lilly-item" href="#">
+            <span class="lilly-item__body">
+              <span class="lilly-item__meta">Chemie · Atombau</span>
+              <span class="lilly-item__title">Atombau und chemische Bindung</span>
+              <span class="lilly-item__desc">Vom Streuversuch bis zur Elektronenpaarbindung.</span>
+              <span class="lilly-item__tags">
+                <span class="lilly-tag">8. Schulstufe</span>
+              </span>
+            </span>
+            <span class="lilly-item__go" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+      <p class="lilly-empty">Keine Lernseite passt zu dieser Auswahl.</p>
+
+      <div class="lilly-prose">
+        <h2>§ 1 Fließtext</h2>
+        <p>Text aus Markdown auf einem weißen Blatt, mit <a href="#">Verweisen</a> und Listen:</p>
+        <ul>
+          <li>erster Punkt</li>
+          <li>zweiter Punkt</li>
+        </ul>
+        <dl class="lilly-legal">
+          <dt>Name</dt>
+          <dd>Elisabeth Allmer</dd>
+          <dt>Adresse</dt>
+          <dd>[Adresse des Büros folgt]</dd>
+        </dl>
+      </div>
+    </main>
+
+    <footer class="lilly-foot">
+      <span class="lilly-foot__owner">© 2026 Elisabeth Allmer</span>
+      <a href="#">Datenschutz</a><a href="#">Impressum</a><a href="#">Cookie-Einstellungen</a>
+    </footer>
+  </body>
+</html>

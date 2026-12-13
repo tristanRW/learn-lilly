@@ -3,14 +3,13 @@
 // with the real headers of public/_headers (@tristanrw/contour-astro's scripts/serve-dist.mjs), so
 // a CSP that blocks something on the page fails CI.
 //
-// The pages are read from the build, not written here, so renaming a learning page cannot break
-// CI: the overview, the first learning page in dist/lernen/ and the overview's first footer link
-// (the privacy policy). The interactive tools (/interaktiv/) are standalone exports and are not
-// measured.
+// The pages are read from the build, not written here, so renaming a page cannot break CI: the
+// list at / and the list's footer links (privacy policy, legal notice). The interactive pages
+// (/interaktiv/) are standalone exports and are not measured.
 
 // An ES module with a named `ci` export: Lighthouse CI loads it with require(), which takes ES
 // modules from Node 22.12 on (the site uses Node 24).
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const PORT = 4399;
@@ -20,15 +19,9 @@ const read = (file) => (existsSync(`dist/${file}`) ? readFileSync(`dist/${file}`
 
 const home = read('index.html');
 const footer = /<footer class="lilly-foot"[^>]*>([\s\S]*?)<\/footer>/.exec(home)?.[1] ?? '';
-const lesson = existsSync('dist/lernen')
-  ? readdirSync('dist/lernen', { withFileTypes: true }).find(
-      (d) => d.isDirectory() && existsSync(`dist/lernen/${d.name}/index.html`),
-    )?.name
-  : undefined;
 const paths = [
   ...(home ? ['/'] : []),
-  ...(lesson ? [`/lernen/${lesson}/`] : []),
-  ...[...footer.matchAll(/href="(\/[^"]+)"/g)].map((m) => m[1]).slice(0, 1),
+  ...[...footer.matchAll(/href="(\/[^"#]+)"/g)].map((m) => m[1]).slice(0, 2),
 ];
 if (paths.length < 3)
   throw new Error(`lighthouserc.js: found only ${paths.join(', ')}; build first.`);

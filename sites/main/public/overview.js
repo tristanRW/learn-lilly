@@ -1,5 +1,6 @@
-// learn.lilly overview (/, src/views/OverviewView.astro): The overview's filters: one choice per row (subject, school year), combined; kept in the
-// address. A row matches when its data-<facet> lists the chosen value.
+// The filters of learn.lilly's list (/, src/views/OverviewView.astro): one choice per row (subject,
+// school year), combined and kept in the address. A row matches when its data-<facet> lists the
+// chosen value.
 const box = document.querySelector('[data-lilly-filters]');
 const rows = [...document.querySelectorAll('.lilly-list > li')];
 const count = document.querySelector('[data-lilly-count]');

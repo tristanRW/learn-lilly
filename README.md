@@ -1,8 +1,8 @@
 # learn-lilly
 
-**learn.lilly**: learning pages for school, grouped by subject, topic, school year (Schulstufe) and level, with filters, and interactive tools to try things out.
+**learn.lilly**: interactive learning pages for school, listed by subject, topic, school year (Schulstufe) and level, with filters.
 
-The repository is a copy of the skeleton of [tristanrw.info](https://tristanrw.info) (tristanRW/tristanrwinfo): the same monorepo layout, the Contour design system (light theme recoloured), the consent package, the rules, checks, CI and deployment, with one site.
+The repository is a copy of the skeleton of [tristanrw.info](https://tristanrw.info) (tristanRW/tristanrwinfo): the same monorepo layout, the consent package, the rules, checks, CI and deployment, with one site. Its look is its own design system, Lilly (`packages/lilly/`), worked out from the interactive pages.
 
 Built with [Astro](https://astro.build) on Node 24, with npm workspaces (one `package-lock.json`). Every site is static HTML/CSS served by a Cloudflare Worker.
 
@@ -15,8 +15,9 @@ package-lock.json       # the one lockfile; one node_modules at the root
 docs/                   # rules for every site: code rules, design system, definition of done, development, sites
 CLAUDE.md               # instructions for Claude Code (imports docs/)
 packages/
-├── contour/            # @tristanrw/contour — the Contour design system (docs/design-system.md: what changed here)
-├── contour-astro/      # @tristanrw/contour-astro — shared Astro components, helpers, config, checks
+├── lilly/              # @tristanrw/lilly — Lilly, the design system of learn.lilly (its README)
+├── contour/            # @tristanrw/contour — the skeleton's design system (no longer the look)
+├── contour-astro/      # @tristanrw/contour-astro — shared Astro config, contour-serve
 └── consent/            # @tristanrw/consent — consent management (docs/consent.md)
 sites/
 └── main/               # learn.lilly — the learning site (see sites/main/README.md)
@@ -51,8 +52,8 @@ Run at the repository root. Each one covers every site; for one site use `npm ru
 | `npm run dev`           | Dev server of the site, with live reload (shows drafts)                                                 |
 | `npm run build`         | Production build of every site, to `sites/<name>/dist/`                                                 |
 | `npm run check`         | Type-check and validate content frontmatter                                                             |
-| `npm run check:contour` | Check that `packages/contour/` still fits each site (entry points, generated files, removed files)      |
-| `npm run check:dist`    | After `build`: each `dist/` is CSP-clean and uses only classes Contour defines                          |
+| `npm run check:contour` | Check that `packages/contour/` still fits each site that uses it (none does now)                        |
+| `npm run check:dist`    | After `build`: each `dist/` is CSP-clean, every page has Lilly's frame and uses only Lilly's classes    |
 | `npm test`              | Unit tests (`packages/consent`)                                                                         |
 | `npm run check:consent` | Each site's consent registry is complete and its `consent.generated.json` current (`docs/consent.md`)   |
 | `npm run lint`          | ESLint                                                                                                  |
@@ -63,7 +64,7 @@ Per site (`npm run … -w sites/<name>`): `preview` (serve `dist/`), `preview:he
 
 ## Design system
 
-All styling and browser behaviour come from Contour (`packages/contour/`), which every site imports through a short list of entry points; the sites have no CSS of their own. To change the design, follow "How to change Contour" in its README, put the folder back whole (keeping its `package.json`) and run the checks above. A change there rebuilds every site. Details: `docs/design-system.md`.
+Every page of learn.lilly, the interactive pages included, uses Lilly (`packages/lilly/`): one stylesheet served at `/lilly/lilly.css`, with tokens, the frame (bar, footer), type, components and the styles of the Cookie settings. Its README documents the classes; `preview.html` shows them. To change the design, edit `lilly.css` there and run the checks above. Details: `docs/design-system.md`.
 
 ## Adding a site
 
@@ -87,4 +88,4 @@ Each site is served by its own **Cloudflare Worker** (static assets, no adapter 
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every push to `main` and `prod` and on every pull request: `npm ci`, `astro check`, the Contour check, lint, format check, build and the `dist/` check for every site, and Lighthouse CI on the site (`sites/main/lighthouserc.js`: performance ≥ 0.90, the other categories ≥ 0.95, and the console must stay free of errors, on `dist/` served with the real headers, so a CSP violation fails). Dependabot keeps the npm packages and GitHub Actions up to date.
+`.github/workflows/ci.yml` runs on every push to `main` and `prod` and on every pull request: `npm ci`, `astro check`, the Contour check (a no-op now), lint, format check, build and the `dist/` check (`lilly-check`) for every site, and Lighthouse CI on the site (`sites/main/lighthouserc.js`: performance ≥ 0.90, the other categories ≥ 0.95, and the console must stay free of errors, on `dist/` served with the real headers, so a CSP violation fails). Dependabot keeps the npm packages and GitHub Actions up to date.

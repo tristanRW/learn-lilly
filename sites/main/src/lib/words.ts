@@ -1,65 +1,23 @@
-// Words of the site's own interface (navigation, buttons, labels). The site is German only.
-// Text of pages and learning pages lives in src/content/; the words of the design system's script
-// (theme toggle label, code Copy, "3 von 5") are in packages/contour/components/bundle.js and
-// follow <html lang>.
+// Words of the site's own interface. The site is German only. Text of pages lives in
+// src/content/; the words of the cookie dialog are in packages/consent/src/texts.ts.
 export const T = {
-  siteTagline: 'Lernseiten zum Verstehen und Ausprobieren.',
   siteDescription:
-    'learn.lilly: Lernseiten nach Fach, Thema und Schulstufe, mit Erklärungen und interaktiven Übungen.',
+    'learn.lilly: interaktive Lernseiten nach Fach, Thema und Schulstufe, zum Ausprobieren und Üben.',
   skip: 'Zum Inhalt springen',
-  mainNav: 'Hauptnavigation',
-  menu: 'Menü',
-  home: 'learn.lilly, Startseite',
-  themeToBlueprint: 'Zum dunklen Design wechseln',
-  nav: { home: 'Alle Lernseiten' },
-  siteRevised: 'Stand',
+  home: 'learn.lilly, alle Lernseiten',
+  allPages: 'Alle Lernseiten',
   lastUpdated: 'Zuletzt aktualisiert',
-  revised: 'Überarbeitet',
-  min: (n: number) => `${n} Min.`,
-  readTime: (n: number) => `${n} ${n === 1 ? 'Minute' : 'Minuten'} Lesezeit`,
-  previous: 'Zurück',
-  next: 'Weiter',
-  lesson: 'Lernseite',
-  allLessons: 'Alle Lernseiten',
-  seeLessons: 'Zu den Lernseiten',
-  newLessons: 'Neue Lernseiten',
-  bySubject: 'Nach Fach',
-  lessonCount: (n: number) => `${n} ${n === 1 ? 'Lernseite' : 'Lernseiten'}`,
-  // The lesson's facts (FactSheet)
-  subject: 'Fach',
-  topic: 'Thema',
-  grade: 'Schulstufe',
-  level: 'Niveau',
-  // Interactive tools
-  interactive: 'Interaktiv',
-  openInteractive: 'Interaktive Seite öffnen',
-  interactiveHint: 'Öffnet in diesem Fenster; mit „Zurück“ kommst du wieder hierher.',
-  related: 'Passt dazu',
   // The list
-  searchLessons: 'Lernseiten durchsuchen',
-  searchPlaceholder: 'Wörter aus Titel oder Beschreibung',
-  filters: 'Filter',
+  subject: 'Fach',
+  grade: 'Schulstufe',
   all: 'Alle',
-  sort: 'Sortierung',
-  sortNewest: 'Neueste zuerst',
-  sortLevel: 'Nach Schulstufe',
-  sortShortest: 'Kürzeste Lesezeit',
-  sortLongest: 'Längste Lesezeit',
-  nounOne: 'Lernseite',
-  nounMany: 'Lernseiten',
-  noMatchOpen: 'Keine Lernseite passt zu „',
-  noMatchClose: '“ und den gewählten Filtern.',
-  tryFewer: 'Versuche weniger Wörter oder',
-  clearSearch: 'setze Suche und Filter zurück',
-  emptyTitle: 'Noch nichts hier.',
-  emptyLessons: 'Die erste Lernseite erscheint, sobald sie fertig ist.',
-  notFoundNote: 'Fehler 404',
-  toStart: 'Zur Startseite',
-  insetNote: 'Merke',
-  insetWarning: 'Achtung',
-  // The overview
+  interactive: 'Interaktiv',
+  pageCount: (n: number) => `${n} ${n === 1 ? 'Lernseite' : 'Lernseiten'}`,
   noMatch: 'Keine Lernseite passt zu dieser Auswahl.',
   showAll: 'Alle zeigen',
+  // 404
+  notFoundNote: 'Fehler 404',
+  toStart: 'Zu allen Lernseiten',
   privacy: 'Datenschutz',
   imprint: 'Impressum',
 } as const;

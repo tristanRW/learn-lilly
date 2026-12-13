@@ -1,7 +1,7 @@
 // Site-wide settings. Edit here, not in individual components. Words of the interface:
 // src/lib/words.ts; URLs: src/lib/routes.ts; subjects, school years and levels:
-// src/lib/taxonomy.ts; colours, fonts and other design values: the design system
-// (@tristanrw/contour-astro/lib/tokens).
+// src/lib/taxonomy.ts; colours, fonts and other design values: Lilly, the design system
+// (packages/lilly/lilly.css).
 import { pagePath } from './routes';
 import { T } from './words';
 

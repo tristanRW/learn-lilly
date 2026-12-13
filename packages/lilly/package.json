@@ -1,0 +1,25 @@
+{
+  "name": "@tristanrw/lilly",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lilly, the design system of learn.lilly: the look of its interactive pages, for every page of the site.",
+  "exports": {
+    "./lilly.css": "./lilly.css",
+    "./integration": {
+      "types": "./integration.d.mts",
+      "default": "./integration.mjs"
+    }
+  },
+  "files": [
+    "lilly.css",
+    "integration.mjs",
+    "integration.d.mts",
+    "preview.html",
+    "README.md",
+    "scripts"
+  ],
+  "bin": {
+    "lilly-check": "./scripts/check-dist.mjs"
+  }
+}
